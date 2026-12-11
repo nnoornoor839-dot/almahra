@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
 
 function beforeTvKnightsReveal(text, file = 'index.html') {
-    text = text.replaceAll('\r\n', '\n');
+    text = require('./batch-12-audit.cjs').beforeBatch12(text, file);
     const row = require('../rules/design-expectation-audit.json').tvKnightsReveal?.changes.find(x => x.file === file);
     if (!row || sha(text) !== row.sha256) return text;
     const lines = text.split('\n');

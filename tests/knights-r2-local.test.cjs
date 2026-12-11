@@ -27,7 +27,7 @@ function withExitItems(steps) {
 }
 
 test('r2 fixed sha256, exact current reference section and protected round-one key', () => {
-    assert.equal(createHash('sha256').update(fs.readFileSync(root + '/tests/rules/knights-r2-answer-key.json')).digest('hex'),
+    assert.equal(createHash('sha256').update(require('./helpers/batch-12-audit.cjs').beforeBatch12(fs.readFileSync(root + '/tests/rules/knights-r2-answer-key.json', 'utf8'), 'tests/rules/knights-r2-answer-key.json')).digest('hex'),
         '3752066efcecd2ed440809b43166f88f97329f5589a0dbd983cb48b9f52ba804');
     assert.equal(createHash('sha256').update(fs.readFileSync(root + '/tests/rules/knights-answer-key.json')).digest('hex'),
         '44b02f9751c555db0ea23c74aa0061a5a77367ae45df9c1ec35d186a868cd0f6');
@@ -226,7 +226,7 @@ test('r2a multi-name tie exits carry ordered per-name days and retain the equal-
 test('r2a frozen message follows Fahad ID after a move from A to B and ignores all B lines', () => {
     const h = harness(), rows = h.settings.halaqas.map(c => h.row(c.id));
     const fahad = h.list.find(s => s.id === 1);
-    const expected = ['🏆 فارس حلقته للأسبوع', '🏅 فارس حلقته: يومان من 4'];
+    const expected = ['🏆 فارس حلقته للأسبوع', '🏅 فارس اليوم: يومان من 4', '🏠 التحضير المنزلي: 0 نقطة'];
     assert.deepEqual(h.call('knightsMessageLines', fahad, rows, true), expected);
     const before = JSON.stringify(rows);
     fahad.halaqaId = 'b';
@@ -265,22 +265,21 @@ test('r2 all 23 students receive the exact fixed message lines and the complete 
     assert.equal(h.call('buildWeeklyKnightsAnnouncement',[...rows].reverse()),key.announcement);
 });
 
-test('r2 general weekly message adds the fixed lines immediately after points and preserves every original byte', () => {
+test('r2 general weekly message matches every approved byte for all students and frozen states', () => {
     const h=harness(),rows=h.settings.halaqas.map(c=>h.row(c.id));
     const old=cp.execFileSync('git',['show','8880f84:index.html'],{cwd:root,encoding:'utf8'}).replaceAll('\r\n','\n');
     require('node:vm').runInContext(source('buildGeneralWeeklyMessage',old).replace('function buildGeneralWeeklyMessage(','function oldWeeklyMessage('),h.ctx);
-    // بطاقة «ح» 2026-11-25: بلا الهجري في سطر الأسبوع، والسطر التحفيزي بين سطور الفرسان والتوقيع.
     require('node:vm').runInContext(html.match(/const PARENT_MOTIVATION_LINE = .*;/)[0],h.ctx);
+    h.ctx.getCumulativeStats=()=>({tripPoints:412});
+    const exact=require('./rules/knights-r2-batch12-message-hashes.json');
     for(const s of h.list) for(const frozen of [true,false]) {
         const settings={...h.settings,weekKnightsRows:rows,weekIsFrozen:frozen,todayStr:input.today,dayPoints:()=>0,
-            measureEntry:()=>({lines:1}),surahName:()=>'سورة وهمية',brandName:'اسم البرنامج',attendanceSummary:()=>({actualDays:4,expectedDays:4,attendancePct:100,absences:0,excused:0,unexcused:0,unrecorded:0})};
+            measureEntry:()=>({lines:1}),surahName:()=>"سورة وهمية",brandName:"اسم البرنامج",attendanceSummary:()=>({actualDays:4,expectedDays:4,attendancePct:100,absences:0,excused:0,unexcused:0,unrecorded:0})};
         const message=h.call('buildGeneralWeeklyMessage',s,h.range,settings),baseline=h.call('oldWeeklyMessage',s,h.range,settings);
-        const lines=frozen?key.messages[s.name]:key.unfrozen;
-        const addition=lines.length?lines.join('\n')+'\n\n':'';
-        const civil=baseline.replace(/^(الأسبوع: \d{4}-\d{2}-\d{2} إلى \d{4}-\d{2}-\d{2}) \(هجري: [^)\n]*\)$/m,'$1');
-        assert.ok(!message.includes('هجري'),s.name);
-        assert.equal(message,civil.slice(0,-settings.brandName.length)+addition+require('node:vm').runInContext('PARENT_MOTIVATION_LINE',h.ctx)+'\n\n'+settings.brandName,s.name);
-        if(addition) assert.ok(message.includes('أول أسبوع\n\n'+addition));
+        assert.ok(baseline.length>0,s.id);
+        assert.equal(createHash('sha256').update(message).digest('hex'),exact[frozen?'frozen':'unfrozen'][s.id],s.id);
+        assert.ok(!/[٠-٩]/.test(message),s.id);
+        assert.ok(message.endsWith(settings.brandName),s.id);
     }
 });
 
@@ -288,7 +287,7 @@ test('r2 homeprep points are still reported for a student without nominations', 
     const h=harness(),s=h.list.find(s=>s.name==='زياد');
     s.history[input.days[0]].criteria.homeprep=10;s.history[input.days[0]].criteriaPoints=10;
     const row=h.row('b');assert.equal(row.nominees.some(n=>n.id===s.id),false);
-    assert.deepEqual(h.call('knightsMessageLines',s,[row],true),['🏠 التحضير المنزلي: 10 نقطة']);
+    assert.deepEqual(h.call('knightsMessageLines',s,[row],true),['🏠 التحضير المنزلي: 10 نقاط']);
 });
 
 test('r2 no tolerance in any of the three ranking keys and competition ranks keep gaps', () => {

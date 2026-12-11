@@ -129,7 +129,7 @@
         .general-tv-card > #generalSettingsTv { padding-bottom: 52px; }
         .general-tv-card > .general-tv-status { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); pointer-events: none; transition: transform .18s; }
         .general-tv-card:hover > .general-tv-status { transform: translate(-50%, -5px); }
-        /* إعلان فرسان الأسبوع: لوحة تشغيل المشرف فوق شبكة الإعدادات حين تكون الشاشة موصولة (لا تُرسل للشاشة) */
+        /* إعلان فرسان الأسبوع: لوحة تشغيل المشرف في الرئيسية حين تكون الشاشة موصولة (لا تُرسل للشاشة) */
         .general-tv-reveal { width: 100%; margin-bottom: var(--general-space-6); padding: var(--general-space-4) var(--general-space-6); background: var(--general-surface);
             border: 2px solid var(--general-brand); border-radius: var(--general-radius-lg); font-family: var(--general-font); color: var(--general-ink); }
         .general-tv-reveal[hidden], .general-tv-reveal [hidden] { display: none !important; }
@@ -144,6 +144,9 @@
         .general-tv-reveal .gtr-vouchers ul { margin: 0; padding: 0 var(--general-space-4) 0 0; }
         .general-tv-reveal .gtr-hint { margin: var(--general-space-3) 0 0; padding: var(--general-space-2) var(--general-space-3); border-radius: var(--general-radius-sm);
             background: var(--general-pending-bg); color: var(--general-pending); font-size: var(--general-text-sm); font-weight: var(--general-weight-bold); }
+        .general-tv-open-hint { color: var(--ink-2); background: none; border: 0; border-radius: 0; cursor: default; text-align: start;
+            margin: 0 0 var(--general-space-3); padding: 0; font: var(--general-weight-bold) 15px var(--general-font); }
+        .general-tv-open-hint[hidden] { display: none !important; }
         .pc-icon {
             width: 62px; height: 62px; border-radius: 18px;
             display: flex; align-items: center; justify-content: center;
@@ -746,6 +749,7 @@
         body.teacher-mode #generalQuickSection .tch-foot-hint { flex-basis:100%; text-align:right; font-size:14px; color:var(--ink-2); }
         body.teacher-mode #generalQuickSection .tch-foot-hint[hidden] { display:none; }
         body.teacher-mode #generalQuickSection .tch-foot-hint.tch-behavior-hint { color:var(--amber-800); font-size:13px; font-weight:700; }
+body.teacher-mode #generalQuickSection .tch-behavior-locked { color:var(--ink-2); font-weight:700; }
         body.teacher-mode #generalQuickSection .tch-save-pending { flex-basis:100%; margin:0; padding:8px 12px; border-radius:12px; background:var(--amber-50); color:var(--amber-800); font-size:14px; font-weight:700; text-align:right; }
         body.teacher-mode #generalQuickSection .tch-foot-error { flex-basis:100%; margin:0; text-align:right; color:var(--red-700); font-size:14px; font-weight:700; }
         body.teacher-mode #generalQuickSection .tch-foot-error[hidden] { display:none; }
@@ -798,6 +802,7 @@
         .tch-actions button[data-a=ach] { border:0; }
         .tch-actions button[data-a=edit], .tch-actions button[data-a=more] { flex:0 0 48px; width:48px; padding:0; color:var(--ink); }
         #teacherStudentList .tch-actions button:disabled { background:var(--disabled-bg); color:var(--disabled-text); border-color:var(--disabled-bg); cursor:not-allowed; }
+        body.teacher-mode #generalQuickSection #quickDisciplineAll:disabled, body.teacher-mode #generalQuickSection #generalCriteriaAllBtn:disabled, body.teacher-mode #generalQuickSection #generalCriteriaExceptions:disabled { background:var(--disabled-bg); color:var(--disabled-text); border-color:var(--disabled-bg); cursor:not-allowed; }
         body.teacher-mode .tch-sheet-panel input, body.teacher-mode .tch-sheet-panel select { border-color:var(--border-control); }
         body.teacher-mode .tch-sheet-panel button { background:var(--surface); color:var(--ink); }
         body.teacher-mode .tch-sheet-panel button.primary { background:var(--green-700); color:var(--surface); }
@@ -1711,6 +1716,18 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             <div id="generalUnrecordedAlert" class="hidden p-4 rounded-xl bg-amber-100 text-amber-900 font-bold flex flex-wrap gap-3 no-print" role="status"></div>
             <div id="generalHome" style="display:none">
                 <div class="general-pagehead"><div class="general-headingline"><h1>الرئيسية</h1><span class="general-help" title="نظرة على أداء الحلقات، وتسجيل اليوم، ومن يحتاج متابعة.">؟</span></div><p>نظرة على أداء الحلقات، وتسجيل اليوم، ومن يحتاج متابعة.</p></div>
+                <p id="generalTvRevealOpenHint" class="general-tv-open-hint no-print" role="status" hidden>افتح شاشة العرض ليظهر زر إعلان الفرسان</p>
+                <section id="generalTvReveal" class="general-tv-reveal no-print" hidden aria-labelledby="tvRevealTitle">
+                    <h3 id="tvRevealTitle">إعلان فرسان الأسبوع</h3>
+                    <div class="gtr-actions">
+                        <button type="button" id="tvRevealStart" class="primary" onclick="startTvReveal(); if (event.detail) this.blur()">ابدأ إعلان الفرسان</button>
+                        <button type="button" id="tvRevealNext" class="primary" onclick="tvRevealNext(); if (event.detail) this.blur()">التالي</button>
+                        <button type="button" id="tvRevealReplay" onclick="tvRevealReplay(); if (event.detail) this.blur()">أعد هذه الحلقة</button>
+                        <button type="button" id="tvRevealAgain" onclick="startTvReveal(); if (event.detail) this.blur()">أعد إعلان الفرسان</button>
+                    </div>
+                    <p id="tvRevealHint" class="gtr-hint" role="status" hidden>الشاشة في وقت الصلاة؛ يبدأ الإعلان بعدها بضغطة «ابدأ»</p>
+                    <div id="tvRevealVouchers" class="gtr-vouchers"></div>
+                </section>
                 <section id="generalTodayCard" class="gh-card" aria-label="اليوم حتى الآن"></section>
                 <section aria-labelledby="generalFollowupTitle">
                     <h2 id="generalFollowupTitle" class="gh-section-title">المتابعة</h2>
@@ -1807,17 +1824,6 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             <div id="settingsHome" class="panel-home no-print">
                 <div class="panel-home-title"><i class="fas fa-cogs text-emerald-600"></i> الإعدادات</div>
                 <div class="panel-home-sub">اختر القسم الذي تريد ضبطه</div>
-                <section id="generalTvReveal" class="general-tv-reveal no-print" hidden aria-labelledby="tvRevealTitle">
-                    <h3 id="tvRevealTitle">إعلان فرسان الأسبوع</h3>
-                    <div class="gtr-actions">
-                        <button type="button" id="tvRevealStart" class="primary" onclick="startTvReveal(); if (event.detail) this.blur()">ابدأ إعلان الفرسان</button>
-                        <button type="button" id="tvRevealNext" class="primary" onclick="tvRevealNext(); if (event.detail) this.blur()">التالي</button>
-                        <button type="button" id="tvRevealReplay" onclick="tvRevealReplay(); if (event.detail) this.blur()">أعد هذه الحلقة</button>
-                        <button type="button" id="tvRevealAgain" onclick="startTvReveal(); if (event.detail) this.blur()">أعد إعلان الفرسان</button>
-                    </div>
-                    <p id="tvRevealHint" class="gtr-hint" role="status" hidden>الشاشة في وقت الصلاة؛ يبدأ الإعلان بعدها بضغطة «ابدأ»</p>
-                    <div id="tvRevealVouchers" class="gtr-vouchers"></div>
-                </section>
                 <div class="panel-grid">
                     <div class="general-tv-card">
                     <button id="generalSettingsTv" type="button" class="panel-card" style="display:none; --pc-accent:#125c2f; --pc-bg:#eef7f1" onclick="openGeneralTv()">
@@ -3339,8 +3345,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
 
         const PARENT_BRAND_SHORT = 'برنامج الحوافز';
-        const PARENT_BRAND_SIGNATURE = 'برنامج الحوافز\nالشؤون التعليمية\nجمعية أفضلكم';
-        const PARENT_MOTIVATION_LINE = 'حفظ ابنك يبدأ من البيت: اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';
+        const PARENT_BRAND_SIGNATURE = 'برنامج الحوافز — جمعية أفضلكم';
+        const PARENT_MOTIVATION_LINE = 'اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';
 
         function programBrandName() {
             return (window.almahraPrograms?.getCurrentProgramId() || window.almahraPrograms?.getSavedProgramId()) === 'general'
@@ -4909,7 +4915,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                                     times: knights.times, provisional: true };
                             }).filter(e => e.names.length),
                         ...(getLockedWeekKnights(period).length ? { weekKnights: getLockedWeekKnights(period) } : {}),
-                        ...(knightsRevealPending(period) ? { revealPending: knightsRevealPending(period) } : {}),
+                        ...(knightsRevealPending(period, group.map(t => t.name).join(' و')) ? { revealPending: knightsRevealPending(period, group.map(t => t.name).join(' و')) } : {}),
                         prepWeek: getHomePrepWeek(period),
                         risingStars: getApprovedRisingStars(period, nameOf)
                     };
@@ -4985,6 +4991,15 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             generalTv.channel = new BroadcastChannel('almahra-tv');
             generalTv.channel.onmessage = ({ data }) => {
                 if (data?.type === 'revealDone') { receiveTvRevealDone(data); return; }
+                if (data?.type === 'revealBack') {
+                    if (generalTv.reveal?.id === data.id) { generalTv.reveal.done = false; renderGeneralTvReveal(); }
+                    return;
+                }
+                // ص2 (ملحق 2): الشاشة عادت إلى الختام بعد رجوع؛ العلامة مكتوبة أصلاً فلا كتابة هنا.
+                if (data?.type === 'revealFinale') {
+                    if (generalTv.reveal?.id === data.id) { generalTv.reveal.done = true; renderGeneralTvReveal(); }
+                    return;
+                }
                 if (data?.type !== 'hello' || !isGeneralProgram() || !window.almahraAuth?.currentUser) return;
                 if (generalTv.window?.closed) generalTv.window = null;
                 // إعلان الفرسان: زر البدء لفترة الشاشة الحالية؛ وإعلان انتهى على الشاشة (صلاة، مفتاح فيها) يُنسى هنا بعد مهلة البدء.
@@ -5034,10 +5049,19 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!weekStart || !season.frozenWeeks?.[weekStart]) return { weekStart, rows: [] };
             return { weekStart, rows: season.weekKnightsLog.filter(row => row.weekStart === weekStart && row.period === period && row.lockedAt && row.knights?.length) };
         }
-        function knightsRevealPending(period) {
-            const { weekStart, rows } = knightsRevealRows(period);
-            if (!rows.length || knightsRevealedWeeks()[weekStart + '|' + period]) return null;
-            return { stageName: [...new Set(rows.map(row => row.stageName).filter(Boolean))].join(' و'), weekLabel: knightsRevealWeekLabel(weekStart, rows[0].weekEnd) };
+        function knightsRevealPending(period, stageName = '') {
+            const thisWeek = getWeekStartDate(todayStr);
+            const day = schoolCivilDate(todayStr).getDay();
+            const weekStart = day >= 3 ? thisWeek : addDaysToDateStr(thisWeek, -7);
+            const weekEnd = addDaysToDateStr(weekStart, 3);
+            if (!getGeneralSchoolDates(weekStart, weekEnd).length) return null;
+            if (knightsRevealedWeeks()[weekStart + '|' + period]) return null;
+            // ص3 (ملحق 2): الأحد–الثلاثاء: أسبوع مجمَّد بلا فارس لهذه الفترة ⇒ لا «ترقبوا» (لا إعلان يمحوها). قبل التجميد تبقى (ج4).
+            if (day < 3) {
+                const season = knightsStoredSeason();
+                if (season.frozenWeeks?.[weekStart] && !season.weekKnightsLog.some(row => row.weekStart === weekStart && row.period === period && row.lockedAt && row.knights?.length)) return null;
+            }
+            return { stageName, weekLabel: knightsRevealWeekLabel(weekStart, weekEnd) };
         }
         // ن4: الأكثر مرشحين مستوفين أولاً، وذات المرشح الواحد آخراً، وعند التساوي ترتيب الحلقة.
         function knightsRevealOrder(halaqas) {
@@ -5103,6 +5127,9 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             else postGeneralTv({ type: 'revealNext', id: reveal.id });
             renderGeneralTvReveal();
         }
+        function tvRevealPrev() {
+            if (generalTv.reveal) postGeneralTv({ type: 'revealPrev', id: generalTv.reveal.id });
+        }
         function tvRevealReplay() {
             if (generalTv.reveal && !generalTv.reveal.done) postGeneralTv({ type: 'revealReplay', id: generalTv.reveal.id });
         }
@@ -5127,6 +5154,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!box) return;
             const period = generalTv.period;
             const live = isGeneralProgram() && !!window.almahraAuth?.isAdmin?.() && generalTv.enabled && (period === 'asr' || period === 'maghrib');
+            const openHint = document.getElementById('generalTvRevealOpenHint');
+            if (openHint) openHint.hidden = live || !isGeneralProgram() || !window.almahraAuth?.isAdmin?.();
             const built = live ? buildKnightsReveal(period) : null;
             const reveal = live && generalTv.reveal?.period === period ? generalTv.reveal : null;
             const revealed = !!built && !!knightsRevealedWeeks()[built.message.weekStart + '|' + period];
@@ -5144,14 +5173,14 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             document.getElementById('tvRevealVouchers').innerHTML = vouchers.length ? '<p>قسيمة كل فارس (للمشرف وحده؛ لا تظهر على الشاشة)</p><ul>'
                 + vouchers.map(v => '<li>حلقة ' + escapeHTML(v.halaqaName) + ' ← ' + escapeHTML(v.sponsor) + '</li>').join('') + '</ul>' : '';
         }
-        // قلم العروض يرسل مفاتيحه إلى النافذة التي عليها التركيز؛ بعد «ابدأ» هي صفحة المشرف: المسافة والأسهم وPageDown ⇒ «التالي»، وPageUp بلا أثر.
+        // قلم العروض يرسل مفاتيحه إلى النافذة التي عليها التركيز؛ PageUp يرجع إلى المشهد السابق.
         function tvRevealKeydown(event) {
             if (!generalTv.reveal || !generalTv.enabled) return;
             const target = event.target;
             if (target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || '') || target.isContentEditable)) return;
             if (target?.tagName === 'BUTTON' && (event.key === ' ' || event.key === 'Enter')) return;
             if (event.key === ' ' || event.key === 'PageDown' || /^Arrow/.test(event.key || '')) { event.preventDefault(); tvRevealNext(); }
-            else if (event.key === 'PageUp') event.preventDefault();
+            else if (event.key === 'PageUp') { event.preventDefault(); tvRevealPrev(); }
         }
         async function logoutWithGeneralTv() {
             await almahraLogout();
@@ -9715,17 +9744,17 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             })[0]?.row
                 || rows.find(r => Object.prototype.hasOwnProperty.call(r.homePrepPointsTenths || {}, String(student.id)));
         }
-        function knightsMessageLines(student, rows, weekIsFrozen) {
-            if (!weekIsFrozen) return ['الفرسان يُحسمون الأربعاء'];
-            const row = knightsMessageRow(student, rows);
-            if (!row) return [];
-            const nominee = row.nominees.find(s => String(s.id) === String(student.id));
-            const lines = [], knight = row.knights.find(s => String(s.id) === String(student.id));
+        function knightsMessageLines(student, rows, weekIsFrozen, homePrepPoints = 0) {
+            const row = weekIsFrozen ? knightsMessageRow(student, rows) : null;
+            const nominee = row?.nominees.find(s => String(s.id) === String(student.id));
+            const lines = [], knight = row?.knights.find(s => String(s.id) === String(student.id));
             if (knight) lines.push('🏆 فارس حلقته للأسبوع' + (row.n > 1 ? ': ' + knightsRankName(knight.rank)
                 + (row.knights.filter(s => s.rank === knight.rank).length > 1 ? ' (مشترك)' : '') : ''));
-            if (nominee?.nominations.length) lines.push('🏅 فارس حلقته: ' + knightsDaysText(nominee.nominations.length) + ' من ' + nominee.attendance.schoolDays);
-            const homePrep = row.homePrepPointsTenths?.[String(student.id)] ?? nominee?.homePrepPointsTenths ?? 0;
-            if (homePrep > 0) lines.push('🏠 التحضير المنزلي: ' + homePrep / 10 + ' نقطة');
+            if (nominee?.nominations.length) lines.push('🏅 فارس اليوم: ' + knightsDaysText(nominee.nominations.length) + ' من ' + nominee.attendance.schoolDays);
+            const value = (row?.homePrepPointsTenths?.[String(student.id)] ?? nominee?.homePrepPointsTenths ?? Math.round(homePrepPoints * 10)) / 10;
+            const pointsText = value === 0 ? '0 نقطة' : value === 1 ? 'نقطة واحدة' : value === 2 ? 'نقطتان'
+                : Number.isInteger(value) && value >= 3 && value <= 10 ? value + ' نقاط' : value + ' نقطة';
+            lines.push('🏠 التحضير المنزلي: ' + pointsText);
             return lines;
         }
 
@@ -10315,6 +10344,9 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             // معايير الطالب في اليوم المختار (إن وُجدت).
             const todayRec = student?.history?.[dateStr] || {};
             const saved = todayRec.criteria || {};
+            const optInIds = new Set(criteria.filter(c => c.optIn).map(c => c.id));
+            const behaviorLocked = isGeneralProgram() && !!window.almahraAuth?.isTeacher?.()
+                && Object.keys(saved).some(id => !optInIds.has(id));
 
             const optIns = isGeneralProgram() ? criteria.filter(c => c.optIn) : [];
             const optInHost = document.getElementById('generalOptInHost');
@@ -10328,7 +10360,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 <label class="flex items-center justify-between gap-3 p-3 bg-white rounded-xl border-2 ${neg ? 'border-red-200 hover:border-red-400' : 'border-amber-200 hover:border-amber-400'} cursor-pointer transition">
                     <div class="flex items-center gap-3">
                         <input type="checkbox" class="crit-box w-6 h-6 rounded ${neg ? 'accent-red-600' : 'accent-amber-600'}"
-                               data-cid="${c.id}" data-pts="${c.points}" ${saved[c.id] !== undefined ? 'checked' : ''}
+                               data-cid="${c.id}" data-pts="${c.points}" ${saved[c.id] !== undefined ? 'checked' : ''} ${behaviorLocked ? 'disabled' : ''}
                                onchange="updateCriteriaTotal()">
                         <span class="font-bold text-slate-700">${escapeHTML(c.name)}</span>
                     </div>
@@ -10363,7 +10395,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 for (const cb of boxes) if (Number(cb.dataset.pts) >= 0) {
                     const off = blocked.has(cb.dataset.cid);
                     if (off) cb.checked = false;
-                    cb.disabled = off;
+                    cb.disabled = off || (cb.dataset.optin !== 'true' && !!generalQuickEntry.behaviorLocked);
                     cb.closest?.('label')?.classList.toggle('crit-blocked', off);
                 }
             }
@@ -10490,7 +10522,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 .replace(/[ـً-ٰٟۖ-ۭ]/g, '').replace(/ٱ/g, 'ا').replace(/إ$/, 'أ');
             return `${name} ${Number(point.ayah).toLocaleString('ar-SA-u-nu-latn', { useGrouping: false })}`;
         }
-        const generalQuickEntry = { grades: { new: '', review: '' }, newStart: null, locked: false, previewKey: null, homes: null, context: null, dateStr: null, initial: {}, positionAtOpen: null, needsPosition: false, attempted: false };
+        const generalQuickEntry = { grades: { new: '', review: '' }, newStart: null, locked: false, behaviorLocked: false, previewKey: null, homes: null, context: null, dateStr: null, initial: {}, positionAtOpen: null, needsPosition: false, attempted: false };
         function generalQuickDayName(dateStr) {
             const dayMonth = `${dateStr.slice(8, 10)}-${dateStr.slice(5, 7)}`.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
             return `${ALL_DAY_NAMES[schoolCivilDate(dateStr).getDay()]} ${dayMonth}`;
@@ -10626,7 +10658,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const suggestions = generalQuickSuggestions(student);
             Object.assign(generalQuickEntry, { grades: { new: '', review: '' }, newStart: suggestions.newStart,
                 locked: true, needsPosition: !suggestions.known && !suggestions.invalid, previewKey: null, context: generalQuickContext(student),
-                dateStr, initial: {}, attempted: false });
+                dateStr, initial: {}, attempted: false, behaviorLocked: isGeneralProgram() && teacherModeQuick
+                    && Object.keys(student?.history?.[dateStr]?.criteria || {}).some(id => !getActiveCriteria().some(c => c.id === id && c.optIn)) });
             renderCriteriaList(student, dateStr);
             criteriaAtOpen.sel = getCriteriaSelection();
             renderGeneralQuickDate();
@@ -10833,7 +10866,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     generalQuickEntry.grades.review = draft.review.grade || '';
                     confirmed.review = !!draft.confirmed?.review;
                 }
-                if (draft.behavior && draft.confirmed?.behavior) {
+                if (draft.behavior && draft.confirmed?.behavior && !generalQuickEntry.behaviorLocked) {
                     const selection = draft.behavior.selection || {};
                     document.querySelectorAll('.crit-box').forEach(box => { box.checked = Object.hasOwn(selection, box.dataset.cid); });
                     updateCriteriaTotal(); teacherRefreshExceptions();
@@ -10913,7 +10946,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const panels = section.querySelector('#generalQuickPanels');
             for (const [kind, title] of [['new','الجديد'],['review','المراجعة'],['behavior','السلوك']]) {
                 const card = document.createElement('section'); card.className = 'tch-acc'; card.dataset.sec = kind;
-                card.innerHTML = `<div class="tch-acc-head"><button type="button" class="tch-acc-toggle" aria-expanded="false">${pause && kind === 'new' ? '' : teacherChevron(false)}<span class="tch-acc-label"><span>${title}</span><span class="tch-acc-sum" hidden></span></span></button>${pause && kind === 'new' ? '' : '<button type="button" class="tch-confirm" aria-pressed="false">تأكيد</button>'}</div><div class="tch-acc-body" hidden></div>`;
+                card.innerHTML = `<div class="tch-acc-head"><button type="button" class="tch-acc-toggle" aria-expanded="false">${pause && kind === 'new' ? '' : teacherChevron(false)}<span class="tch-acc-label"><span>${title}</span><span class="tch-acc-sum" hidden></span></span></button>${kind === 'behavior' && generalQuickEntry.behaviorLocked ? '<span class="tch-behavior-locked">السلوك مسجَّل اليوم</span>' : pause && kind === 'new' ? '' : '<button type="button" class="tch-confirm" aria-pressed="false">تأكيد</button>'}</div><div class="tch-acc-body" hidden></div>`;
                 card.querySelector('.tch-acc-toggle').onclick = () => teacherOpenSection(teacherAcc.open === kind ? null : kind);
                 card.querySelector('.tch-confirm')?.addEventListener('click', () => teacherConfirmSection(kind));
                 const body = card.querySelector('.tch-acc-body');
@@ -10921,6 +10954,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     const criteria = section.querySelector('.qe-criteria');
                     criteria.querySelector('.tch-quick-actions')?.remove();
                     criteria.querySelector('.qe-criteria-bar').insertAdjacentHTML('afterbegin', '<div class="tch-quick-actions"><button id="quickDisciplineAll" type="button" aria-pressed="false" onclick="fulfillGeneralCriteria()">استوفى المعايير</button><button id="quickDisciplineHome" type="button" aria-pressed="false" onclick="document.getElementById(\'generalHomePrepBtn\')?.click()">التحضير المنزلي</button></div>');
+                    // ص1 (ملحق 2): الزران الثابتان يُضبطان في كل فتح بقدر القفل، فلا يبقى تعطيل طالب مقفل لمن بعده.
+                    const behaviorLocked = !!generalQuickEntry.behaviorLocked;
+                    criteria.querySelector('#quickDisciplineAll').disabled = behaviorLocked;
+                    criteria.querySelector('#generalCriteriaAllBtn').disabled = behaviorLocked;
+                    criteria.querySelector('#generalCriteriaExceptions').disabled = behaviorLocked;
                     body.appendChild(criteria);
                     criteria.querySelectorAll('#generalOptInHost button').forEach(el => { el.textContent = el.textContent.replace(/[🏠]/gu,'').trim(); });
                     teacherRefreshExceptions();
@@ -10987,7 +11025,9 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             }
             if (!teacherAcc.confirmed.behavior) {
                 const initial = criteriaAtOpen.sel || {};
-                document.querySelectorAll('.crit-box').forEach(cb => keep(cb,'checked',Object.hasOwn(initial,cb.dataset.cid)));
+                document.querySelectorAll('.crit-box').forEach(cb => {
+                    if (!generalQuickEntry.behaviorLocked || cb.dataset.optin !== 'true') keep(cb,'checked',Object.hasOwn(initial,cb.dataset.cid));
+                });
             }
             return () => { for (const [el,prop,value] of saved) el[prop] = value; generalQuickEntry.grades = oldGrades; };
         }
@@ -11023,7 +11063,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             }
         }
         function teacherConfirmSection(kind) {
-            if (!teacherAcc || kind === 'new' && teacherAcc.paused) return;
+            if (!teacherAcc || kind === 'new' && teacherAcc.paused || kind === 'behavior' && generalQuickEntry.behaviorLocked) return;
             if (teacherAcc.confirmed[kind]) { teacherAcc.confirmed[kind] = false; teacherOpenSection(kind); updateGeneralQuickPreview(); return; }
             teacherOpenSection(kind);
             const errors = teacherValidateSection(kind);
@@ -11045,7 +11085,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const allowed = teacherAcc.confirmed.new || teacherAcc.confirmed.review;
             button.disabled = !allowed || !!calculation.errors.length;
             button.setAttribute('aria-disabled',String(button.disabled));
-            const behaviorDirty = !teacherAcc.confirmed.behavior && (document.querySelector('#generalQuickPanels [data-sec="behavior"] .crit-box:checked') || document.getElementById('quickDisciplineHome')?.getAttribute('aria-pressed') === 'true');
+            const behaviorDirty = !generalQuickEntry.behaviorLocked && !teacherAcc.confirmed.behavior && (document.querySelector('#generalQuickPanels [data-sec="behavior"] .crit-box:checked') || document.getElementById('quickDisciplineHome')?.getAttribute('aria-pressed') === 'true');
             const hint = footer.querySelector('.tch-foot-hint');
             hint.textContent = !allowed ? teacherAcc.confirmed.behavior ? 'أكّد الجديد أو المراجعة' : 'أكّد قسماً واحداً على الأقل' : behaviorDirty ? 'السلوك لم يُؤكَّد' : '';
             hint.classList.toggle('tch-behavior-hint', !!allowed && !!behaviorDirty);
@@ -11429,7 +11469,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             updateCriteriaTotal();
         }
         function fulfillGeneralCriteria() {
-            if (!isGeneralProgram() || generalUndoInProgress) return;
+            if (!isGeneralProgram() || generalUndoInProgress || generalQuickEntry.behaviorLocked) return;
             resetGeneralQuickReviewConfirmation();
             const boxes = [...document.querySelectorAll('.crit-box')].filter(cb => cb.dataset.optin !== 'true');
             // ق82: يعلّم الإيجابية غير المحجوبة بضدّها وحدها، ولا يلغي سالباً معلَّماً.
@@ -11440,6 +11480,10 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function generalCriteriaChange(student) {
             const selection = getCriteriaSelection(), key = sel => JSON.stringify(Object.keys(sel).sort().map(k => [k, sel[k]]));
+            if (generalQuickEntry.behaviorLocked) {
+                const optIns = new Set(getActiveCriteria().filter(c => c.optIn).map(c => c.id));
+                for (const [id, points] of Object.entries(criteriaAtOpen.sel || {})) if (!optIns.has(id)) selection[id] = points;
+            }
             const changed = criteriaAtOpen.sel === null || key(selection) !== key(criteriaAtOpen.sel);
             const points = Object.values(selection).reduce((a, b) => a + b, 0);
             return { selection, changed, points, delta: changed ? points - (student.history?.[generalQuickEntry.dateStr || todayStr]?.criteriaPoints || 0) : 0 };
@@ -12320,14 +12364,9 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         // لا تقرأ هذه الدالة الواجهة أو الساعة أو السحابة؛ أدوات الميزان والنقاط وأسماء السور تُمرَّر في settings.
         function buildGeneralWeeklyMessage(student, week, settings) {
             const history = student.history || {};
-            const number = n => (Math.round(n * 10) / 10).toLocaleString('ar-EG', { maximumFractionDigits: 1 });
+            const number = n => String(Math.round((Number(n) || 0) * 10) / 10);
             const date = ds => new Date(ds + 'T12:00:00');
             const working = ds => settings.workingDays.includes(date(ds).getDay());
-            const weekStart = ds => {
-                const d = date(ds);
-                d.setDate(d.getDate() - d.getDay());
-                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-            };
             const pointsFor = day => Math.max(0, Number(settings.dayPoints(day)) || 0)
                 + (day.attended ? Number(settings.points.attendance) || 0 : 0);
             const dates = [];
@@ -12342,6 +12381,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 .sort((a, b) => a.dateStr.localeCompare(b.dateStr) || (a.at || 0) - (b.at || 0));
             const newEntries = entries.filter(e => e.kind === 'new');
             const reviewEntries = entries.filter(e => e.kind === 'review');
+            const linesText = n => n === 1 ? 'سطر واحد' : n === 2 ? 'سطران' : number(n) + ' '
+                + (Number.isInteger(n) && n >= 3 && n <= 10 ? 'أسطر' : Number.isInteger(n) && n >= 11 ? 'سطراً' : 'سطر');
             const quantity = list => {
                 let lines = 0, unavailable = false;
                 list.forEach(e => {
@@ -12351,39 +12392,45 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                         else unavailable = true;
                     } catch (err) { unavailable = true; }
                 });
-                return unavailable ? 'تعذر قياس بعض التسجيلات' : number(lines) + ' سطر';
+                return unavailable ? 'تعذّر القياس' : linesText(Math.round(lines * 10) / 10);
             };
-            const range = e => {
-                const from = e.spec?.from, to = e.spec?.to;
+            const range = (first, last) => {
+                const from = first.spec?.from, to = last.spec?.to;
                 return from && to
                     ? `من ${settings.surahName(from[0])} (${from[1]}) إلى ${settings.surahName(to[0])} (${to[1]})`
                     : 'مدى غير محدد في التسجيل';
             };
             const att = settings.attendanceSummary(student, week.startStr, week.endStr);
-            const { actualDays: attended, excused, unexcused, unrecorded } = att;
+            const { actualDays: attended, excused, unexcused } = att;
             const currentPoints = dates.reduce((sum, ds) => sum + (history[ds] ? pointsFor(history[ds]) : 0), 0);
-            const past = new Map();
-            Object.keys(history).filter(ds => ds < week.startStr && /^\d{4}-\d{2}-\d{2}$/.test(ds) && working(ds)
-                && (history[ds]?.attended === true || history[ds]?.attended === false || Object.keys(history[ds]?.entries || {}).length > 0))
-                .forEach(ds => { const start = weekStart(ds); past.set(start, (past.get(start) || 0) + pointsFor(history[ds])); });
-            const average = past.size ? Array.from(past.values()).reduce((sum, p) => sum + p, 0) / past.size : null;
-            const newRanges = newEntries.length ? newEntries.map(range).join('؛ ') : 'لا تسجيل جديد';
-            return `السلام عليكم ورحمة الله وبركاته\n`
-                + `تقرير الطالب: ${student.name}\n`
-                + `الأسبوع: ${week.startStr} إلى ${week.endStr}\n\n`
-                + `الحفظ الجديد: ${newRanges} — ${quantity(newEntries)}\n`
-                + `المراجعة: ${quantity(reviewEntries)}\n`
-                + `الحضور: ${number(attended)} من ${number(att.expectedDays)} أيام مسجّلة (${number(Math.round(att.attendancePct))}٪)؛ الغياب: ${number(att.absences)}؛ بعذر: ${number(excused)}؛ بغير عذر: ${number(unexcused)}`
-                + `؛ لم يُسجَّل: ${number(unrecorded)}\n`
-                + `نقاط هذا الأسبوع: ${number(currentPoints)}؛ ${average === null ? 'أول أسبوع' : `متوسط أسابيعه السابقة: ${number(average)}`}\n\n`
-                + (() => { const lines = knightsMessageLines(student, (settings.weekKnightsRows || []).filter(r => r.weekStart === week.startStr), settings.weekIsFrozen === true); return lines.length ? lines.join('\n') + '\n\n' : ''; })()
-                + PARENT_MOTIVATION_LINE + '\n\n'
-                + settings.brandName;
+            const dayName = n => n === 1 ? 'يوماً' : n === 2 ? 'يومين' : number(n) + ' أيام';
+            // ص4 (ملحق 2): مقام الحضور بعربية سليمة: يوم واحد، يومين، 3–10 أيام، 11 فأكثر يوماً؛ بلا أيام ⇒ «لا تسجيل هذا الأسبوع».
+            const expectedDays = Number(att.expectedDays) || 0;
+            const expectedOf = n => n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : number(n) + (n <= 10 ? ' أيام' : ' يوماً');
+            const unknown = Math.max(0, (att.absences || 0) - (excused || 0) - (unexcused || 0));
+            const absence = [[excused, ' بعذر'], [unexcused, ' بغير عذر'], [unknown, '']]
+                .filter(([n]) => n > 0).map(([n, suffix]) => dayName(n) + suffix).join(' و');
+            const startDay = Number(week.startStr.slice(8)), endDay = Number(week.endStr.slice(8));
+            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            const startMonth = months[Number(week.startStr.slice(5, 7)) - 1], endMonth = months[Number(week.endStr.slice(5, 7)) - 1];
+            const weekLabel = startMonth === endMonth ? `${startDay} إلى ${endDay} ${endMonth}` : `${startDay} ${startMonth} إلى ${endDay} ${endMonth}`;
+            const schoolDates = (settings.schoolDates || dates).filter(ds => !student.joinedOn || ds >= student.joinedOn);
+            const homePrepPoints = schoolDates.reduce((sum, ds) => sum + Math.max(0, Math.round((Number(history[ds]?.criteria?.homeprep) || 0) * 10)), 0) / 10;
+            const knightLines = knightsMessageLines(student, (settings.weekKnightsRows || []).filter(r => r.weekStart === week.startStr), settings.weekIsFrozen === true, homePrepPoints);
+            const message = `السلام عليكم ورحمة الله وبركاته\n`
+                + `تقرير ${student.name} — أسبوع ${weekLabel}\n\n`
+                + (newEntries.length ? `📖 الحفظ الجديد: ${range(newEntries[0], newEntries.at(-1))} — ${quantity(newEntries)}\n` : '📖 الحفظ الجديد: لا تسجيل هذا الأسبوع\n')
+                + (reviewEntries.length ? `🔁 المراجعة: ${quantity(reviewEntries)}\n` : '🔁 المراجعة: لا مراجعة هذا الأسبوع\n')
+                + (expectedDays ? `📅 الحضور: ${number(attended)} من ${expectedOf(expectedDays)}${absence ? ` (غاب ${absence})` : ''}\n` : '📅 الحضور: لا تسجيل هذا الأسبوع\n')
+                + `⭐ نقاط الأسبوع: ${number(currentPoints)} — نقاط الموسم: ${number(getCumulativeStats(student).tripPoints)}\n\n`
+                + knightLines.join('\n') + '\n\n'
+                + PARENT_MOTIVATION_LINE + '\n\n' + settings.brandName;
+            return message.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
         }
 
         function getGeneralMessageWeek(current) {
             const startStr = current ? getWeekStartDate(todayStr) : (knightsDisplayWeekStart() || addDaysToDateStr(getWeekStartDate(todayStr), -7));
-            return { startStr, endStr: current ? todayStr : addDaysToDateStr(startStr, 6) };
+            return { startStr, endStr: current ? todayStr : addDaysToDateStr(startStr, 3) };
         }
 
         async function renderGeneralWeeklyMessages() {
@@ -12418,6 +12465,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!isGeneralProgram() || seasonId !== window.almahraPrograms.getCurrentSeasonId()) return;
             const settings = { ...getProgramSettings(), measureEntry, dayPoints, todayStr,
                 weekKnightsRows: frozen.weekKnightsLog.filter(r => r.lockedAt), weekIsFrozen: !!frozen.frozenWeeks?.[week.startStr],
+                schoolDates: getGeneralSchoolDates(week.startStr, week.endStr),
                 attendanceSummary: (s, from, to) => calculateStudentAttendance(s, getGeneralSchoolDates(from, to)),
                 surahName: n => quranMeta.surahs?.references?.[n - 1]?.name?.replace('سُورَةُ ', '') || `سورة ${n}`,
                 brandName: isGeneralProgram() ? PARENT_BRAND_SIGNATURE : programBrandName() };

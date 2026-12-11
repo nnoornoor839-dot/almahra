@@ -30,8 +30,8 @@ test('r2 selection: real A snapshot before moving Fahad beats rebuilt B in eithe
     assert.equal(a.knights.find(s => s.id === fahad.id).rank, 1);
     assert.equal(b.knights.find(s => s.id === fahad.id).rank, 2);
     assert.deepEqual(h.call('knightsMessageLines', fahad, [b], true),
-        ['🏆 فارس حلقته للأسبوع: الثاني', '🏅 فارس حلقته: يوم من 4']);
-    checkBothOrders(h, fahad, a, b, ['🏆 فارس حلقته للأسبوع', '🏅 فارس حلقته: يومان من 4']);
+        ['🏆 فارس حلقته للأسبوع: الثاني', '🏅 فارس اليوم: يوم من 4', '🏠 التحضير المنزلي: 0 نقطة']);
+    checkBothOrders(h, fahad, a, b, ['🏆 فارس حلقته للأسبوع', '🏅 فارس اليوم: يومان من 4', '🏠 التحضير المنزلي: 0 نقطة']);
 });
 
 test('r2 selection: a nominee who is no knight in either row uses only the row with more nominations', () => {
@@ -42,7 +42,7 @@ test('r2 selection: a nominee who is no knight in either row uses only the row w
     b.knights = b.knights.filter(s => s.id !== fahad.id);
     a.halaqaOrder = 99;
     b.homePrepPointsTenths[String(fahad.id)] = 9990;
-    checkBothOrders(h, fahad, a, b, ['🏅 فارس حلقته: يومان من 4']);
+    checkBothOrders(h, fahad, a, b, ['🏅 فارس اليوم: يومان من 4', '🏠 التحضير المنزلي: 0 نقطة']);
 });
 
 function selectionRow({ halaqaId = 'a', halaqaOrder = 1, rank = null, nominations = 1, homePrep = 0 } = {}) {
@@ -69,7 +69,7 @@ for (const [name, preferred, other] of [
     const a = selectionRow({ ...preferred, homePrep: 100 });
     const b = selectionRow({ ...other, homePrep: 200 });
     const expected = h.call('knightsMessageLines', student, [a], true);
-    assert.equal(expected.at(-1), '🏠 التحضير المنزلي: 10 نقطة');
+    assert.equal(expected.at(-1), '🏠 التحضير المنزلي: 10 نقاط');
     checkBothOrders(h, student, a, b, expected);
 });
 

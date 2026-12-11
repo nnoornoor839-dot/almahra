@@ -368,5 +368,6 @@ test('r2b audit accounts for every exact production/test hunk and leaves all fou
     const oldMessage=source('knightsMessageLines',original);
     const selection=oldMessage.slice(oldMessage.indexOf('            const row ='),oldMessage.indexOf('            if (!row)'));
     assert.equal(source('knightsMessageRow'),'function knightsMessageRow(student, rows) {\n'+selection.replace('const row =','return')+'        }');
-    assert.equal(source('knightsMessageLines'),oldMessage.replace(selection,'            const row = knightsMessageRow(student, rows);\n'));
+    const beforeBatch12=require('./helpers/batch-12-audit.cjs').beforeBatch12(fs.readFileSync(root+'/index.html','utf8'),'index.html');
+    assert.equal(source('knightsMessageLines',beforeBatch12),oldMessage.replace(selection,'            const row = knightsMessageRow(student, rows);\n'));
 });

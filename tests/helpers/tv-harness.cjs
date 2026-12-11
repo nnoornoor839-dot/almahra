@@ -19,7 +19,7 @@ function installTv(run, install) {
     for (const name of ['knightsRevealWeekLabel', 'knightsRevealedWeeks', 'knightsRevealRows', 'knightsRevealPending', 'readGeneralTvReveal']) {
         try { install(name); } catch (error) { if (error?.code !== 'ERR_ASSERTION' || error.message !== name) throw error; }
     }
-    for (const name of ['formatDateLocal', 'getWeekStartDate', 'addDaysToDateStr', 'getTiers', 'studentTierId', 'getTierById', 'noLevelReason', 'getStudentHalaqa', 'generalAttendanceStart', 'calculateStudentAttendance', 'getGeneralAttendanceEligibility', 'getAttendanceState'])
+    for (const name of ['formatDateLocal', 'getWeekStartDate', 'addDaysToDateStr', 'getTiers', 'studentTierId', 'getTierById', 'noLevelReason', 'getStudentHalaqa', 'generalAttendanceStart', 'calculateStudentAttendance', 'getGeneralAttendanceEligibility', 'getAttendanceState', 'schoolCivilDate', 'isSeasonCalendarComplete', 'getSchoolDayInfo', 'getGeneralSchoolDates'])
         if (!run(`typeof ${name} === 'function'`)) install(name);
 }
 // قفل العرض الكامل كان للجولتين السابقتين؛ الآن يبقى قفل المنطق والاعتماديات المحلية.

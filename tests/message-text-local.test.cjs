@@ -8,8 +8,8 @@ const { copy, source, root } = require('./helpers/quick-entry-harness.cjs');
 const SEASON_PATH = 'programs/general/seasons/s1';
 const AUTUMN = { from: '2026-11-20', to: '2026-11-28', name: 'إجازة الخريف', kind: 'official' };
 const addDays = (ds, n) => { const d = new Date(ds + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const MOTIVATION = 'حفظ ابنك يبدأ من البيت: اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';
-const SIGNATURE = 'برنامج الحوافز\nالشؤون التعليمية\nجمعية أفضلكم';
+const MOTIVATION = 'اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';
+const SIGNATURE = 'برنامج الحوافز — جمعية أفضلكم';
 function row(weekStart) {
     return { key: 's1|' + weekStart + '|a', v: 1, weekStart, weekEnd: addDays(weekStart, 3), halaqaId: 'a', halaqaName: 'عمر بن الخطاب', halaqaOrder: 1,
         stageId: 'primary', period: 'asr', teacherName: 'معلم أ', n: 1,
@@ -51,14 +51,17 @@ function oldMessage(h, args) {
     return h.run('oldWeeklyMessage(...oldArgs)');
 }
 
-test('ق1: رسالة أسبوع 15 لسالم تساوي المرجع القديم المعدّل حرفاً بحرف', async () => {
+test('ق1: رسالة أسبوع 15 تطابق النص المختصر المعتمد حرفاً بحرف', async () => {
     const h = setup(), cap = {};
     const actual = await send(h, cap);
     const old = oldMessage(h, cap.args);
-    assert.match(old, /الأسبوع: 2026-11-15 إلى 2026-11-21 \(هجري: [^)]*\)\n/, 'المرجع القديم فيه الهجري');
+    assert.match(old, /الأسبوع: 2026-11-15 إلى 2026-11-18 \(هجري: [^)]*\)\n/, 'المرجع القديم فيه الهجري');
     assert.ok(old.includes('🏆 فارس حلقته للأسبوع') && old.endsWith('\n\nالبرنامج العام'), 'المرجع فيه الفرسان والتوقيع القديم');
-    const expected = old.replace(/(الأسبوع: 2026-11-15 إلى 2026-11-21) \(هجري: [^)]*\)\n/, '$1\n')
-        .replace(/البرنامج العام$/, MOTIVATION + '\n\n' + SIGNATURE);
+    const expected = ['السلام عليكم ورحمة الله وبركاته', `تقرير ${cap.args[0].name} — أسبوع 15 إلى 18 نوفمبر`, '',
+        '📖 الحفظ الجديد: من البَقَرَةِ (25) إلى البَقَرَةِ (57) — 60 سطراً', '🔁 المراجعة: 30 سطراً',
+        '📅 الحضور: 4 من 4 أيام', '⭐ نقاط الأسبوع: 227.5 — نقاط الموسم: 123', '',
+        '🏆 فارس حلقته للأسبوع', '🏅 فارس اليوم: 4 أيام من 4', '🏠 التحضير المنزلي: 0 نقطة', '',
+        MOTIVATION, '', SIGNATURE].join('\n');
     assert.equal(actual, expected);
 });
 
@@ -66,9 +69,9 @@ test('ق2: طالب بلا فرسان: السطر التحفيزي بعد سطر
     const h = setup({ rows: [] });
     const msg = await send(h);
     assert.ok(!msg.includes('🏆') && !msg.includes('🏅'), 'لا فرسان:\n' + msg);
-    assert.match(msg, /نقاط هذا الأسبوع: [^\n]*\n\n/, 'سطر النقاط');
-    const afterPoints = msg.slice(msg.indexOf('نقاط هذا الأسبوع'));
-    assert.equal(afterPoints.slice(afterPoints.indexOf('\n') + 1), '\n' + MOTIVATION + '\n\n' + SIGNATURE);
+    assert.match(msg, /⭐ نقاط الأسبوع: [^\n]*\n\n/, 'سطر النقاط');
+    const afterPoints = msg.slice(msg.indexOf('⭐ نقاط الأسبوع'));
+    assert.equal(afterPoints.slice(afterPoints.indexOf('\n') + 1), '\n🏠 التحضير المنزلي: 0 نقطة\n\n' + MOTIVATION + '\n\n' + SIGNATURE);
     assert.ok(!msg.includes('(هجري:'));
 });
 

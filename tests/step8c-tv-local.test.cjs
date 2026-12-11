@@ -144,7 +144,8 @@ test('snapshot has exact halaqa keys, manual override and automatic fallback, ti
     assert.deepEqual(Object.keys(s).sort(), ['type', 'boardDate', 'prayer', 'stages'].sort());
     assert.deepEqual(Object.keys(s.prayer).sort(), ['ishaIqamaMinutes', 'ishaMinutes', 'ishaPrayerMinutes', 'maghribMinutes']);
     for (const stage of s.stages) {
-        assert.deepEqual(Object.keys(stage).sort(), ['name', 'period', 'board', 'dayKnights', 'prepWeek', 'risingStars'].sort());
+        assert.deepEqual(Object.keys(stage).sort(), ['name', 'period', 'board', 'dayKnights', 'prepWeek', 'revealPending', 'risingStars'].sort());
+        assert.deepEqual(stage.revealPending, { stageName: stage.name, weekLabel: '1 – 4 نوفمبر 2026' });
         for (const e of stage.board) assert.deepEqual(Object.keys(e).sort(), ['name', 'points', 'rank', 'week']);
         for (const e of stage.dayKnights) assert.deepEqual(Object.keys(e).sort(), ['names', 'points', 'provisional', 'stage', 'teacher', 'times']);
         assert.equal(stage.weekKnights, undefined);

@@ -118,7 +118,7 @@ async function ADMIN_RUN(browser, H) {
 const ADMIN_REF = {   // admin-capture.cjs على index.html 1a145c1ee7e5100e1ca58c13bb4a9ef811a0646e5ecea05d83431ec54716d3df
     '#appHeader': '7241b294b73cfab8c1f5f1fb6195aa8a7dfeb155f3e5e74941e1f181f92ad5f7',
     'nav': 'e1458c50c8162cc962ac27dd3d9e0e7e7df9bdebd09f6f0704625186f474c195',
-    '#page-home': '05a637a1d2a157bc3bcad4bc5a6a60f6bf17a6c385774fd451ef070ec2cb8e21',
+    '#page-home': 'cbb118a9ff20c78c1fb352cd7de73d2d3b5647710d420ddcad83b2a8af0e368e',
     '#page-students': 'ee0befdb2363232b8255550d42db684aa14c8d4f83d49bca3d7186a30554763d'
 };
 const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');

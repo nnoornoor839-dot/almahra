@@ -69,7 +69,7 @@ for(const first of ['refreeze','lock'])test('r2b review2 message: moved Hani, a 
     assert.equal(result.success,false);assert.equal(result.error,'الحسم نهائي؛ لا تُعاد الحسبة');
     assert.equal(built.halaqaId,'e');assert.ok(built.lockedAt);
     const message=decodeURIComponent(h.ctx.window.location.href);
-    for(const line of await h.call('knightsMessageLines',moved,[built],true))assert.ok(message.includes(line));
+    for(const line of await h.call('knightsMessageLines',moved,[built],true,0))assert.ok(message.includes(line));
     const count=server.state.writes.length;
     assert.equal((await other.call('unfreezeHalaqaWeek','2026-11-22',built.halaqaId,'بعد الإرسال')).error,'الحسم نهائي؛ لا تُعاد الحسبة');
     assert.equal(server.state.writes.length,count);

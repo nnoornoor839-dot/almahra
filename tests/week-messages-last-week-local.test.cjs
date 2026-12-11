@@ -62,27 +62,27 @@ const returnDay = (opts = {}) => setup('2026-11-29', { frozen: ['2026-11-15', '2
 const normalWeek = () => setup('2026-12-06', { frozen: ['2026-11-15', '2026-11-22', '2026-11-29'],
     rows: [row('2026-11-15', { knight: 'فهد', locked: true }), row('2026-11-29')], shift: 7 });
 
-test('ق1 (يوم العودة 2026-11-29): «الماضي المكتمل» = 2026-11-15 — 2026-11-21، والرسالة بسطر الفرسان', async () => {
+test('ق1 (يوم العودة 2026-11-29): «الماضي المكتمل» = 2026-11-15 — 2026-11-18، والرسالة بسطر الفرسان', async () => {
     const { h } = returnDay();
     pick(h, 'previous');
     await h.call('renderGeneralWeeklyMessages');
-    assert.equal(datesText(h), '2026-11-15 — 2026-11-21', 'تواريخ اللوحة');
+    assert.equal(datesText(h), '2026-11-15 — 2026-11-18', 'تواريخ اللوحة');
     const msg = await send(h);
     assert.ok(msg, 'فُتح واتساب: ' + JSON.stringify(h.state.messages));
-    assert.ok(msg.includes('الأسبوع: 2026-11-15 إلى 2026-11-21'), 'سطر الأسبوع: ' + msg.split('\n')[2]);
+    assert.ok(msg.includes('— أسبوع 15 إلى 18 نوفمبر'), 'سطر الأسبوع: ' + msg.split('\n')[1]);
     assert.ok(msg.includes(KNIGHT_LINE), 'سطر الفارس في الرسالة:\n' + msg);
-    assert.ok(msg.includes('🏅 فارس حلقته: '), 'سطر الترشيح في الرسالة');
-    assert.doesNotMatch(msg, /نقاط هذا الأسبوع: ٠؛/, 'أرقام أسبوع 15 لا أصفار أسبوع الإجازة');
+    assert.ok(msg.includes('🏅 فارس اليوم: '), 'سطر الترشيح في الرسالة');
+    assert.doesNotMatch(msg, /⭐ نقاط الأسبوع: 0 —/, 'أرقام أسبوع 15 لا أصفار أسبوع الإجازة');
 });
 
-test('ق2 (أسبوع عادي 2026-12-06): «الماضي المكتمل» = الحرفي 2026-11-29 — 2026-12-05، والرسالة مطابقة حرفاً بحرف', async () => {
+test('ق2 (أسبوع عادي 2026-12-06): «الماضي المكتمل» = الحرفي 2026-11-29 — 2026-12-02، والرسالة مطابقة حرفاً بحرف', async () => {
     const a = normalWeek(); pick(a.h, 'previous');
     await a.h.call('renderGeneralWeeklyMessages');
-    assert.equal(datesText(a.h), '2026-11-29 — 2026-12-05');
+    assert.equal(datesText(a.h), '2026-11-29 — 2026-12-02');
     const actual = await send(a.h);
     // المرجع: الحزام نفسه بأسبوع حرفي ثابت.
     const b = normalWeek(); pick(b.h, 'previous');
-    b.h.ctx.getGeneralMessageWeek = current => current ? { startStr: '2026-12-06', endStr: '2026-12-06' } : { startStr: '2026-11-29', endStr: '2026-12-05' };
+    b.h.ctx.getGeneralMessageWeek = current => current ? { startStr: '2026-12-06', endStr: '2026-12-06' } : { startStr: '2026-11-29', endStr: '2026-12-02' };
     const expected = await send(b.h);
     assert.ok(expected && expected.includes(KNIGHT_LINE), 'المرجع فيه سطر الفارس');
     assert.equal(actual, expected);
@@ -142,24 +142,24 @@ test('ق5 (الحسم قبل القراءة): 11-15 و11-22 غير محسومي�
     pick(h, 'previous');
     await h.call('renderGeneralWeeklyMessages');
     assert.ok(calls.includes('frozen'), 'الرسم ينتظر الحسم: ' + calls.join(' ، '));
-    assert.equal(datesText(h), '2026-11-15 — 2026-11-21', 'تواريخ اللوحة بعد الحسم');
+    assert.equal(datesText(h), '2026-11-15 — 2026-11-18', 'تواريخ اللوحة بعد الحسم');
     const msg = await send(h);
     const locks = calls.filter(c => c.startsWith('lock:'));
     assert.deepEqual(locks, ['lock:2026-11-15'], 'لا لحظة يُقفل فيها أسبوع آخر: ' + calls.join(' ، '));
     const lockAt = calls.indexOf('lock:2026-11-15');
     const weekAt = calls.slice(0, lockAt).findLastIndex(c => c.startsWith('week:'));
     assert.ok(weekAt > calls.slice(0, lockAt).lastIndexOf('frozen'), 'أسبوع الإرسال محسوب بعد اكتمال الحسم: ' + calls.join(' ، '));
-    assert.ok(msg && msg.includes('الأسبوع: 2026-11-15 إلى 2026-11-21') && msg.includes(KNIGHT_LINE), 'الرسالة بأسبوع 15 وسطر الفرسان:\n' + msg);
+    assert.ok(msg && msg.includes('— أسبوع 15 إلى 18 نوفمبر') && msg.includes(KNIGHT_LINE), 'الرسالة بأسبوع 15 وسطر الفرسان:\n' + msg);
     assert.ok(Object.values(server.season().weekKnightsLog).every(r => r.weekStart !== '2026-11-15' || r.lockedAt), 'صف 11-15 مقفل');
 });
 
-test('ق6 (لا أسبوع محسوم، 2026-11-15): «الماضي المكتمل» = الحرفي 2026-11-08 — 2026-11-14 بلا خطأ', async () => {
+test('ق6 (لا أسبوع محسوم، 2026-11-15): «الماضي المكتمل» = الحرفي 2026-11-08 — 2026-11-11 بلا خطأ', async () => {
     const { h, calls } = setup('2026-11-15', { shift: 0 });
     pick(h, 'previous');
     await h.call('renderGeneralWeeklyMessages');
-    assert.equal(datesText(h), '2026-11-08 — 2026-11-14');
+    assert.equal(datesText(h), '2026-11-08 — 2026-11-11');
     const msg = await send(h);
-    assert.ok(msg && msg.includes('الأسبوع: 2026-11-08 إلى 2026-11-14'), 'الرسالة: ' + msg);
+    assert.ok(msg && msg.includes('— أسبوع 8 إلى 11 نوفمبر'), 'الرسالة: ' + msg);
     assert.deepEqual(calls.filter(c => c.startsWith('lock:')), ['lock:2026-11-08']);
     assert.deepEqual(errors(h), []);
 });
@@ -170,8 +170,8 @@ test('ق7 (الحالي بلا تغيير، يوم العودة): «الحالي
     await h.call('renderGeneralWeeklyMessages');
     assert.equal(datesText(h), '2026-11-29 — 2026-11-29');
     const msg = await send(h);
-    assert.ok(msg && msg.includes('الأسبوع: 2026-11-29 إلى 2026-11-29'), 'الرسالة: ' + msg);
-    assert.ok(msg.includes('الفرسان يُحسمون الأربعاء'), 'سطر الحالي كما في k6');
+    assert.ok(msg && msg.includes('— أسبوع 29 إلى 29 نوفمبر'), 'الرسالة: ' + msg);
+    assert.ok(!msg.includes('الفرسان يُحسمون الأربعاء') && msg.includes('🏠 التحضير المنزلي: 0 نقطة'), 'سطر الحالي المختصر');
     assert.ok(!msg.includes(KNIGHT_LINE));
     assert.deepEqual(calls.filter(c => c.startsWith('lock:')), ['lock:2026-11-29']);
     assert.deepEqual(errors(h), []);

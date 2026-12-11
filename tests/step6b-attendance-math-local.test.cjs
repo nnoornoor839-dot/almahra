@@ -217,8 +217,8 @@ test('weekly message shares calendar math but retains holiday recitations, with 
         measureEntry: () => ({ lines: 3 }), surahName: () => 'سورة وهمية', brandName: 'برنامج وهمي',
         attendanceSummary: (s, from, to) => h.ctx.calculateStudentAttendance(s, h.ctx.getGeneralSchoolDates(from, to)) };
     const msg = h.run("buildGeneralWeeklyMessage(students[0], { startStr: '2026-11-01', endStr: '2026-11-07' }, messageSettings)");
-    assert.match(msg, /الحضور: ١ من ٢ أيام مسجّلة \(٥٠٪\)/);
-    assert.match(msg, /لم يُسجَّل: ١/); assert.match(msg, /٣ سطر/);
+    assert.match(msg, /📅 الحضور: 1 من يومين \(غاب يوماً بعذر\)/);
+    assert.doesNotMatch(msg, /لم يُسجَّل/); assert.match(msg, /3 أسطر/);
 });
 
 test('2 of 3 rounds to 67 only in weekly message and Excel; eligibility retains the exact percentage', () => {
@@ -227,7 +227,8 @@ test('2 of 3 rounds to 67 only in weekly message and Excel; eligibility retains 
     h.ctx.messageSettings = { ...h.state.settings, todayStr: '2026-11-03', dayPoints: () => 0,
         brandName: 'برنامج وهمي', attendanceSummary: (s, from, to) => h.ctx.calculateStudentAttendance(s, h.ctx.getGeneralSchoolDates(from, to)) };
     const msg = h.run("buildGeneralWeeklyMessage(students[0], { startStr: '2026-11-01', endStr: '2026-11-07' }, messageSettings)");
-    assert.match(msg, /الحضور: ٢ من ٣ أيام مسجّلة \(٦٧٪\)/);
+    assert.match(msg, /📅 الحضور: 2 من 3 أيام \(غاب يوماً بغير عذر\)/);
+    assert.doesNotMatch(msg, /٪/);
     h.run('exportToExcel()');
     assert.equal(h.state.exportRows[0]['نسبة الحضور'], 67);
     assert.equal(h.attendance().attendancePct, 2 / 3 * 100);

@@ -94,7 +94,7 @@ function admin({ today = '2026-12-06', tvReveal, revealed, rows = weekRows() } =
     return { state, ctx, run, install, element, connect, snapshot: () => copy(run('getGeneralTvSnapshot()')) };
 }
 const NEW = ['knightsRevealHash', 'knightsRevealOrder', 'knightsRevealVouchers', 'knightsRevealWeekLabel', 'tvRevealSettings', 'buildKnightsReveal',
-    'startTvReveal', 'tvRevealNext', 'tvRevealReplay', 'receiveTvRevealDone', 'renderGeneralTvReveal', 'tvRevealKeydown', 'readGeneralTvReveal'];
+    'startTvReveal', 'tvRevealNext', 'tvRevealPrev', 'tvRevealReplay', 'receiveTvRevealDone', 'renderGeneralTvReveal', 'tvRevealKeydown', 'readGeneralTvReveal'];
 const withNew = o => { const h = admin(o); h.install(...NEW.filter(n => !h.run(`typeof ${n} === 'function'`))); return h; };
 const deepKeys = (v, out = []) => { if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { out.push(k); deepKeys(x, out); } return out; };
 
@@ -331,10 +331,10 @@ test('ن7 الانتقال: «التالي» أثناء الحركة يُتجا�
     off.state.revealNext(); assert.equal(off.scene(), 'h1');
     const s30 = tvClock(); s30.state.receive(tvSnapshot()); s30.state.receive(payload({ holdSeconds: 30 })); s30.state.revealNext();
     s30.run(STAND[0] + 30000); assert.equal(s30.scene(), 'h1');
-    // المفاتيح: المسافة والأسهم وPageDown ⇒ التالي؛ PageUp يُمنع بلا أثر؛ لا شيء والتركيز في حقل.
+    // المفاتيح: المسافة والأسهم وPageDown ⇒ التالي؛ PageUp ⇒ السابق؛ لا شيء والتركيز في حقل.
     const act = tvjs().revealKeyAction;
     for (const key of [' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageDown']) assert.equal(act(key, { tagName: 'BODY' }), 'next', key);
-    assert.equal(act('PageUp', { tagName: 'BODY' }), 'block');
+    assert.equal(act('PageUp', { tagName: 'BODY' }), 'prev');
     for (const key of ['Enter', 'a', 'r', 'F']) assert.equal(act(key, { tagName: 'BODY' }), null, key);
     for (const tagName of ['INPUT', 'TEXTAREA', 'SELECT']) assert.equal(act(' ', { tagName }), null, tagName);
     assert.equal(act(' ', { tagName: 'DIV', isContentEditable: true }), null);
@@ -349,6 +349,7 @@ test('ن7 المفاتيح في الصفحتين: صفحة المشرف ترسل
     assert.equal(key(' ').prevented, true); assert.equal(count(), 1);
     key('PageDown'); key('ArrowLeft'); assert.equal(count(), 3);
     assert.equal(key('PageUp').prevented, true); assert.equal(count(), 3);
+    assert.equal(h.state.sent.filter(m => m.type === 'revealPrev').length, 1, 'PageUp يرسل السابق');
     key(' ', { tagName: 'INPUT' }); assert.equal(count(), 3, 'لا يعمل والتركيز في حقل إدخال');
     // نافذة الشاشة الحقيقية: مستمع المفاتيح فيها.
     const tv = await openTv();
@@ -461,8 +462,11 @@ test('ن12 دوال الحسم والقفل والرسائل ونصوص سطر �
     const base = baseFile('index.html');
     for (const n of ['getLockedWeekKnights', 'lockWeekRows', 'lockKnightsForMessage', 'ensureWeekKnightsFrozen', 'knightsFreezeRow', 'buildWeekKnightsRow',
         'buildRevealSteps', 'knightsStoredSeason', 'knightsDisplayWeekStart', 'buildWeeklyKnightsAnnouncement', 'copyWeeklyKnightsAnnouncement',
-        'renderWeekKnightsReview', 'rankHalaqaWeekKnights', 'getDayHalaqaKnights', 'buildGeneralWeeklyMessage'])
+        'renderWeekKnightsReview', 'rankHalaqaWeekKnights', 'getDayHalaqaKnights'])
         assert.equal(source(n, html), source(n, base), n);
+    const beforeBatch12 = require('./helpers/batch-12-audit.cjs').beforeBatch12;
+    for (const n of ['buildGeneralWeeklyMessage', 'knightsMessageLines'])
+        assert.equal(source(n, beforeBatch12(html)), source(n, base), n + ' قبل الدفعة 12');
     const store = read('programs-store.js'), baseStore = baseFile('programs-store.js');
     for (const n of ['saveWeekKnightsRows', 'lockWeekRows', 'refreezeWeekKnightsRow', 'saveRisingStar', 'updateSettings']) {
         // من بداية الدالة إلى بداية الخاصية التالية في الكائن (أياً كان شكل نهايتها).

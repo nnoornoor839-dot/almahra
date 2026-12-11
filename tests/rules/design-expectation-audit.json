@@ -15636,7 +15636,8 @@
     "33": "بطاقة ح: رسائل أولياء الأمور باسم برنامج الحوافز وتوقيعه الثلاثي وسطر تحفيزي وبلا التاريخ الهجري",
     "34": "بطاقة ط: دخول المعلم بالرابط بصندوق انتظار ورسائل متدرجة ومهلة 15 ث ومحاولة ثانية وزر إعادة المحاولة وتفريق نص الخطأ، بلا تغيير في رفض رابط معلم آخر",
     "35": "بطاقة ي: مسودة المعلم — ما أُكِّد ولم يُحفظ يبقى على جهاز المعلم لليوم نفسه بمفتاح محلي واحد وشارة «مسودة» وخطوة دليل سابعة، بلا كتابة في السحابة قبل الحفظ وبلا تغيير في وضع المشرف أو حمولة الحفظ",
-    "36": "بطاقة «إعلان فرسان الأسبوع التشويقي» على شاشة التلفاز: شريحة «ترقبوا» مكان شريحة الفرسان حتى علامة «أُعلن» لكل فترة، وتسلسل الإعلان (افتتاح، حلقة حلقة، ختام) بمحرّك النموذج المغلق وآلة حالات الشاشة وأزرار المشرف ومفاتيح قلم العروض، وقسيمة كل فارس بلا إرسال قيمتها، وعلامة revealedWeeks في وثيقة الموسم؛ بلا تغيير في الحسم والقفل والرسائل والقواعد"
+    "36": "بطاقة «إعلان فرسان الأسبوع التشويقي» على شاشة التلفاز: شريحة «ترقبوا» مكان شريحة الفرسان حتى علامة «أُعلن» لكل فترة، وتسلسل الإعلان (افتتاح، حلقة حلقة، ختام) بمحرّك النموذج المغلق وآلة حالات الشاشة وأزرار المشرف ومفاتيح قلم العروض، وقسيمة كل فارس بلا إرسال قيمتها، وعلامة revealedWeeks في وثيقة الموسم؛ بلا تغيير في الحسم والقفل والرسائل والقواعد",
+    "37": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير"
   },
   "files": [
     {
@@ -48773,6 +48774,7 @@
       }
     ],
     "reverseChain": [
+      "batch12",
       "tvKnightsReveal",
       "teacherDraft",
       "teacherLoginWait",
@@ -48847,6 +48849,2132 @@
       {
         "file": "tv-reveal.js",
         "sha256": "e27ea799e4697ba380d17c2ddf56d6ff6ee793b79c9ec4d1754d751de4ee25d2"
+      }
+    ]
+  },
+  "batch12": {
+    "category": 37,
+    "baseline": "8da66c1",
+    "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+    "changes": [
+      {
+        "file": "index.html",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "ab1e293333acd95e3cc8e6e5ac949af0a9b428032f5cb722738ede0bd8da8eca",
+        "sha256": "ce41a4b48d52d8b75c3250f6c5cc60825c21feee6443c05d6932417826275a40",
+        "hunks": [
+          {
+            "oldLine": 132,
+            "newLine": 132,
+            "before": [
+              "        /* إعلان فرسان الأسبوع: لوحة تشغيل المشرف فوق شبكة الإعدادات حين تكون الشاشة موصولة (لا تُرسل للشاشة) */"
+            ],
+            "after": [
+              "        /* إعلان فرسان الأسبوع: لوحة تشغيل المشرف في الرئيسية حين تكون الشاشة موصولة (لا تُرسل للشاشة) */"
+            ]
+          },
+          {
+            "oldLine": 146,
+            "newLine": 147,
+            "before": [],
+            "after": [
+              "        .general-tv-open-hint { color: var(--ink-2); background: none; border: 0; border-radius: 0; cursor: default; text-align: start;",
+              "            margin: 0 0 var(--general-space-3); padding: 0; font: var(--general-weight-bold) 15px var(--general-font); }",
+              "        .general-tv-open-hint[hidden] { display: none !important; }"
+            ]
+          },
+          {
+            "oldLine": 748,
+            "newLine": 752,
+            "before": [],
+            "after": [
+              "body.teacher-mode #generalQuickSection .tch-behavior-locked { color:var(--ink-2); font-weight:700; }"
+            ]
+          },
+          {
+            "oldLine": 800,
+            "newLine": 805,
+            "before": [],
+            "after": [
+              "        body.teacher-mode #generalQuickSection #quickDisciplineAll:disabled, body.teacher-mode #generalQuickSection #generalCriteriaAllBtn:disabled, body.teacher-mode #generalQuickSection #generalCriteriaExceptions:disabled { background:var(--disabled-bg); color:var(--disabled-text); border-color:var(--disabled-bg); cursor:not-allowed; }"
+            ]
+          },
+          {
+            "oldLine": 1713,
+            "newLine": 1719,
+            "before": [],
+            "after": [
+              "                <p id=\"generalTvRevealOpenHint\" class=\"general-tv-open-hint no-print\" role=\"status\" hidden>افتح شاشة العرض ليظهر زر إعلان الفرسان</p>",
+              "                <section id=\"generalTvReveal\" class=\"general-tv-reveal no-print\" hidden aria-labelledby=\"tvRevealTitle\">",
+              "                    <h3 id=\"tvRevealTitle\">إعلان فرسان الأسبوع</h3>",
+              "                    <div class=\"gtr-actions\">",
+              "                        <button type=\"button\" id=\"tvRevealStart\" class=\"primary\" onclick=\"startTvReveal(); if (event.detail) this.blur()\">ابدأ إعلان الفرسان</button>",
+              "                        <button type=\"button\" id=\"tvRevealNext\" class=\"primary\" onclick=\"tvRevealNext(); if (event.detail) this.blur()\">التالي</button>",
+              "                        <button type=\"button\" id=\"tvRevealReplay\" onclick=\"tvRevealReplay(); if (event.detail) this.blur()\">أعد هذه الحلقة</button>",
+              "                        <button type=\"button\" id=\"tvRevealAgain\" onclick=\"startTvReveal(); if (event.detail) this.blur()\">أعد إعلان الفرسان</button>",
+              "                    </div>",
+              "                    <p id=\"tvRevealHint\" class=\"gtr-hint\" role=\"status\" hidden>الشاشة في وقت الصلاة؛ يبدأ الإعلان بعدها بضغطة «ابدأ»</p>",
+              "                    <div id=\"tvRevealVouchers\" class=\"gtr-vouchers\"></div>",
+              "                </section>"
+            ]
+          },
+          {
+            "oldLine": 1810,
+            "newLine": 1827,
+            "before": [
+              "                <section id=\"generalTvReveal\" class=\"general-tv-reveal no-print\" hidden aria-labelledby=\"tvRevealTitle\">",
+              "                    <h3 id=\"tvRevealTitle\">إعلان فرسان الأسبوع</h3>",
+              "                    <div class=\"gtr-actions\">",
+              "                        <button type=\"button\" id=\"tvRevealStart\" class=\"primary\" onclick=\"startTvReveal(); if (event.detail) this.blur()\">ابدأ إعلان الفرسان</button>",
+              "                        <button type=\"button\" id=\"tvRevealNext\" class=\"primary\" onclick=\"tvRevealNext(); if (event.detail) this.blur()\">التالي</button>",
+              "                        <button type=\"button\" id=\"tvRevealReplay\" onclick=\"tvRevealReplay(); if (event.detail) this.blur()\">أعد هذه الحلقة</button>",
+              "                        <button type=\"button\" id=\"tvRevealAgain\" onclick=\"startTvReveal(); if (event.detail) this.blur()\">أعد إعلان الفرسان</button>",
+              "                    </div>",
+              "                    <p id=\"tvRevealHint\" class=\"gtr-hint\" role=\"status\" hidden>الشاشة في وقت الصلاة؛ يبدأ الإعلان بعدها بضغطة «ابدأ»</p>",
+              "                    <div id=\"tvRevealVouchers\" class=\"gtr-vouchers\"></div>",
+              "                </section>"
+            ],
+            "after": []
+          },
+          {
+            "oldLine": 3342,
+            "newLine": 3348,
+            "before": [
+              "        const PARENT_BRAND_SIGNATURE = 'برنامج الحوافز\\nالشؤون التعليمية\\nجمعية أفضلكم';",
+              "        const PARENT_MOTIVATION_LINE = 'حفظ ابنك يبدأ من البيت: اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';"
+            ],
+            "after": [
+              "        const PARENT_BRAND_SIGNATURE = 'برنامج الحوافز — جمعية أفضلكم';",
+              "        const PARENT_MOTIVATION_LINE = 'اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';"
+            ]
+          },
+          {
+            "oldLine": 4912,
+            "newLine": 4918,
+            "before": [
+              "                        ...(knightsRevealPending(period) ? { revealPending: knightsRevealPending(period) } : {}),"
+            ],
+            "after": [
+              "                        ...(knightsRevealPending(period, group.map(t => t.name).join(' و')) ? { revealPending: knightsRevealPending(period, group.map(t => t.name).join(' و')) } : {}),"
+            ]
+          },
+          {
+            "oldLine": 4987,
+            "newLine": 4994,
+            "before": [],
+            "after": [
+              "                if (data?.type === 'revealBack') {",
+              "                    if (generalTv.reveal?.id === data.id) { generalTv.reveal.done = false; renderGeneralTvReveal(); }",
+              "                    return;",
+              "                }",
+              "                // ص2 (ملحق 2): الشاشة عادت إلى الختام بعد رجوع؛ العلامة مكتوبة أصلاً فلا كتابة هنا.",
+              "                if (data?.type === 'revealFinale') {",
+              "                    if (generalTv.reveal?.id === data.id) { generalTv.reveal.done = true; renderGeneralTvReveal(); }",
+              "                    return;",
+              "                }"
+            ]
+          },
+          {
+            "oldLine": 5037,
+            "newLine": 5052,
+            "before": [
+              "        function knightsRevealPending(period) {",
+              "            const { weekStart, rows } = knightsRevealRows(period);",
+              "            if (!rows.length || knightsRevealedWeeks()[weekStart + '|' + period]) return null;",
+              "            return { stageName: [...new Set(rows.map(row => row.stageName).filter(Boolean))].join(' و'), weekLabel: knightsRevealWeekLabel(weekStart, rows[0].weekEnd) };"
+            ],
+            "after": [
+              "        function knightsRevealPending(period, stageName = '') {",
+              "            const thisWeek = getWeekStartDate(todayStr);",
+              "            const day = schoolCivilDate(todayStr).getDay();",
+              "            const weekStart = day >= 3 ? thisWeek : addDaysToDateStr(thisWeek, -7);",
+              "            const weekEnd = addDaysToDateStr(weekStart, 3);",
+              "            if (!getGeneralSchoolDates(weekStart, weekEnd).length) return null;",
+              "            if (knightsRevealedWeeks()[weekStart + '|' + period]) return null;",
+              "            // ص3 (ملحق 2): الأحد–الثلاثاء: أسبوع مجمَّد بلا فارس لهذه الفترة ⇒ لا «ترقبوا» (لا إعلان يمحوها). قبل التجميد تبقى (ج4).",
+              "            if (day < 3) {",
+              "                const season = knightsStoredSeason();",
+              "                if (season.frozenWeeks?.[weekStart] && !season.weekKnightsLog.some(row => row.weekStart === weekStart && row.period === period && row.lockedAt && row.knights?.length)) return null;",
+              "            }",
+              "            return { stageName, weekLabel: knightsRevealWeekLabel(weekStart, weekEnd) };"
+            ]
+          },
+          {
+            "oldLine": 5105,
+            "newLine": 5130,
+            "before": [],
+            "after": [
+              "        function tvRevealPrev() {",
+              "            if (generalTv.reveal) postGeneralTv({ type: 'revealPrev', id: generalTv.reveal.id });",
+              "        }"
+            ]
+          },
+          {
+            "oldLine": 5129,
+            "newLine": 5157,
+            "before": [],
+            "after": [
+              "            const openHint = document.getElementById('generalTvRevealOpenHint');",
+              "            if (openHint) openHint.hidden = live || !isGeneralProgram() || !window.almahraAuth?.isAdmin?.();"
+            ]
+          },
+          {
+            "oldLine": 5147,
+            "newLine": 5176,
+            "before": [
+              "        // قلم العروض يرسل مفاتيحه إلى النافذة التي عليها التركيز؛ بعد «ابدأ» هي صفحة المشرف: المسافة والأسهم وPageDown ⇒ «التالي»، وPageUp بلا أثر."
+            ],
+            "after": [
+              "        // قلم العروض يرسل مفاتيحه إلى النافذة التي عليها التركيز؛ PageUp يرجع إلى المشهد السابق."
+            ]
+          },
+          {
+            "oldLine": 5154,
+            "newLine": 5183,
+            "before": [
+              "            else if (event.key === 'PageUp') event.preventDefault();"
+            ],
+            "after": [
+              "            else if (event.key === 'PageUp') { event.preventDefault(); tvRevealPrev(); }"
+            ]
+          },
+          {
+            "oldLine": 9718,
+            "newLine": 9747,
+            "before": [
+              "        function knightsMessageLines(student, rows, weekIsFrozen) {",
+              "            if (!weekIsFrozen) return ['الفرسان يُحسمون الأربعاء'];",
+              "            const row = knightsMessageRow(student, rows);",
+              "            if (!row) return [];",
+              "            const nominee = row.nominees.find(s => String(s.id) === String(student.id));",
+              "            const lines = [], knight = row.knights.find(s => String(s.id) === String(student.id));"
+            ],
+            "after": [
+              "        function knightsMessageLines(student, rows, weekIsFrozen, homePrepPoints = 0) {",
+              "            const row = weekIsFrozen ? knightsMessageRow(student, rows) : null;",
+              "            const nominee = row?.nominees.find(s => String(s.id) === String(student.id));",
+              "            const lines = [], knight = row?.knights.find(s => String(s.id) === String(student.id));"
+            ]
+          },
+          {
+            "oldLine": 9726,
+            "newLine": 9753,
+            "before": [
+              "            if (nominee?.nominations.length) lines.push('🏅 فارس حلقته: ' + knightsDaysText(nominee.nominations.length) + ' من ' + nominee.attendance.schoolDays);",
+              "            const homePrep = row.homePrepPointsTenths?.[String(student.id)] ?? nominee?.homePrepPointsTenths ?? 0;",
+              "            if (homePrep > 0) lines.push('🏠 التحضير المنزلي: ' + homePrep / 10 + ' نقطة');"
+            ],
+            "after": [
+              "            if (nominee?.nominations.length) lines.push('🏅 فارس اليوم: ' + knightsDaysText(nominee.nominations.length) + ' من ' + nominee.attendance.schoolDays);",
+              "            const value = (row?.homePrepPointsTenths?.[String(student.id)] ?? nominee?.homePrepPointsTenths ?? Math.round(homePrepPoints * 10)) / 10;",
+              "            const pointsText = value === 0 ? '0 نقطة' : value === 1 ? 'نقطة واحدة' : value === 2 ? 'نقطتان'",
+              "                : Number.isInteger(value) && value >= 3 && value <= 10 ? value + ' نقاط' : value + ' نقطة';",
+              "            lines.push('🏠 التحضير المنزلي: ' + pointsText);"
+            ]
+          },
+          {
+            "oldLine": 10317,
+            "newLine": 10347,
+            "before": [],
+            "after": [
+              "            const optInIds = new Set(criteria.filter(c => c.optIn).map(c => c.id));",
+              "            const behaviorLocked = isGeneralProgram() && !!window.almahraAuth?.isTeacher?.()",
+              "                && Object.keys(saved).some(id => !optInIds.has(id));"
+            ]
+          },
+          {
+            "oldLine": 10331,
+            "newLine": 10363,
+            "before": [
+              "                               data-cid=\"${c.id}\" data-pts=\"${c.points}\" ${saved[c.id] !== undefined ? 'checked' : ''}"
+            ],
+            "after": [
+              "                               data-cid=\"${c.id}\" data-pts=\"${c.points}\" ${saved[c.id] !== undefined ? 'checked' : ''} ${behaviorLocked ? 'disabled' : ''}"
+            ]
+          },
+          {
+            "oldLine": 10366,
+            "newLine": 10398,
+            "before": [
+              "                    cb.disabled = off;"
+            ],
+            "after": [
+              "                    cb.disabled = off || (cb.dataset.optin !== 'true' && !!generalQuickEntry.behaviorLocked);"
+            ]
+          },
+          {
+            "oldLine": 10493,
+            "newLine": 10525,
+            "before": [
+              "        const generalQuickEntry = { grades: { new: '', review: '' }, newStart: null, locked: false, previewKey: null, homes: null, context: null, dateStr: null, initial: {}, positionAtOpen: null, needsPosition: false, attempted: false };"
+            ],
+            "after": [
+              "        const generalQuickEntry = { grades: { new: '', review: '' }, newStart: null, locked: false, behaviorLocked: false, previewKey: null, homes: null, context: null, dateStr: null, initial: {}, positionAtOpen: null, needsPosition: false, attempted: false };"
+            ]
+          },
+          {
+            "oldLine": 10629,
+            "newLine": 10661,
+            "before": [
+              "                dateStr, initial: {}, attempted: false });"
+            ],
+            "after": [
+              "                dateStr, initial: {}, attempted: false, behaviorLocked: isGeneralProgram() && teacherModeQuick",
+              "                    && Object.keys(student?.history?.[dateStr]?.criteria || {}).some(id => !getActiveCriteria().some(c => c.id === id && c.optIn)) });"
+            ]
+          },
+          {
+            "oldLine": 10836,
+            "newLine": 10869,
+            "before": [
+              "                if (draft.behavior && draft.confirmed?.behavior) {"
+            ],
+            "after": [
+              "                if (draft.behavior && draft.confirmed?.behavior && !generalQuickEntry.behaviorLocked) {"
+            ]
+          },
+          {
+            "oldLine": 10916,
+            "newLine": 10949,
+            "before": [
+              "                card.innerHTML = `<div class=\"tch-acc-head\"><button type=\"button\" class=\"tch-acc-toggle\" aria-expanded=\"false\">${pause && kind === 'new' ? '' : teacherChevron(false)}<span class=\"tch-acc-label\"><span>${title}</span><span class=\"tch-acc-sum\" hidden></span></span></button>${pause && kind === 'new' ? '' : '<button type=\"button\" class=\"tch-confirm\" aria-pressed=\"false\">تأكيد</button>'}</div><div class=\"tch-acc-body\" hidden></div>`;"
+            ],
+            "after": [
+              "                card.innerHTML = `<div class=\"tch-acc-head\"><button type=\"button\" class=\"tch-acc-toggle\" aria-expanded=\"false\">${pause && kind === 'new' ? '' : teacherChevron(false)}<span class=\"tch-acc-label\"><span>${title}</span><span class=\"tch-acc-sum\" hidden></span></span></button>${kind === 'behavior' && generalQuickEntry.behaviorLocked ? '<span class=\"tch-behavior-locked\">السلوك مسجَّل اليوم</span>' : pause && kind === 'new' ? '' : '<button type=\"button\" class=\"tch-confirm\" aria-pressed=\"false\">تأكيد</button>'}</div><div class=\"tch-acc-body\" hidden></div>`;"
+            ]
+          },
+          {
+            "oldLine": 10923,
+            "newLine": 10957,
+            "before": [],
+            "after": [
+              "                    // ص1 (ملحق 2): الزران الثابتان يُضبطان في كل فتح بقدر القفل، فلا يبقى تعطيل طالب مقفل لمن بعده.",
+              "                    const behaviorLocked = !!generalQuickEntry.behaviorLocked;",
+              "                    criteria.querySelector('#quickDisciplineAll').disabled = behaviorLocked;",
+              "                    criteria.querySelector('#generalCriteriaAllBtn').disabled = behaviorLocked;",
+              "                    criteria.querySelector('#generalCriteriaExceptions').disabled = behaviorLocked;"
+            ]
+          },
+          {
+            "oldLine": 10990,
+            "newLine": 11028,
+            "before": [
+              "                document.querySelectorAll('.crit-box').forEach(cb => keep(cb,'checked',Object.hasOwn(initial,cb.dataset.cid)));"
+            ],
+            "after": [
+              "                document.querySelectorAll('.crit-box').forEach(cb => {",
+              "                    if (!generalQuickEntry.behaviorLocked || cb.dataset.optin !== 'true') keep(cb,'checked',Object.hasOwn(initial,cb.dataset.cid));",
+              "                });"
+            ]
+          },
+          {
+            "oldLine": 11026,
+            "newLine": 11066,
+            "before": [
+              "            if (!teacherAcc || kind === 'new' && teacherAcc.paused) return;"
+            ],
+            "after": [
+              "            if (!teacherAcc || kind === 'new' && teacherAcc.paused || kind === 'behavior' && generalQuickEntry.behaviorLocked) return;"
+            ]
+          },
+          {
+            "oldLine": 11048,
+            "newLine": 11088,
+            "before": [
+              "            const behaviorDirty = !teacherAcc.confirmed.behavior && (document.querySelector('#generalQuickPanels [data-sec=\"behavior\"] .crit-box:checked') || document.getElementById('quickDisciplineHome')?.getAttribute('aria-pressed') === 'true');"
+            ],
+            "after": [
+              "            const behaviorDirty = !generalQuickEntry.behaviorLocked && !teacherAcc.confirmed.behavior && (document.querySelector('#generalQuickPanels [data-sec=\"behavior\"] .crit-box:checked') || document.getElementById('quickDisciplineHome')?.getAttribute('aria-pressed') === 'true');"
+            ]
+          },
+          {
+            "oldLine": 11432,
+            "newLine": 11472,
+            "before": [
+              "            if (!isGeneralProgram() || generalUndoInProgress) return;"
+            ],
+            "after": [
+              "            if (!isGeneralProgram() || generalUndoInProgress || generalQuickEntry.behaviorLocked) return;"
+            ]
+          },
+          {
+            "oldLine": 11442,
+            "newLine": 11483,
+            "before": [],
+            "after": [
+              "            if (generalQuickEntry.behaviorLocked) {",
+              "                const optIns = new Set(getActiveCriteria().filter(c => c.optIn).map(c => c.id));",
+              "                for (const [id, points] of Object.entries(criteriaAtOpen.sel || {})) if (!optIns.has(id)) selection[id] = points;",
+              "            }"
+            ]
+          },
+          {
+            "oldLine": 12323,
+            "newLine": 12367,
+            "before": [
+              "            const number = n => (Math.round(n * 10) / 10).toLocaleString('ar-EG', { maximumFractionDigits: 1 });"
+            ],
+            "after": [
+              "            const number = n => String(Math.round((Number(n) || 0) * 10) / 10);"
+            ]
+          },
+          {
+            "oldLine": 12326,
+            "newLine": 12370,
+            "before": [
+              "            const weekStart = ds => {",
+              "                const d = date(ds);",
+              "                d.setDate(d.getDate() - d.getDay());",
+              "                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');",
+              "            };"
+            ],
+            "after": []
+          },
+          {
+            "oldLine": 12344,
+            "newLine": 12384,
+            "before": [],
+            "after": [
+              "            const linesText = n => n === 1 ? 'سطر واحد' : n === 2 ? 'سطران' : number(n) + ' '",
+              "                + (Number.isInteger(n) && n >= 3 && n <= 10 ? 'أسطر' : Number.isInteger(n) && n >= 11 ? 'سطراً' : 'سطر');"
+            ]
+          },
+          {
+            "oldLine": 12354,
+            "newLine": 12395,
+            "before": [
+              "                return unavailable ? 'تعذر قياس بعض التسجيلات' : number(lines) + ' سطر';"
+            ],
+            "after": [
+              "                return unavailable ? 'تعذّر القياس' : linesText(Math.round(lines * 10) / 10);"
+            ]
+          },
+          {
+            "oldLine": 12356,
+            "newLine": 12397,
+            "before": [
+              "            const range = e => {",
+              "                const from = e.spec?.from, to = e.spec?.to;"
+            ],
+            "after": [
+              "            const range = (first, last) => {",
+              "                const from = first.spec?.from, to = last.spec?.to;"
+            ]
+          },
+          {
+            "oldLine": 12363,
+            "newLine": 12404,
+            "before": [
+              "            const { actualDays: attended, excused, unexcused, unrecorded } = att;"
+            ],
+            "after": [
+              "            const { actualDays: attended, excused, unexcused } = att;"
+            ]
+          },
+          {
+            "oldLine": 12365,
+            "newLine": 12406,
+            "before": [
+              "            const past = new Map();",
+              "            Object.keys(history).filter(ds => ds < week.startStr && /^\\d{4}-\\d{2}-\\d{2}$/.test(ds) && working(ds)",
+              "                && (history[ds]?.attended === true || history[ds]?.attended === false || Object.keys(history[ds]?.entries || {}).length > 0))",
+              "                .forEach(ds => { const start = weekStart(ds); past.set(start, (past.get(start) || 0) + pointsFor(history[ds])); });",
+              "            const average = past.size ? Array.from(past.values()).reduce((sum, p) => sum + p, 0) / past.size : null;",
+              "            const newRanges = newEntries.length ? newEntries.map(range).join('؛ ') : 'لا تسجيل جديد';",
+              "            return `السلام عليكم ورحمة الله وبركاته\\n`",
+              "                + `تقرير الطالب: ${student.name}\\n`",
+              "                + `الأسبوع: ${week.startStr} إلى ${week.endStr}\\n\\n`",
+              "                + `الحفظ الجديد: ${newRanges} — ${quantity(newEntries)}\\n`",
+              "                + `المراجعة: ${quantity(reviewEntries)}\\n`",
+              "                + `الحضور: ${number(attended)} من ${number(att.expectedDays)} أيام مسجّلة (${number(Math.round(att.attendancePct))}٪)؛ الغياب: ${number(att.absences)}؛ بعذر: ${number(excused)}؛ بغير عذر: ${number(unexcused)}`",
+              "                + `؛ لم يُسجَّل: ${number(unrecorded)}\\n`",
+              "                + `نقاط هذا الأسبوع: ${number(currentPoints)}؛ ${average === null ? 'أول أسبوع' : `متوسط أسابيعه السابقة: ${number(average)}`}\\n\\n`",
+              "                + (() => { const lines = knightsMessageLines(student, (settings.weekKnightsRows || []).filter(r => r.weekStart === week.startStr), settings.weekIsFrozen === true); return lines.length ? lines.join('\\n') + '\\n\\n' : ''; })()",
+              "                + PARENT_MOTIVATION_LINE + '\\n\\n'",
+              "                + settings.brandName;"
+            ],
+            "after": [
+              "            const dayName = n => n === 1 ? 'يوماً' : n === 2 ? 'يومين' : number(n) + ' أيام';",
+              "            // ص4 (ملحق 2): مقام الحضور بعربية سليمة: يوم واحد، يومين، 3–10 أيام، 11 فأكثر يوماً؛ بلا أيام ⇒ «لا تسجيل هذا الأسبوع».",
+              "            const expectedDays = Number(att.expectedDays) || 0;",
+              "            const expectedOf = n => n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : number(n) + (n <= 10 ? ' أيام' : ' يوماً');",
+              "            const unknown = Math.max(0, (att.absences || 0) - (excused || 0) - (unexcused || 0));",
+              "            const absence = [[excused, ' بعذر'], [unexcused, ' بغير عذر'], [unknown, '']]",
+              "                .filter(([n]) => n > 0).map(([n, suffix]) => dayName(n) + suffix).join(' و');",
+              "            const startDay = Number(week.startStr.slice(8)), endDay = Number(week.endStr.slice(8));",
+              "            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];",
+              "            const startMonth = months[Number(week.startStr.slice(5, 7)) - 1], endMonth = months[Number(week.endStr.slice(5, 7)) - 1];",
+              "            const weekLabel = startMonth === endMonth ? `${startDay} إلى ${endDay} ${endMonth}` : `${startDay} ${startMonth} إلى ${endDay} ${endMonth}`;",
+              "            const schoolDates = (settings.schoolDates || dates).filter(ds => !student.joinedOn || ds >= student.joinedOn);",
+              "            const homePrepPoints = schoolDates.reduce((sum, ds) => sum + Math.max(0, Math.round((Number(history[ds]?.criteria?.homeprep) || 0) * 10)), 0) / 10;",
+              "            const knightLines = knightsMessageLines(student, (settings.weekKnightsRows || []).filter(r => r.weekStart === week.startStr), settings.weekIsFrozen === true, homePrepPoints);",
+              "            const message = `السلام عليكم ورحمة الله وبركاته\\n`",
+              "                + `تقرير ${student.name} — أسبوع ${weekLabel}\\n\\n`",
+              "                + (newEntries.length ? `📖 الحفظ الجديد: ${range(newEntries[0], newEntries.at(-1))} — ${quantity(newEntries)}\\n` : '📖 الحفظ الجديد: لا تسجيل هذا الأسبوع\\n')",
+              "                + (reviewEntries.length ? `🔁 المراجعة: ${quantity(reviewEntries)}\\n` : '🔁 المراجعة: لا مراجعة هذا الأسبوع\\n')",
+              "                + (expectedDays ? `📅 الحضور: ${number(attended)} من ${expectedOf(expectedDays)}${absence ? ` (غاب ${absence})` : ''}\\n` : '📅 الحضور: لا تسجيل هذا الأسبوع\\n')",
+              "                + `⭐ نقاط الأسبوع: ${number(currentPoints)} — نقاط الموسم: ${number(getCumulativeStats(student).tripPoints)}\\n\\n`",
+              "                + knightLines.join('\\n') + '\\n\\n'",
+              "                + PARENT_MOTIVATION_LINE + '\\n\\n' + settings.brandName;",
+              "            return message.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));"
+            ]
+          },
+          {
+            "oldLine": 12386,
+            "newLine": 12433,
+            "before": [
+              "            return { startStr, endStr: current ? todayStr : addDaysToDateStr(startStr, 6) };"
+            ],
+            "after": [
+              "            return { startStr, endStr: current ? todayStr : addDaysToDateStr(startStr, 3) };"
+            ]
+          },
+          {
+            "oldLine": 12420,
+            "newLine": 12468,
+            "before": [],
+            "after": [
+              "                schoolDates: getGeneralSchoolDates(week.startStr, week.endStr),"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/helpers/tv-harness.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "4598191bafb309e9d3ee5c99004b163bb0326adf8f70725901d1f7c5e75526cb",
+        "sha256": "33a4b3c6064f6a87387f7f8e6bc18d91eec6e93f6f058962872d6db5fb0fa29b",
+        "hunks": [
+          {
+            "oldLine": 22,
+            "newLine": 22,
+            "before": [
+              "    for (const name of ['formatDateLocal', 'getWeekStartDate', 'addDaysToDateStr', 'getTiers', 'studentTierId', 'getTierById', 'noLevelReason', 'getStudentHalaqa', 'generalAttendanceStart', 'calculateStudentAttendance', 'getGeneralAttendanceEligibility', 'getAttendanceState'])"
+            ],
+            "after": [
+              "    for (const name of ['formatDateLocal', 'getWeekStartDate', 'addDaysToDateStr', 'getTiers', 'studentTierId', 'getTierById', 'noLevelReason', 'getStudentHalaqa', 'generalAttendanceStart', 'calculateStudentAttendance', 'getGeneralAttendanceEligibility', 'getAttendanceState', 'schoolCivilDate', 'isSeasonCalendarComplete', 'getSchoolDayInfo', 'getGeneralSchoolDates'])"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/helpers/tv-knights-reveal-audit.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "d0079a5f14892b08e4f173eca8de7bc57a03ddf20465ee53ee3b42d516e6439a",
+        "sha256": "6b211993f880f13da2371e2e297eb179a220234047f4c7d40d453cce9be1f541",
+        "hunks": [
+          {
+            "oldLine": 7,
+            "newLine": 7,
+            "before": [
+              "    text = text.replaceAll('\\r\\n', '\\n');"
+            ],
+            "after": [
+              "    text = require('./batch-12-audit.cjs').beforeBatch12(text, file);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/journey-fixes-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "d4ee92c7c6cbd1064d252e8dc91dbd25bb99b280144357c260014884ed17119d",
+        "sha256": "202971f57e5c4616e6211131f78a56faaad1b637fd08edcff66934c71b3341e0",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 69,
+            "newLine": 69,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 71,
+            "newLine": 71,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-last-week-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "fcdd202fa3a482ba4a5c003a3f8f3b35f88a376e61cad827c4c3753579540d82",
+        "sha256": "827397d6a4376fc259c38ecaa3798a4cee80457cb2ff79e69e970b39ecad47c9",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(row => row.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-lines-x3-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "6d9239d1f7c98ddf5a75b023969020a6cdfe5db5eb94cb804de14035b7f1a764",
+        "sha256": "6e46e2b630cc87df456da0c0b8dd1f8ff865c6b36d12d6da6356862e7fba8a8a",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 51,
+            "newLine": 51,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 53,
+            "newLine": 53,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "1f12e0b1dc035239add84728df2c145b4aa1a0d17f45de39f87ed2ec592af983",
+        "sha256": "e5e7d03eb6fa85df3ff01935d96986684dba353ab1710720335b7f51b9259c0a",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p2-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "e1d67a7fbbba9c8b811e9c9e3864dca8bc5028ddad1abe7f869f32ff42e3c54e",
+        "sha256": "1e9b3b6818ef9e9d6d308bc006d7d14d8e3bb09bcbe4629b73969a1a6ebbbf0b",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p3-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "1d34f24d01f25a4f22b1d5dfe6687eb1fd96dad15c8ef8c1531a4bdb7936be92",
+        "sha256": "adad88ff0b93da0554c8e0d035ee7530e3374c7775ef5e1ba3beefe601bbdefe",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p4-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "2c09115a7b9266defa17a26188221cef1a7565e0753d73786702f77ae15e1cf5",
+        "sha256": "5a50630537711db3b4ebe40e08665113c15bc388d78d486467859009566e353b",
+        "hunks": [
+          {
+            "oldLine": 27,
+            "newLine": 27,
+            "before": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-owner-auto-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "ce5e2a9887282a4818397a040e8848576b2249f977441b0dc44c50792c74eae7",
+        "sha256": "c670f694d7bce68a6526322ecdcf04b079a5f9d2e8be901da56450412e3f7ce2",
+        "hunks": [
+          {
+            "oldLine": 272,
+            "newLine": 272,
+            "before": [
+              "    for (const row of old) for (const line of await h.call('knightsMessageLines', student, [row], true)) assert.ok(decodeURIComponent(h.ctx.window.location.href).includes(line));"
+            ],
+            "after": [
+              "    for (const row of old) for (const line of await h.call('knightsMessageLines', student, [row], true, 0)) assert.ok(decodeURIComponent(h.ctx.window.location.href).includes(line));"
+            ]
+          },
+          {
+            "oldLine": 326,
+            "newLine": 326,
+            "before": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ],
+            "after": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-r2-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "26436985b43a08cffcbac20d26daba158f25705bf42caebccf75a054bd2c91a6",
+        "sha256": "e8851b4f8c9c7adb5a462df9f6a7038bc691ba25010defa6610d918750719ce4",
+        "hunks": [
+          {
+            "oldLine": 30,
+            "newLine": 30,
+            "before": [
+              "    assert.equal(createHash('sha256').update(fs.readFileSync(root + '/tests/rules/knights-r2-answer-key.json')).digest('hex'),"
+            ],
+            "after": [
+              "    assert.equal(createHash('sha256').update(require('./helpers/batch-12-audit.cjs').beforeBatch12(fs.readFileSync(root + '/tests/rules/knights-r2-answer-key.json', 'utf8'), 'tests/rules/knights-r2-answer-key.json')).digest('hex'),"
+            ]
+          },
+          {
+            "oldLine": 229,
+            "newLine": 229,
+            "before": [
+              "    const expected = ['🏆 فارس حلقته للأسبوع', '🏅 فارس حلقته: يومان من 4'];"
+            ],
+            "after": [
+              "    const expected = ['🏆 فارس حلقته للأسبوع', '🏅 فارس اليوم: يومان من 4', '🏠 التحضير المنزلي: 0 نقطة'];"
+            ]
+          },
+          {
+            "oldLine": 268,
+            "newLine": 268,
+            "before": [
+              "test('r2 general weekly message adds the fixed lines immediately after points and preserves every original byte', () => {"
+            ],
+            "after": [
+              "test('r2 general weekly message matches every approved byte for all students and frozen states', () => {"
+            ]
+          },
+          {
+            "oldLine": 272,
+            "newLine": 272,
+            "before": [
+              "    // بطاقة «ح» 2026-11-25: بلا الهجري في سطر الأسبوع، والسطر التحفيزي بين سطور الفرسان والتوقيع."
+            ],
+            "after": []
+          },
+          {
+            "oldLine": 273,
+            "newLine": 273,
+            "before": [],
+            "after": [
+              "    h.ctx.getCumulativeStats=()=>({tripPoints:412});",
+              "    const exact=require('./rules/knights-r2-batch12-message-hashes.json');"
+            ]
+          },
+          {
+            "oldLine": 276,
+            "newLine": 277,
+            "before": [
+              "            measureEntry:()=>({lines:1}),surahName:()=>'سورة وهمية',brandName:'اسم البرنامج',attendanceSummary:()=>({actualDays:4,expectedDays:4,attendancePct:100,absences:0,excused:0,unexcused:0,unrecorded:0})};"
+            ],
+            "after": [
+              "            measureEntry:()=>({lines:1}),surahName:()=>\"سورة وهمية\",brandName:\"اسم البرنامج\",attendanceSummary:()=>({actualDays:4,expectedDays:4,attendancePct:100,absences:0,excused:0,unexcused:0,unrecorded:0})};"
+            ]
+          },
+          {
+            "oldLine": 278,
+            "newLine": 279,
+            "before": [
+              "        const lines=frozen?key.messages[s.name]:key.unfrozen;",
+              "        const addition=lines.length?lines.join('\\n')+'\\n\\n':'';",
+              "        const civil=baseline.replace(/^(الأسبوع: \\d{4}-\\d{2}-\\d{2} إلى \\d{4}-\\d{2}-\\d{2}) \\(هجري: [^)\\n]*\\)$/m,'$1');",
+              "        assert.ok(!message.includes('هجري'),s.name);",
+              "        assert.equal(message,civil.slice(0,-settings.brandName.length)+addition+require('node:vm').runInContext('PARENT_MOTIVATION_LINE',h.ctx)+'\\n\\n'+settings.brandName,s.name);",
+              "        if(addition) assert.ok(message.includes('أول أسبوع\\n\\n'+addition));"
+            ],
+            "after": [
+              "        assert.ok(baseline.length>0,s.id);",
+              "        assert.equal(createHash('sha256').update(message).digest('hex'),exact[frozen?'frozen':'unfrozen'][s.id],s.id);",
+              "        assert.ok(!/[٠-٩]/.test(message),s.id);",
+              "        assert.ok(message.endsWith(settings.brandName),s.id);"
+            ]
+          },
+          {
+            "oldLine": 291,
+            "newLine": 290,
+            "before": [
+              "    assert.deepEqual(h.call('knightsMessageLines',s,[row],true),['🏠 التحضير المنزلي: 10 نقطة']);"
+            ],
+            "after": [
+              "    assert.deepEqual(h.call('knightsMessageLines',s,[row],true),['🏠 التحضير المنزلي: 10 نقاط']);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-r2-selection-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "532e89594b2da8e7efd0d55a5bc02c6da67751c9af25ad9e487092a2e8ac317f",
+        "sha256": "6752ed718c37c368a449bce0513808ef87516e01310b2b532d8fc479ce790b72",
+        "hunks": [
+          {
+            "oldLine": 33,
+            "newLine": 33,
+            "before": [
+              "        ['🏆 فارس حلقته للأسبوع: الثاني', '🏅 فارس حلقته: يوم من 4']);",
+              "    checkBothOrders(h, fahad, a, b, ['🏆 فارس حلقته للأسبوع', '🏅 فارس حلقته: يومان من 4']);"
+            ],
+            "after": [
+              "        ['🏆 فارس حلقته للأسبوع: الثاني', '🏅 فارس اليوم: يوم من 4', '🏠 التحضير المنزلي: 0 نقطة']);",
+              "    checkBothOrders(h, fahad, a, b, ['🏆 فارس حلقته للأسبوع', '🏅 فارس اليوم: يومان من 4', '🏠 التحضير المنزلي: 0 نقطة']);"
+            ]
+          },
+          {
+            "oldLine": 45,
+            "newLine": 45,
+            "before": [
+              "    checkBothOrders(h, fahad, a, b, ['🏅 فارس حلقته: يومان من 4']);"
+            ],
+            "after": [
+              "    checkBothOrders(h, fahad, a, b, ['🏅 فارس اليوم: يومان من 4', '🏠 التحضير المنزلي: 0 نقطة']);"
+            ]
+          },
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    assert.equal(expected.at(-1), '🏠 التحضير المنزلي: 10 نقطة');"
+            ],
+            "after": [
+              "    assert.equal(expected.at(-1), '🏠 التحضير المنزلي: 10 نقاط');"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-r2b-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "e71e54abc0b9053b2c9cb226aea25318b9ae5998a36548bbf31469bcd45762b6",
+        "sha256": "5252f024d63e1febb81bc3f84b4926b6e19032f89580b40dde5557bd5e8df2d6",
+        "hunks": [
+          {
+            "oldLine": 371,
+            "newLine": 371,
+            "before": [
+              "    assert.equal(source('knightsMessageLines'),oldMessage.replace(selection,'            const row = knightsMessageRow(student, rows);\\n'));"
+            ],
+            "after": [
+              "    const beforeBatch12=require('./helpers/batch-12-audit.cjs').beforeBatch12(fs.readFileSync(root+'/index.html','utf8'),'index.html');",
+              "    assert.equal(source('knightsMessageLines',beforeBatch12),oldMessage.replace(selection,'            const row = knightsMessageRow(student, rows);\\n'));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-r2b-review2-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "f2431ce1c262d2022a3eac9fc4fee166e6aa6accc7a0c1b3146173a2c27873ae",
+        "sha256": "5d13475037823c7bf71ec5aa9cffec6b2fd8740faa493d33f0e9b9654d51cbaa",
+        "hunks": [
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    for(const line of await h.call('knightsMessageLines',moved,[built],true))assert.ok(message.includes(line));"
+            ],
+            "after": [
+              "    for(const line of await h.call('knightsMessageLines',moved,[built],true,0))assert.ok(message.includes(line));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-rising-star-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "b8edd62bf510d5c56439a3ce0102e35135c717404b7fcf7ca98c0add46259091",
+        "sha256": "c27950580688908b3ed0e2a845ffe4f19f0577bbbdf193e4ec4be521aa001ae3",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 74,
+            "newLine": 74,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-tv-points-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "819ea97e4d7c836da8bd461c15c8aa70c709482bbe7d48801d424a7217f51187",
+        "sha256": "65e0d3729fa2397f7ea3c8577b40c5c826e8232523a8e4e4d8f66cb4ae44c6df",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 55,
+            "newLine": 55,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 57,
+            "newLine": 57,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/message-text-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "42d89fc377ac515e62b2081f5a10059b286fd1ac7e0de59d55acff3b1c60266b",
+        "sha256": "10d51b1be26c5fff922d8bf21f98c01184b50d4996ef4abaa53c9b14010aed1a",
+        "hunks": [
+          {
+            "oldLine": 11,
+            "newLine": 11,
+            "before": [
+              "const MOTIVATION = 'حفظ ابنك يبدأ من البيت: اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';",
+              "const SIGNATURE = 'برنامج الحوافز\\nالشؤون التعليمية\\nجمعية أفضلكم';"
+            ],
+            "after": [
+              "const MOTIVATION = 'اسمع له كل يوم وشجّعه، فكل حرف يحفظه في ميزان حسناتك.';",
+              "const SIGNATURE = 'برنامج الحوافز — جمعية أفضلكم';"
+            ]
+          },
+          {
+            "oldLine": 54,
+            "newLine": 54,
+            "before": [
+              "test('ق1: رسالة أسبوع 15 لسالم تساوي المرجع القديم المعدّل حرفاً بحرف', async () => {"
+            ],
+            "after": [
+              "test('ق1: رسالة أسبوع 15 تطابق النص المختصر المعتمد حرفاً بحرف', async () => {"
+            ]
+          },
+          {
+            "oldLine": 58,
+            "newLine": 58,
+            "before": [
+              "    assert.match(old, /الأسبوع: 2026-11-15 إلى 2026-11-21 \\(هجري: [^)]*\\)\\n/, 'المرجع القديم فيه الهجري');"
+            ],
+            "after": [
+              "    assert.match(old, /الأسبوع: 2026-11-15 إلى 2026-11-18 \\(هجري: [^)]*\\)\\n/, 'المرجع القديم فيه الهجري');"
+            ]
+          },
+          {
+            "oldLine": 60,
+            "newLine": 60,
+            "before": [
+              "    const expected = old.replace(/(الأسبوع: 2026-11-15 إلى 2026-11-21) \\(هجري: [^)]*\\)\\n/, '$1\\n')",
+              "        .replace(/البرنامج العام$/, MOTIVATION + '\\n\\n' + SIGNATURE);"
+            ],
+            "after": [
+              "    const expected = ['السلام عليكم ورحمة الله وبركاته', `تقرير ${cap.args[0].name} — أسبوع 15 إلى 18 نوفمبر`, '',",
+              "        '📖 الحفظ الجديد: من البَقَرَةِ (25) إلى البَقَرَةِ (57) — 60 سطراً', '🔁 المراجعة: 30 سطراً',",
+              "        '📅 الحضور: 4 من 4 أيام', '⭐ نقاط الأسبوع: 227.5 — نقاط الموسم: 123', '',",
+              "        '🏆 فارس حلقته للأسبوع', '🏅 فارس اليوم: 4 أيام من 4', '🏠 التحضير المنزلي: 0 نقطة', '',",
+              "        MOTIVATION, '', SIGNATURE].join('\\n');"
+            ]
+          },
+          {
+            "oldLine": 69,
+            "newLine": 72,
+            "before": [
+              "    assert.match(msg, /نقاط هذا الأسبوع: [^\\n]*\\n\\n/, 'سطر النقاط');",
+              "    const afterPoints = msg.slice(msg.indexOf('نقاط هذا الأسبوع'));",
+              "    assert.equal(afterPoints.slice(afterPoints.indexOf('\\n') + 1), '\\n' + MOTIVATION + '\\n\\n' + SIGNATURE);"
+            ],
+            "after": [
+              "    assert.match(msg, /⭐ نقاط الأسبوع: [^\\n]*\\n\\n/, 'سطر النقاط');",
+              "    const afterPoints = msg.slice(msg.indexOf('⭐ نقاط الأسبوع'));",
+              "    assert.equal(afterPoints.slice(afterPoints.indexOf('\\n') + 1), '\\n🏠 التحضير المنزلي: 0 نقطة\\n\\n' + MOTIVATION + '\\n\\n' + SIGNATURE);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/rules/knights-r2-answer-key.json",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "3752066efcecd2ed440809b43166f88f97329f5589a0dbd983cb48b9f52ba804",
+        "sha256": "de6819532fae545edfcb3066ffee4c9d1ec1d82ca4fef6c8c05b0f72bd171690",
+        "hunks": [
+          {
+            "oldLine": 863,
+            "newLine": 863,
+            "before": [
+              "          \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يومان من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 867,
+            "newLine": 868,
+            "before": [
+              "          \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يوم من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 870,
+            "newLine": 872,
+            "before": [
+              "          \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يوم من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 873,
+            "newLine": 876,
+            "before": [
+              "          \"🏅 فارس حلقته: يوم من 2\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يوم من 2\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 875,
+            "newLine": 879,
+            "before": [
+              "        \"زياد\": []"
+            ],
+            "after": [
+              "        \"زياد\": [",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\"",
+              "        ]"
+            ]
+          },
+          {
+            "oldLine": 1038,
+            "newLine": 1044,
+            "before": [
+              "          \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يوم من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1042,
+            "newLine": 1049,
+            "before": [
+              "          \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يومان من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1045,
+            "newLine": 1053,
+            "before": [
+              "          \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يوم من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1048,
+            "newLine": 1057,
+            "before": [
+              "          \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يوم من 4\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1136,
+            "newLine": 1146,
+            "before": [
+              "          \"🏅 فارس حلقته: 3 أيام من 3\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: 3 أيام من 3\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1139,
+            "newLine": 1150,
+            "before": [
+              "          \"🏅 فارس حلقته: يومان من 3\""
+            ],
+            "after": [
+              "          \"🏅 فارس اليوم: يومان من 3\",",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\"",
+              "        ],",
+              "        \"سعد\": [",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1141,
+            "newLine": 1156,
+            "before": [
+              "        \"سعد\": [],",
+              "        \"راشد\": []"
+            ],
+            "after": [
+              "        \"راشد\": [",
+              "          \"🏠 التحضير المنزلي: 0 نقطة\"",
+              "        ]"
+            ]
+          },
+          {
+            "oldLine": 1361,
+            "newLine": 1377,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1364,
+            "newLine": 1381,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1367,
+            "newLine": 1385,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 2\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 2\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1370,
+            "newLine": 1389,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1373,
+            "newLine": 1393,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1376,
+            "newLine": 1397,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1379,
+            "newLine": 1401,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1382,
+            "newLine": 1405,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1385,
+            "newLine": 1409,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1388,
+            "newLine": 1413,
+            "before": [
+              "      \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يومان من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1391,
+            "newLine": 1417,
+            "before": [
+              "      \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يومان من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1395,
+            "newLine": 1422,
+            "before": [
+              "      \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يومان من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1399,
+            "newLine": 1427,
+            "before": [
+              "      \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يومان من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1403,
+            "newLine": 1432,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1407,
+            "newLine": 1437,
+            "before": [
+              "      \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يومان من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1411,
+            "newLine": 1442,
+            "before": [
+              "      \"🏅 فارس حلقته: يومان من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يومان من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1415,
+            "newLine": 1447,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1419,
+            "newLine": 1452,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 10 نقطة\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 10 نقاط\""
+            ]
+          },
+          {
+            "oldLine": 1424,
+            "newLine": 1457,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1428,
+            "newLine": 1462,
+            "before": [
+              "      \"🏅 فارس حلقته: يوم من 4\""
+            ],
+            "after": [
+              "      \"🏅 فارس اليوم: يوم من 4\",",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\"",
+              "    ],",
+              "    \"زياد\": [",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\"",
+              "    ],",
+              "    \"طلال\": [",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          },
+          {
+            "oldLine": 1430,
+            "newLine": 1471,
+            "before": [
+              "    \"زياد\": [],",
+              "    \"طلال\": [],",
+              "    \"مشعل\": []"
+            ],
+            "after": [
+              "    \"مشعل\": [",
+              "      \"🏠 التحضير المنزلي: 0 نقطة\"",
+              "    ]"
+            ]
+          },
+          {
+            "oldLine": 1435,
+            "newLine": 1476,
+            "before": [
+              "    \"الفرسان يُحسمون الأربعاء\""
+            ],
+            "after": [
+              "    \"🏠 التحضير المنزلي: 0 نقطة\""
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/step6b-attendance-math-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "09984bfbe321fe1882fd61c13061673e3d1a4c0f6379ed7bb10c0014dc7afe32",
+        "sha256": "a5f207fc0af13f9e403254ec3d555589f3120abc63c6bd46c9ffa363c7cc368f",
+        "hunks": [
+          {
+            "oldLine": 220,
+            "newLine": 220,
+            "before": [
+              "    assert.match(msg, /الحضور: ١ من ٢ أيام مسجّلة \\(٥٠٪\\)/);",
+              "    assert.match(msg, /لم يُسجَّل: ١/); assert.match(msg, /٣ سطر/);"
+            ],
+            "after": [
+              "    assert.match(msg, /📅 الحضور: 1 من يومين \\(غاب يوماً بعذر\\)/);",
+              "    assert.doesNotMatch(msg, /لم يُسجَّل/); assert.match(msg, /3 أسطر/);"
+            ]
+          },
+          {
+            "oldLine": 230,
+            "newLine": 230,
+            "before": [
+              "    assert.match(msg, /الحضور: ٢ من ٣ أيام مسجّلة \\(٦٧٪\\)/);"
+            ],
+            "after": [
+              "    assert.match(msg, /📅 الحضور: 2 من 3 أيام \\(غاب يوماً بغير عذر\\)/);",
+              "    assert.doesNotMatch(msg, /٪/);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/step8c-tv-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "2819798fe83cfecb4b4f07f25f967234bd891d8b3e2d1e9a9bce9002eda112a2",
+        "sha256": "67ae4b1d3b62c92d7ca987a8533b4ae863f78ac23d56ab5595717c9d60995ca2",
+        "hunks": [
+          {
+            "oldLine": 147,
+            "newLine": 147,
+            "before": [
+              "        assert.deepEqual(Object.keys(stage).sort(), ['name', 'period', 'board', 'dayKnights', 'prepWeek', 'risingStars'].sort());"
+            ],
+            "after": [
+              "        assert.deepEqual(Object.keys(stage).sort(), ['name', 'period', 'board', 'dayKnights', 'prepWeek', 'revealPending', 'risingStars'].sort());",
+              "        assert.deepEqual(stage.revealPending, { stageName: stage.name, weekLabel: '1 – 4 نوفمبر 2026' });"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/surah-search-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "314dec7512b9259efc068b0541deb7c108ca6417e4474c97b0f9a2d1cd6e54a0",
+        "sha256": "8e685ed9ff41c1634d6fa3c3e7b8b4aed156880a30eccca2c9a7c9029ff4b148",
+        "hunks": [
+          {
+            "oldLine": 120,
+            "newLine": 120,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 122,
+            "newLine": 122,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-r3-home-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "c70807bd3abe68f479dd4c2ece06ed93fe02f195fd88b74cef884a234c1f20ef",
+        "sha256": "778a055dd839075d27dc2a4f375557d81ae949fa29893289509b472926169ee8",
+        "hunks": [
+          {
+            "oldLine": 121,
+            "newLine": 121,
+            "before": [
+              "    '#page-home': '05a637a1d2a157bc3bcad4bc5a6a60f6bf17a6c385774fd451ef070ec2cb8e21',"
+            ],
+            "after": [
+              "    '#page-home': 'cbb118a9ff20c78c1fb352cd7de73d2d3b5647710d420ddcad83b2a8af0e368e',"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-ui-audit-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "f22cdf003b4f9b1b7bf3255c1aa0565c7ff44b2d85929161c8f603ab2a280726",
+        "sha256": "a78fb6f27669169fc660d02c65d0044a1b5e2561d8214086db013761f920a8f9",
+        "hunks": [
+          {
+            "oldLine": 20,
+            "newLine": 20,
+            "before": [
+              "const rawCurrent = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\\r\\n', '\\n');"
+            ],
+            "after": [
+              "const rawCurrent = file => require('./helpers/batch-12-audit.cjs').beforeBatch12(fs.readFileSync(path.join(root, file), 'utf8'), file);"
+            ]
+          },
+          {
+            "oldLine": 29,
+            "newLine": 30,
+            "before": [],
+            "after": [
+              "const added37 = () => require('./rules/design-expectation-audit.json').batch12.addedFiles.map(r => r.file);"
+            ]
+          },
+          {
+            "oldLine": 49,
+            "newLine": 50,
+            "before": [
+              "            && (!audit.tvKnightsReveal.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "            && (!audit.tvKnightsReveal.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))",
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 53,
+            "newLine": 55,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ]
+          },
+          {
+            "oldLine": 132,
+            "newLine": 134,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ]
+          },
+          {
+            "oldLine": 164,
+            "newLine": 166,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ]
+          },
+          {
+            "oldLine": 286,
+            "newLine": 288,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 288,
+            "newLine": 290,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file)), 'category 29 added inventory');"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file)), 'category 29 added inventory');"
+            ]
+          },
+          {
+            "oldLine": 304,
+            "newLine": 306,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 306,
+            "newLine": 308,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 322,
+            "newLine": 324,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 324,
+            "newLine": 326,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 340,
+            "newLine": 342,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 342,
+            "newLine": 344,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 358,
+            "newLine": 360,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 360,
+            "newLine": 362,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 377,
+            "newLine": 379,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 379,
+            "newLine": 381,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 396,
+            "newLine": 398,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 398,
+            "newLine": 400,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 414,
+            "newLine": 416,
+            "before": [
+              "    assert.deepEqual(row.reverseChain.slice(0, 2), ['tvKnightsReveal', 'teacherDraft']);",
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file)).sort();"
+            ],
+            "after": [
+              "    assert.deepEqual(row.reverseChain.slice(0, 2), ['batch12', 'tvKnightsReveal']);",
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file)",
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 417,
+            "newLine": 420,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file)));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/tv-knights-reveal-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "a378d61d9eae1f9c5440c22831f6520724e41a9525bae4b198668c62b32565a2",
+        "sha256": "875f151fcebbf6a5e37cb0d4fd8a95b421d1148e11e335961fa439de3fbe0c62",
+        "hunks": [
+          {
+            "oldLine": 97,
+            "newLine": 97,
+            "before": [
+              "    'startTvReveal', 'tvRevealNext', 'tvRevealReplay', 'receiveTvRevealDone', 'renderGeneralTvReveal', 'tvRevealKeydown', 'readGeneralTvReveal'];"
+            ],
+            "after": [
+              "    'startTvReveal', 'tvRevealNext', 'tvRevealPrev', 'tvRevealReplay', 'receiveTvRevealDone', 'renderGeneralTvReveal', 'tvRevealKeydown', 'readGeneralTvReveal'];"
+            ]
+          },
+          {
+            "oldLine": 334,
+            "newLine": 334,
+            "before": [
+              "    // المفاتيح: المسافة والأسهم وPageDown ⇒ التالي؛ PageUp يُمنع بلا أثر؛ لا شيء والتركيز في حقل."
+            ],
+            "after": [
+              "    // المفاتيح: المسافة والأسهم وPageDown ⇒ التالي؛ PageUp ⇒ السابق؛ لا شيء والتركيز في حقل."
+            ]
+          },
+          {
+            "oldLine": 337,
+            "newLine": 337,
+            "before": [
+              "    assert.equal(act('PageUp', { tagName: 'BODY' }), 'block');"
+            ],
+            "after": [
+              "    assert.equal(act('PageUp', { tagName: 'BODY' }), 'prev');"
+            ]
+          },
+          {
+            "oldLine": 351,
+            "newLine": 352,
+            "before": [],
+            "after": [
+              "    assert.equal(h.state.sent.filter(m => m.type === 'revealPrev').length, 1, 'PageUp يرسل السابق');"
+            ]
+          },
+          {
+            "oldLine": 464,
+            "newLine": 465,
+            "before": [
+              "        'renderWeekKnightsReview', 'rankHalaqaWeekKnights', 'getDayHalaqaKnights', 'buildGeneralWeeklyMessage'])"
+            ],
+            "after": [
+              "        'renderWeekKnightsReview', 'rankHalaqaWeekKnights', 'getDayHalaqaKnights'])"
+            ]
+          },
+          {
+            "oldLine": 465,
+            "newLine": 467,
+            "before": [],
+            "after": [
+              "    const beforeBatch12 = require('./helpers/batch-12-audit.cjs').beforeBatch12;",
+              "    for (const n of ['buildGeneralWeeklyMessage', 'knightsMessageLines'])",
+              "        assert.equal(source(n, beforeBatch12(html)), source(n, base), n + ' قبل الدفعة 12');"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/week-messages-last-week-local.test.cjs",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "6f3f3858eb3e8b4c6fe082fb432aa451fe813ae2156e9281b19a105c69e826c0",
+        "sha256": "cbbfedfe4718c56404afdba3c42fb1df144a2caf4fa2b263d6a43cd25f3d4093",
+        "hunks": [
+          {
+            "oldLine": 65,
+            "newLine": 65,
+            "before": [
+              "test('ق1 (يوم العودة 2026-11-29): «الماضي المكتمل» = 2026-11-15 — 2026-11-21، والرسالة بسطر الفرسان', async () => {"
+            ],
+            "after": [
+              "test('ق1 (يوم العودة 2026-11-29): «الماضي المكتمل» = 2026-11-15 — 2026-11-18، والرسالة بسطر الفرسان', async () => {"
+            ]
+          },
+          {
+            "oldLine": 69,
+            "newLine": 69,
+            "before": [
+              "    assert.equal(datesText(h), '2026-11-15 — 2026-11-21', 'تواريخ اللوحة');"
+            ],
+            "after": [
+              "    assert.equal(datesText(h), '2026-11-15 — 2026-11-18', 'تواريخ اللوحة');"
+            ]
+          },
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    assert.ok(msg.includes('الأسبوع: 2026-11-15 إلى 2026-11-21'), 'سطر الأسبوع: ' + msg.split('\\n')[2]);"
+            ],
+            "after": [
+              "    assert.ok(msg.includes('— أسبوع 15 إلى 18 نوفمبر'), 'سطر الأسبوع: ' + msg.split('\\n')[1]);"
+            ]
+          },
+          {
+            "oldLine": 74,
+            "newLine": 74,
+            "before": [
+              "    assert.ok(msg.includes('🏅 فارس حلقته: '), 'سطر الترشيح في الرسالة');",
+              "    assert.doesNotMatch(msg, /نقاط هذا الأسبوع: ٠؛/, 'أرقام أسبوع 15 لا أصفار أسبوع الإجازة');"
+            ],
+            "after": [
+              "    assert.ok(msg.includes('🏅 فارس اليوم: '), 'سطر الترشيح في الرسالة');",
+              "    assert.doesNotMatch(msg, /⭐ نقاط الأسبوع: 0 —/, 'أرقام أسبوع 15 لا أصفار أسبوع الإجازة');"
+            ]
+          },
+          {
+            "oldLine": 78,
+            "newLine": 78,
+            "before": [
+              "test('ق2 (أسبوع عادي 2026-12-06): «الماضي المكتمل» = الحرفي 2026-11-29 — 2026-12-05، والرسالة مطابقة حرفاً بحرف', async () => {"
+            ],
+            "after": [
+              "test('ق2 (أسبوع عادي 2026-12-06): «الماضي المكتمل» = الحرفي 2026-11-29 — 2026-12-02، والرسالة مطابقة حرفاً بحرف', async () => {"
+            ]
+          },
+          {
+            "oldLine": 81,
+            "newLine": 81,
+            "before": [
+              "    assert.equal(datesText(a.h), '2026-11-29 — 2026-12-05');"
+            ],
+            "after": [
+              "    assert.equal(datesText(a.h), '2026-11-29 — 2026-12-02');"
+            ]
+          },
+          {
+            "oldLine": 85,
+            "newLine": 85,
+            "before": [
+              "    b.h.ctx.getGeneralMessageWeek = current => current ? { startStr: '2026-12-06', endStr: '2026-12-06' } : { startStr: '2026-11-29', endStr: '2026-12-05' };"
+            ],
+            "after": [
+              "    b.h.ctx.getGeneralMessageWeek = current => current ? { startStr: '2026-12-06', endStr: '2026-12-06' } : { startStr: '2026-11-29', endStr: '2026-12-02' };"
+            ]
+          },
+          {
+            "oldLine": 145,
+            "newLine": 145,
+            "before": [
+              "    assert.equal(datesText(h), '2026-11-15 — 2026-11-21', 'تواريخ اللوحة بعد الحسم');"
+            ],
+            "after": [
+              "    assert.equal(datesText(h), '2026-11-15 — 2026-11-18', 'تواريخ اللوحة بعد الحسم');"
+            ]
+          },
+          {
+            "oldLine": 152,
+            "newLine": 152,
+            "before": [
+              "    assert.ok(msg && msg.includes('الأسبوع: 2026-11-15 إلى 2026-11-21') && msg.includes(KNIGHT_LINE), 'الرسالة بأسبوع 15 وسطر الفرسان:\\n' + msg);"
+            ],
+            "after": [
+              "    assert.ok(msg && msg.includes('— أسبوع 15 إلى 18 نوفمبر') && msg.includes(KNIGHT_LINE), 'الرسالة بأسبوع 15 وسطر الفرسان:\\n' + msg);"
+            ]
+          },
+          {
+            "oldLine": 156,
+            "newLine": 156,
+            "before": [
+              "test('ق6 (لا أسبوع محسوم، 2026-11-15): «الماضي المكتمل» = الحرفي 2026-11-08 — 2026-11-14 بلا خطأ', async () => {"
+            ],
+            "after": [
+              "test('ق6 (لا أسبوع محسوم، 2026-11-15): «الماضي المكتمل» = الحرفي 2026-11-08 — 2026-11-11 بلا خطأ', async () => {"
+            ]
+          },
+          {
+            "oldLine": 160,
+            "newLine": 160,
+            "before": [
+              "    assert.equal(datesText(h), '2026-11-08 — 2026-11-14');"
+            ],
+            "after": [
+              "    assert.equal(datesText(h), '2026-11-08 — 2026-11-11');"
+            ]
+          },
+          {
+            "oldLine": 162,
+            "newLine": 162,
+            "before": [
+              "    assert.ok(msg && msg.includes('الأسبوع: 2026-11-08 إلى 2026-11-14'), 'الرسالة: ' + msg);"
+            ],
+            "after": [
+              "    assert.ok(msg && msg.includes('— أسبوع 8 إلى 11 نوفمبر'), 'الرسالة: ' + msg);"
+            ]
+          },
+          {
+            "oldLine": 173,
+            "newLine": 173,
+            "before": [
+              "    assert.ok(msg && msg.includes('الأسبوع: 2026-11-29 إلى 2026-11-29'), 'الرسالة: ' + msg);",
+              "    assert.ok(msg.includes('الفرسان يُحسمون الأربعاء'), 'سطر الحالي كما في k6');"
+            ],
+            "after": [
+              "    assert.ok(msg && msg.includes('— أسبوع 29 إلى 29 نوفمبر'), 'الرسالة: ' + msg);",
+              "    assert.ok(!msg.includes('الفرسان يُحسمون الأربعاء') && msg.includes('🏠 التحضير المنزلي: 0 نقطة'), 'سطر الحالي المختصر');"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tv.js",
+        "category": 37,
+        "reason": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
+        "beforeSha256": "e6e5c694ded24a95071655bd319f02222343e58be6baa0c77f6df18d67c0ecfb",
+        "sha256": "6fec8cd625c4b99c532585089995690e4299989f30953f1596cafd2b0d756acc",
+        "hunks": [
+          {
+            "oldLine": 54,
+            "newLine": 54,
+            "before": [
+              "// مفاتيح إعلان الفرسان (قلم العروض يرسل المسافة والأسهم وPageDown/PageUp): «التالي» أو منع بلا أثر؛ لا شيء والتركيز في حقل."
+            ],
+            "after": [
+              "// مفاتيح إعلان الفرسان: «التالي» و«السابق»؛ لا شيء والتركيز في حقل."
+            ]
+          },
+          {
+            "oldLine": 59,
+            "newLine": 59,
+            "before": [
+              "    if (key === 'PageUp') return 'block';"
+            ],
+            "after": [
+              "    if (key === 'PageUp') return 'prev';"
+            ]
+          },
+          {
+            "oldLine": 84,
+            "newLine": 84,
+            "before": [
+              "        }"
+            ],
+            "after": [
+              "        } else if (scene === 'finale') post({ type: 'revealFinale', id: reveal.id });   // ص2: الختام ثانيةً ⇒ المشرف يعود إلى «إنهاء الإعلان» بلا كتابة"
+            ]
+          },
+          {
+            "oldLine": 105,
+            "newLine": 106,
+            "before": [],
+            "after": [
+              "    function revealPrev() {",
+              "        if (!reveal || reveal.index === 0) return;",
+              "        if (reveal.scene === 'finale') post({ type: 'revealBack', id: reveal.id });",
+              "        revealGo(reveal.index - 1);",
+              "    }"
+            ]
+          },
+          {
+            "oldLine": 126,
+            "newLine": 131,
+            "before": [
+              "            if (!message || !['snapshot', 'celebrate', 'cancel', 'clear', 'bye', 'revealStart', 'revealNext', 'revealReplay', 'revealEnd'].includes(message.type)) return;"
+            ],
+            "after": [
+              "            if (!message || !['snapshot', 'celebrate', 'cancel', 'clear', 'bye', 'revealStart', 'revealNext', 'revealPrev', 'revealReplay', 'revealEnd'].includes(message.type)) return;"
+            ]
+          },
+          {
+            "oldLine": 148,
+            "newLine": 154,
+            "before": [],
+            "after": [
+              "                if (message.type === 'revealPrev') revealPrev();"
+            ]
+          },
+          {
+            "oldLine": 169,
+            "newLine": 176,
+            "before": [],
+            "after": [
+              "        revealPrev() { revealPrev(); changed(); },"
+            ]
+          },
+          {
+            "oldLine": 410,
+            "newLine": 418,
+            "before": [],
+            "after": [
+              "        if (action === 'prev') state.revealPrev();",
+              "    });",
+              "    document.addEventListener('mousedown', event => {",
+              "        const reveal = state.view().reveal;",
+              "        if (event.button === 0 && reveal && reveal.scene !== 'finale') state.revealNext();",
+              "    });",
+              "    document.addEventListener('contextmenu', event => {",
+              "        if (!state.view().reveal) return;",
+              "        event.preventDefault(); state.revealPrev();"
+            ]
+          }
+        ]
+      }
+    ],
+    "reverseChain": [
+      "batch12",
+      "tvKnightsReveal",
+      "teacherDraft",
+      "teacherLoginWait",
+      "parentMessageText",
+      "weekMessagesLastSchoolWeek",
+      "teacherToastColor",
+      "tvIshaIqama",
+      "teacherOffline",
+      "teacherAccountsR4"
+    ],
+    "addedFiles": [
+      {
+        "file": "tests/batch-12-audit-local.test.cjs",
+        "sha256": "02788710fa71710e433aa90424f4f7c2252cb90849f9601b8390c4e17a510aaf"
+      },
+      {
+        "file": "tests/batch-12-local.test.cjs",
+        "sha256": "4df68c62bf3f3aa6101870f82afff13d67f6078824ec1d6017035830eb047af9"
+      },
+      {
+        "file": "tests/batch-12b-local.test.cjs",
+        "sha256": "4355ff5957121848f13386e2c8f3e432acfe6b6ad29c1173609e30fd52c06a76"
+      },
+      {
+        "file": "tests/batch-12c-local.test.cjs",
+        "sha256": "f07d25566ead8da143267d7dbfe04675a140ea1df5cc7e5445d14111ae40d74f"
+      },
+      {
+        "file": "tests/helpers/batch-12-audit.cjs",
+        "sha256": "7fa6ac63d87bdbfb5c78dfae1dca6574296fe9fb33a937999f062c9c1ef7fa7e"
+      },
+      {
+        "file": "tests/helpers/batch-12-harness.cjs",
+        "sha256": "198177f3f26fb783c7220019130b767f1e516504057ca676e22b2c6c95a5b98e"
+      },
+      {
+        "file": "tests/rules/knights-r2-batch12-message-hashes.json",
+        "sha256": "f460d042b9b501105654afa09335a4539097192688f267469a1e472a1682dd17"
       }
     ]
   }

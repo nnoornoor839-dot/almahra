@@ -51,12 +51,12 @@ function makeSlides(snapshot, period) {
     return slides;
 }
 
-// مفاتيح إعلان الفرسان (قلم العروض يرسل المسافة والأسهم وPageDown/PageUp): «التالي» أو منع بلا أثر؛ لا شيء والتركيز في حقل.
+// مفاتيح إعلان الفرسان: «التالي» و«السابق»؛ لا شيء والتركيز في حقل.
 function revealKeyAction(key, target) {
     if (target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || '') || target.isContentEditable)) return null;
     if (target && target.tagName === 'BUTTON' && (key === ' ' || key === 'Enter')) return null;
     if (key === ' ' || key === 'PageDown' || /^Arrow/.test(key || '')) return 'next';
-    if (key === 'PageUp') return 'block';
+    if (key === 'PageUp') return 'prev';
     return null;
 }
 
@@ -81,7 +81,7 @@ function createTvState({ now = Date.now, schedule = setTimeout, unschedule = cle
         if (scene === 'finale' && !reveal.done) {
             reveal.done = true;
             post({ type: 'revealDone', id: reveal.id, weekStart: reveal.payload.weekStart, period: reveal.payload.period });
-        }
+        } else if (scene === 'finale') post({ type: 'revealFinale', id: reveal.id });   // ص2: الختام ثانيةً ⇒ المشرف يعود إلى «إنهاء الإعلان» بلا كتابة
         armReveal();
     }
     function armReveal() {
@@ -103,6 +103,11 @@ function createTvState({ now = Date.now, schedule = setTimeout, unschedule = cle
         if (now() - reveal.from < plan().holdFrom(reveal.payload, reveal.scene)) return;   // أثناء الحركة يُتجاهل
         revealGo(reveal.index + 1);
     }
+    function revealPrev() {
+        if (!reveal || reveal.index === 0) return;
+        if (reveal.scene === 'finale') post({ type: 'revealBack', id: reveal.id });
+        revealGo(reveal.index - 1);
+    }
     function revealReplay() { if (reveal && /^h\d+$/.test(reveal.scene)) revealGo(reveal.index); }
     function stopCurrent() {
         if (timer !== null) unschedule(timer);
@@ -123,7 +128,7 @@ function createTvState({ now = Date.now, schedule = setTimeout, unschedule = cle
     }
     return {
         receive(message) {
-            if (!message || !['snapshot', 'celebrate', 'cancel', 'clear', 'bye', 'revealStart', 'revealNext', 'revealReplay', 'revealEnd'].includes(message.type)) return;
+            if (!message || !['snapshot', 'celebrate', 'cancel', 'clear', 'bye', 'revealStart', 'revealNext', 'revealPrev', 'revealReplay', 'revealEnd'].includes(message.type)) return;
             lastMessage = now();
             if (message.type === 'clear' || message.type === 'bye') clear();
             if (message.type === 'snapshot') {
@@ -146,6 +151,7 @@ function createTvState({ now = Date.now, schedule = setTimeout, unschedule = cle
             }
             if (reveal && message.id === reveal.id) {
                 if (message.type === 'revealNext') revealNext();
+                if (message.type === 'revealPrev') revealPrev();
                 if (message.type === 'revealReplay') revealReplay();
                 if (message.type === 'revealEnd') stopReveal();
             }
@@ -167,6 +173,7 @@ function createTvState({ now = Date.now, schedule = setTimeout, unschedule = cle
         checkConnection() { if (now() - lastMessage >= 90000) { clear(); changed(); } },
         advance() { if (!prayer && !current && !reveal && slides.length) { slide = (slide + 1) % slides.length; changed(); } },
         revealNext() { revealNext(); changed(); },
+        revealPrev() { revealPrev(); changed(); },
         revealReplay() { revealReplay(); changed(); },
         // م1: المحرّك يبلّغ لحظة بدء صورة المشهد فعلاً (ساعة المشهد صفر)؛ إن تأخرت عن طلبه يُعدّ الوقوف ومؤقته منها، فلا يُقبل «التالي» قبل الوقوف المرئي.
         revealShown(at, startedAt) {
@@ -408,6 +415,15 @@ if (typeof document !== 'undefined') {
         const action = revealKeyAction(event.key, event.target);
         if (action) event.preventDefault();
         if (action === 'next') state.revealNext();
+        if (action === 'prev') state.revealPrev();
+    });
+    document.addEventListener('mousedown', event => {
+        const reveal = state.view().reveal;
+        if (event.button === 0 && reveal && reveal.scene !== 'finale') state.revealNext();
+    });
+    document.addEventListener('contextmenu', event => {
+        if (!state.view().reveal) return;
+        event.preventDefault(); state.revealPrev();
     });
     el('fullscreen').onclick = async () => { try { await document.documentElement.requestFullscreen(); } catch (_) { /* يمكن إعادة المحاولة بالزر. */ } };
     document.addEventListener('fullscreenchange', render);
