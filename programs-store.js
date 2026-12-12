@@ -107,7 +107,7 @@ export const PROGRAM_DEFS = {
                 { id: 'good', name: 'جيد', percent: 50 },
                 { id: 'repeat', name: 'يُعاد', percent: 0, fullPointsOnSuccessfulRepeat: true }
             ],
-            kindMult: { newMemorization: 3, review: 1 },
+            kindMult: { newMemorization: 3, review: 1, near: 1 },
             absence: [
                 { id: 'excused', name: 'بعذر' },
                 { id: 'unexcused', name: 'بغير عذر' }
@@ -127,7 +127,7 @@ export const PROGRAM_DEFS = {
             ],
             titleRules: { requireSard: true, weeklyAttendancePct: 75, disciplineRequiresFullWeek: true },
             features: {
-                newMemorization: true, review: true, goldenBoard: false, attendance: true,
+                newMemorization: true, review: true, near: false, goldenBoard: false, attendance: true,
                 knights: true, honorBoard: true, finalExam: false, examPrep: false,
                 groups: false, pomodoro: false, tiers: false
             }

@@ -235,10 +235,11 @@ test('undo and reopen refresh locked start; frontier movement since open refuses
 
 test('summer/review-day retain legacy DOM and save functions verbatim; criteria/undo return to original positions', () => {
     const guard = "            if (isGeneralProgram()) { showToast('استعمل نموذج التسجيل الجديد', 'error'); return; }\n";
+    const prior = require('./helpers/near-audit.cjs').beforeNear(html);
     assert.ok(source('saveSmartProgress').startsWith('function saveSmartProgress() {\n' + guard));
     assert.equal(source('saveSmartProgress').replace(guard, ''), source('saveSmartProgress', baseline));
     for (const name of ['buildEntryPatch', 'commitGeneralStudentPatch', 'resetStudentToday', 'canWriteHistory'])
-        assert.equal(source(name), source(name, baseline), name);
+        assert.equal(source(name, prior), source(name, baseline), name);
     const legacyMarkup = text => text.slice(text.indexOf('            <div id="smartDailySection"'), text.indexOf('            <div id="smartMasterySection"'));
     assert.equal(legacyMarkup(html), legacyMarkup(baseline));
     const h = harness(); assert.equal(h.element('criteriaSection').parentNode.id, 'generalCriteriaHost');

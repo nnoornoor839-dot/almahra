@@ -186,3 +186,66 @@ test('ق12 (§8-1): شارة rcBadgeStats لـ{ط101، ط103} = «22 آية» (�
     const rows = [0, 1].map(i => h.totals(i)).reduce((n, t) => n + t.new.ayahs + t.review.ayahs, 0);
     assert.equal(rows, 22);
 });
+
+// قرار 16: قياس القريب مستقل في التسجيل، ويظهر ضمن المراجعة في الإحصاء فقط.
+const NEAR = { from: [67, 1], to: [67, 15] };
+const NEW = { from: [67, 16], to: [67, 30] };
+const nearStudent = () => student(501, 'طالب اختبار', { [DAY]: day([rec('new', NEW, 'excellent'), rec('near', NEAR, 'excellent')]) });
+const expectedNear = () => {
+    const n = once(NEAR), a = once(NEW);
+    return Object.fromEntries(Object.keys(n).map(k => [k, n[k] + a[k]]));
+};
+
+test('قرار 16: جدول المشرف ومجاميع البرنامج ولوحة الإحصاء تضم القريب للمراجعة بلا بطاقة ثالثة', () => {
+    const h = harness([nearStudent()]), near = once(NEAR), newer = once(NEW);
+    assert.deepEqual(h.totals().review, near, 'الوحدات الخمس للقريب في المراجعة');
+    assert.deepEqual(h.totals().new, newer, 'الجديد مستقل');
+    const studentText = h.run('generalRecitationHtml(students[0])');
+    assert.match(studentText, new RegExp(`مراجعة: ${near.ayahs} آية · ${near.pages} وجه`));
+    assert.doesNotMatch(studentText, /قريب/);
+    const complex = copy(h.run('computeComplexStats()'));
+    assert.equal(complex.ayahs, expectedNear().ayahs);
+    assert.equal(complex.pages, expectedNear().pages);
+    assert.equal(complex.quarters, expectedNear().quarters);
+    assert.equal(complex.hizbs, expectedNear().hizb);
+    assert.equal(complex.juzs, expectedNear().juz);
+    h.run('renderReportsTable()');
+    const report = h.element('reportsTableBody').innerHTML;
+    assert.match(report, new RegExp(`مراجعة: ${near.ayahs} آية · ${near.pages} وجه`), 'صف الطالب');
+    assert.ok(report.split(`مراجعة: ${near.ayahs} آية · ${near.pages} وجه`).length >= 3, 'صف الطالب وإجمالي البرنامج');
+    assert.doesNotMatch(report, /قريب/);
+    for (const [id, value] of [['eqTotalAyahs', expectedNear().ayahs], ['eqTotalPages', expectedNear().pages],
+        ['eqTotalQuarters', expectedNear().quarters], ['eqTotalHizbs', expectedNear().hizb], ['eqTotalJuzs', expectedNear().juz]])
+        assert.equal(Number(h.element(id).innerText), Number(h.run('formatGeneralUnit')(value)), id);
+    const daily = h.element('dailyTimelineTableBody').innerHTML;
+    assert.match(daily, new RegExp(`مراجعة: ${near.ayahs} آية · ${near.pages} وجه`), 'إحصاء اليوم');
+    assert.doesNotMatch(daily, /قريب/);
+});
+
+test('قرار 16: Excel وشارة السجل تشملان القريب في المراجعة', () => {
+    const h = harness([nearStudent()]), near = once(NEAR);
+    h.run('exportToExcel()');
+    const row = h.state.exportRows[0];
+    for (const [field, key] of [['الآيات', 'ayahs'], ['الأوجه', 'pages'], ['الأرباع', 'quarters'], ['الأحزاب', 'hizb'], ['الأجزاء', 'juz']])
+        assert.equal(row[`المراجعة - ${field}`], near[key], field);
+    assert.equal(Object.keys(row).some(k => k.includes('القريب')), false);
+    h.run(source('updateRecordsBadges'));
+    h.run('updateRecordsBadges()');
+    assert.equal(h.element('rcBadgeStats').textContent, `${expectedNear().ayahs} آية`);
+});
+
+test('قرار 16: dayStats وحصاد التلفاز «صفحة» يشملان القريب من التسجيل اليومي', () => {
+    const h = harness([nearStudent()]), measured = once(NEAR);
+    h.ctx.measureReady = () => true;
+    h.run(source('dayStats'));
+    const onlyNear = { entries: { near: rec('near', NEAR, 'excellent') } };
+    h.ctx.onlyNear = onlyNear;
+    const ds = copy(h.run('dayStats(onlyNear)'));
+    assert.equal(ds.ayahs, measured.ayahs);
+    assert.equal(ds.pages, measured.pages);
+    assert.equal(ds.quarters, measured.quarters);
+    const harvest = copy(h.run(`getDayHarvest('${DAY}')`));
+    assert.equal(harvest.pages, expectedNear().pages);
+    assert.equal(harvest.ayahs, expectedNear().ayahs);
+    assert.match(html, /tile\('📄', hbN\(h\.pages, 1\), 'صفحة'\)/, 'بلاطة «صفحة» تقرأ حصاد اليوم');
+});

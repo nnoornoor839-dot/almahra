@@ -535,7 +535,7 @@ test('ج5 (يبقى) زر «ابدأ إعلان الفرسان» لا يظهر �
 });
 
 test('ج6 (يبقى) مصادر الحسم والتجميد والقفل مطابقة حرفياً لـ8da66c1، ورسالة ولي الأمر ما زالت تعرف weekIsFrozen', () => {
-    const now = html();
+    const now = require('./helpers/near-audit.cjs').beforeNear(html());
     for (const n of ['ensureWeekKnightsFrozen', 'knightsEndedWeeks', 'lockWeekRows', 'lockKnightsForMessage', 'knightsDisplayWeekStart', 'getLockedWeekKnights',
         'buildWeekKnightsRow', 'rankHalaqaWeekKnights', 'knightsFreezeRow', 'knightsStoredSeason', 'knightsPreviousWeekStart', 'unfreezeHalaqaWeek', 'checkWeekKnightsOnLoad'])
         assert.equal(source(n, now), source(n, base), n);
@@ -777,6 +777,6 @@ test('هـ9 التوقيع سطر واحد «برنامج الحوافز — ج�
 });
 
 test('هـ10 (يبقى) getCumulativeStats وcalculateStudentAttendance وbuildWeekKnightsRow مصادرها مطابقة حرفياً لـ8da66c1', () => {
-    const now = html();
+    const now = require('./helpers/near-audit.cjs').beforeNear(html());
     for (const n of ['getCumulativeStats', 'calculateStudentAttendance', 'buildWeekKnightsRow']) assert.equal(source(n, now), source(n, base), n);
 });

@@ -736,7 +736,7 @@ test('ر9 (لوحة الشرف): ق13 — general لا تستدعي getMostImpro
 
 // ===== ر10: الثبات — دوال §1ب بنصها في bf6a5e7 (أخضر قبل البناء وبعده) =====
 test('ر10 (ثبات): المحرك والفرسان والتجميد والطباعة الأسبوعية والمخزن والتلفاز كما هي في bf6a5e7', () => {
-    const baseHtml = atBase('index.html'), nowHtml = lf(html);
+    const baseHtml = atBase('index.html'), nowHtml = require('./helpers/near-audit.cjs').beforeNear(lf(html));
     for (const name of ['getMostImproved', 'dayStats', 'knightsDayPointsTenths', 'knightsAttendanceState', 'knightsSchoolDates', 'knightsIdentityOrder',
         'dayHasBlockingViolation', 'summarizeRange', 'getCumulativeStats', 'getDayHalaqaKnights', 'getWeekNominations', 'rankHalaqaWeekKnights',
         'buildWeekKnightsRow', 'buildRevealSteps', 'ensureWeekKnightsFrozen', 'knightsEndedWeeks', 'knightsFreezeRow', 'lockWeekRows', 'knightsStoredSeason',

@@ -222,7 +222,7 @@ test('ت3 (الرسم): .kname الأسماء وحدها، .kpoints «N نقطة
 // ===== ت4: الثبات — دوال §1ب بنصها في 6e50320 (أخضر قبل البناء وبعده) =====
 test('ت4 (ثبات): المحرك والتجميد والمخزن كما هي في 6e50320', () => {
     const lf = text => text.replaceAll('\r\n', '\n');
-    const baseHtml = lf(atBase('index.html')), nowHtml = lf(html);
+    const baseHtml = lf(atBase('index.html')), nowHtml = require('./helpers/near-audit.cjs').beforeNear(lf(html));
     for (const name of ['knightsDayPointsTenths', 'getDayHalaqaKnights', 'getWeekNominations', 'rankHalaqaWeekKnights', 'buildWeekKnightsRow',
         'dayAcceptedWeightTenths', 'topTiedBy', 'buildRevealSteps', 'dayStats', 'getCumulativeStats', 'getMostImproved',
         'ensureWeekKnightsFrozen', 'knightsEndedWeeks', 'knightsFreezeRow', 'lockWeekRows', 'lockKnightsForMessage',

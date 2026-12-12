@@ -274,8 +274,20 @@ test('العزل: summer وreview-day مطابقان قبل التغيير في 
         const verse = text => text.match(/<div id="homeVerse"[\s\S]*?<!-- لوحة معلومات المجمع -->/)[0];
         assert.equal(verse(html), verse(baseline));
     }
-    for (const name of ['getFollowupAbsentees', 'getAttendanceState', 'getConsecutiveAbsenceStreak', 'generalRecitationTotals'])
+    for (const name of ['getFollowupAbsentees', 'getAttendanceState', 'getConsecutiveAbsenceStreak'])
         assert.equal(source(name), source(name, baseline));
+    // قرار 16 (المالك 2026-12-12): القريب يُعدّ داخل المراجعة في generalRecitationTotals؛ يُزال شرطه وحده ثم تُقارن الدالة حرفياً، ويُقارن سلوكها بسجل بلا قريب.
+    const withoutNear = text => text.replace(/\(entry\.kind !== 'near' && (!Object\.hasOwn\(totals, entry\.kind\))\)/, '$1')
+        .replace(/totals\[entry\.kind === 'near' \? 'review' : entry\.kind\]/, 'totals[entry.kind]');
+    assert.equal(withoutNear(source('generalRecitationTotals')), source('generalRecitationTotals', baseline));
+    for (const program of ['summer', 'review-day']) {
+        const current = harness(), old = harness(answerStudents(), key.today, baseline);
+        for (const h of [current, old]) { h.state.program = program; h.install('generalRecitationTotals'); }
+        assert.ok(current.list.every(s => Object.values(s.history).every(d => Object.values(d.entries || {}).every(e => e.kind !== 'near'))), 'سجل بلا قريب');
+        const totals = h => copy(h.run('students.map(s => generalRecitationTotals(s))'));
+        assert.ok(totals(current).some(t => t.new.ayahs > 0) && totals(current).some(t => t.review.ayahs > 0), `${program}: مجاميع غير صفرية`);
+        assert.deepEqual(totals(current), totals(old), `${program} generalRecitationTotals`);
+    }
 });
 test('الإعدادات تستدعي الدالتين الحاليتين، والأماكن القديمة تبقى، والتغيير العام نص وصورة فقط', () => {
     const settings = html.split('id="settingsHome"')[1].split('id="setPanelFrontierFix"')[0];

@@ -86,7 +86,7 @@ function harness(list = [student()], goldenRepair = true) {
     return { state, ctx, list, run, element, install, undo: () => run('undoLastGeneralEntry()'), target: () => run('getGeneralUndoTarget(students[0])') };
 }
 
-test('general defaults are off; legacy programs and migrateSettings are unchanged, existing true stays true without change', () => {
+test('general near defaults off; migrateSettings adds near while legacy programs and existing flags stay unchanged', () => {
     const oldStore = cp.execFileSync('git', ['show', '6810c38:programs-store.js'], { cwd: root, encoding: 'utf8' }).replaceAll('\r\n', '\n');
     const defs = text => text.slice(text.indexOf('export const PROGRAM_DEFS'), text.indexOf('// الحالة الداخلية')).replace('export ', '');
     const ctx = vm.createContext({});
@@ -100,7 +100,14 @@ test('general defaults are off; legacy programs and migrateSettings are unchange
         const settings = { ...copy(old[id].defaultSettings), ...(id === 'general' ? {} : { settingsVersion: 4 }) };
         const before = copy(settings); ctx.settingsFixture = settings; ctx.idFixture = id;
         const result = copy(vm.runInContext('migrateSettings(idFixture, settingsFixture)', ctx));
-        assert.equal(result.changed, false, id); assert.deepEqual(result.settings, before); assert.deepEqual(settings, before);
+        if (id === 'general') {
+            assert.equal(result.changed, true, id);
+            assert.equal(result.settings.kindMult.near, 1);
+            assert.equal(result.settings.features.near, false);
+            const originalShape = copy(result.settings); delete originalShape.kindMult.near; delete originalShape.features.near;
+            assert.deepEqual(originalShape, before);
+        } else { assert.equal(result.changed, false, id); assert.deepEqual(result.settings, before); }
+        assert.deepEqual(settings, before);
     }
     assert.equal(source('migrateSettings', require('./helpers/board-invariants.cjs').beforeKnightsRound2b(store,'programs-store.js')), source('migrateSettings', oldStore));
     assert.equal(require('./helpers/board-invariants.cjs').beforeBoard(store, 'programs-store.js').replace('goldenBoard: false, attendance: true', 'goldenBoard: true, attendance: true')

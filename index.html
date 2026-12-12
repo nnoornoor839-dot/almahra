@@ -698,6 +698,9 @@
         body.teacher-mode #generalQuickSection .tch-field-captions label { color:var(--ink-3); font-size:13px; font-weight:700; }
         body.teacher-mode #generalQuickSection .qe-pair { display:grid; grid-template-columns:minmax(0,1fr) 88px; gap:8px; }
         body.teacher-mode #generalQuickSection .qe-pair input, body.teacher-mode #generalQuickSection .qe-pair select { height:48px; border:1px solid var(--border-control); border-radius:12px; font-size:16px; color:var(--ink); }
+        body.teacher-mode #generalQuickSection .qe-pair.tch-near-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        body.teacher-mode #generalQuickSection .tch-near-pair input { width:100%; }
+        body.teacher-mode #generalQuickSection .qe-pair input:focus, body.teacher-mode #generalQuickSection .qe-pair select:focus, body.teacher-mode #generalQuickSection .sp-search:focus { outline:2px solid var(--green-700); outline-offset:2px; }
         body.teacher-mode #generalQuickSection .qe-locked { height:auto; min-height:0; display:block; padding:0; border:0; background:var(--surface); color:var(--ink-2); font-size:16px; font-weight:400; line-height:1.6; }
         body.teacher-mode #generalQuickSection .tch-from-last, body.teacher-mode #generalQuickSection .tch-from-next { display:block; }
         body.teacher-mode #generalQuickSection .tch-from-next { color:var(--green-900); font-size:18px; font-weight:700; }
@@ -731,11 +734,14 @@
         body.teacher-mode #generalQuickSection #generalCriteriaExceptions svg { width:18px; height:18px; display:inline-block; vertical-align:middle; }
         body.teacher-mode #generalQuickSection .tch-acc-body[hidden], body.teacher-mode #generalQuickSection .tch-acc-sum[hidden] { display:none !important; }
         body.teacher-mode #generalQuickSection [data-sec=new].tch-paused { background:var(--disabled-bg); border-color:var(--disabled-bg); }
+        body.teacher-mode #generalQuickSection [data-sec=near].tch-paused { background:var(--disabled-bg); border-color:var(--disabled-bg); }
         body.teacher-mode #generalQuickSection .tch-paused .tch-acc-toggle { color:var(--disabled-text); }
         body.teacher-mode #generalQuickSection .tch-paused-line { margin:0 12px 12px; padding:8px 12px; background:var(--amber-50); color:var(--amber-800); border-radius:12px; font-size:14px; font-weight:700; }
         body.teacher-mode #generalQuickSection .tch-draft-line { margin:0 12px 12px; padding:8px 12px; background:var(--gold-50); color:var(--green-900); border:1px solid var(--gold-600); border-radius:12px; font-size:14px; font-weight:700; }
         body.teacher-mode #generalQuickSection .tch-draft-line.tch-draft-stale { margin:0; }
         body.teacher-mode #generalQuickSection .tch-error { color:var(--red-700); font-size:14px; font-weight:700; }
+        body.teacher-mode #generalQuickSection [data-sec=near].tch-near-repeat .tch-acc-sum { color:var(--ink-2); }
+        body.teacher-mode #generalQuickSection [data-sec=near].tch-near-repeat .tch-confirm[aria-pressed=true] { background:var(--surface); border-color:var(--border-control); color:var(--ink-2); }
         body.teacher-mode #generalQuickSection .tch-grade-error button { border-color:var(--red-700) !important; }
         body.teacher-mode #generalQuickSection #quick_new_after, body.teacher-mode #generalQuickSection #generalQuickPreview, body.teacher-mode #generalQuickSection #generalCriteriaState, body.teacher-mode #generalQuickSection #generalQuickReviewReminder, body.teacher-mode #generalQuickSection .qe-below, body.teacher-mode #generalQuickSection .qe-criteria-bar > b { display:none !important; }
         body.teacher-mode #generalQuickSection #quick_new_start { color:var(--ink-2); }
@@ -5661,14 +5667,14 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         // الترتيب وزر الغياب يبقيان على teacherStudentState القائمة.
         function teacherDisplayState(s) {
             if (teacherStudentState(s) === 2) return 2;
-            return Object.values(s.history?.[todayStr]?.entries || {}).some(e => ['new','review'].includes(e?.kind)) ? 1 : 0;
+            return Object.values(s.history?.[todayStr]?.entries || {}).some(e => ['new','near','review'].includes(e?.kind)) ? 1 : 0;
         }
         // ف2 (ق125 ف2): سطرا «جديد/مراجعة [المقطع]» للمسجَّل اليوم، بصيغة الملخص بلا تشكيل (generalPointLabel).
         function teacherCardLines(entries) {
-            return entries.filter(e => ['new','review'].includes(e?.kind) && e.spec?.from && e.spec?.to).sort((a,b) => (a.kind === 'new' ? 0 : 1) - (b.kind === 'new' ? 0 : 1)).map(e => {
+            return entries.filter(e => ['new','near','review'].includes(e?.kind) && e.spec?.from && e.spec?.to).sort((a,b) => ({new:0,near:1,review:2})[a.kind] - ({new:0,near:1,review:2})[b.kind]).map(e => {
                 const from = generalPointLabel({ surah: e.spec.from[0], ayah: e.spec.from[1] });
                 const to = e.spec.to[0] === e.spec.from[0] ? Number(e.spec.to[1]).toLocaleString('ar-SA-u-nu-latn', { useGrouping: false }) : generalPointLabel({ surah: e.spec.to[0], ayah: e.spec.to[1] });
-                return `<div class="tch-card-line">${e.kind === 'new' ? 'جديد' : 'مراجعة'} ${escapeHTML(from)}–${escapeHTML(to)}</div>`;
+                return `<div class="tch-card-line">${({new:'جديد',near:'قريب',review:'مراجعة'})[e.kind]} ${escapeHTML(e.kind === 'near' ? from.replace('النبإ', 'النبأ') : from)}–${escapeHTML(to)}</div>`;
             }).join('');
         }
         function renderTeacherStudentList(list, settings, schoolDay) {
@@ -5684,7 +5690,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     && teacherSearchKey(s.name).includes(teacherSearchKey(teacherSearchQuery)));
             target.innerHTML = filtered.length ? filtered.map(s => {
                 const entries = Object.values(s.history?.[todayStr]?.entries || {});
-                const gradedEntry = entries.find(e => e?.kind === 'new') || entries.find(e => e?.kind === 'review');
+                const gradedEntry = entries.find(e => e?.kind === 'new') || entries.find(e => e?.kind === 'near') || entries.find(e => e?.kind === 'review');
                 const grade = settings.grades?.find(g => g.id === gradedEntry?.grade)?.name || '';
                 const last = computeFrontier(s);
                 const absence = s.history?.[todayStr]?.absence;
@@ -5706,7 +5712,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 return `<button type="button" data-halaqa="${escapeHTML(h.id)}" aria-pressed="${h.id === teacherSelectedHalaqaId}"><span>${escapeHTML(h.name)}</span><span class="tch-when">${period === 'asr' ? 'العصر' : 'المغرب'}</span></button>`;
             }).join('');
             const list = students.filter(s => s.halaqaId === teacherSelectedHalaqaId);
-            const recorded = list.filter(s => Object.values(s.history?.[todayStr]?.entries || {}).some(e => ['new','review'].includes(e?.kind))).length;
+            const recorded = list.filter(s => Object.values(s.history?.[todayStr]?.entries || {}).some(e => ['new','near','review'].includes(e?.kind))).length;
             const absent = list.filter(s => teacherStudentState(s) === 2).length;
             const dayLabel = new Intl.DateTimeFormat('ar-SA-u-nu-latn', { timeZone:'Asia/Riyadh', weekday:'long' }).format(schoolCivilDate(todayStr));
             // ق48(2): التاريخ YYYY-MM-DD بأرقام 0-9 معزولاً باتجاه يسار-يمين حتى لا يقلبه اتجاه السطر العربي.
@@ -6111,13 +6117,26 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     // حقول اليوم الموجودة مسبقاً، بما فيها تصفير السرد.
                 } else if (/^entries\.[^.]+$/.test(path)) {
                     if (value === DEL_FIELD) continue;
-                    if (!value || !['new', 'review'].includes(value.kind) || (!value.iv && !value.spec)) {
+                    if (!value || !['new', 'near', 'review'].includes(value.kind) || (!value.iv && !value.spec)) {
                         showToast('تسجيل التسميع يحتاج نوعاً ومقطعاً صالحين', 'error'); return false;
                     }
                     if (['halaqaId', 'stageId'].some(k => Object.hasOwn(value, k) && typeof value[k] !== 'string')) {
                         showToast('ختم الحلقة والمرحلة يجب أن يكون نصاً', 'error'); return false;
                     }
                     const settings = getProgramSettings();
+                    if (value.kind === 'near') {
+                        const from = value.spec?.from, to = value.spec?.to;
+                        if (window.almahraPrograms?.getSettings()?.features?.near !== true || !key.endsWith('.entries.near') ||
+                            !Array.isArray(from) || !Array.isArray(to) || from.length !== 2 || to.length !== 2 ||
+                            !from.every(Number.isInteger) || !to.every(Number.isInteger) || from[0] !== to[0] ||
+                            from[1] > to[1] || value.rep !== 1 || !Array.isArray(value.iv)) {
+                            showToast('مدى القريب أو مفتاحه غير صالح', 'error'); return false;
+                        }
+                        try {
+                            const expectedIv = QuranMeasure.specToIntervals({ spec: value.spec });
+                            if (JSON.stringify(ivPairs(value.iv)) !== JSON.stringify(expectedIv)) throw new Error('iv');
+                        } catch (_) { showToast('فواصل القريب لا تطابق مداه', 'error'); return false; }
+                    }
                     if (!settings.teachers.some(t => t.id === value.heardBy)) {
                         showToast('المعلم الذي سمّع غير موجود في الإعدادات الحالية', 'error'); return false;
                     }
@@ -7155,7 +7174,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const halaqa = isGeneralProgram() ? getStudentHalaqa(student, settings || getProgramSettings()) : null;
             const snapshot = halaqa?.active === true ? { halaqaId: halaqa.id, stageId: halaqa.stageId } : {};
             // iv مسطّح: Firestore يرفض المصفوفة داخل المصفوفة قبل الإرسال (ivPairs تعيده أزواجاً عند القراءة)
-            fields[p + 'entries.' + newEntryId()] = makeEntry(Object.assign({}, entry, snapshot, { iv: entry.iv && entry.iv.flat(), at: Date.now(), by: window.almahraAuth?.currentUser?.uid || null }));
+            fields[p + 'entries.' + (entry.kind === 'near' ? 'near' : newEntryId())] = makeEntry(Object.assign({}, entry, snapshot, { iv: entry.iv && entry.iv.flat(), at: Date.now(), by: window.almahraAuth?.currentUser?.uid || null }));
             return fields;
         }
 
@@ -7164,9 +7183,9 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 review: { ayahs: 0, pages: 0, quarters: 0, hizb: 0, juz: 0 } };
             for (const day of Object.values(student.history || {})) {
                 for (const entry of Object.values(day?.entries || {})) {
-                    if (!entry || !Object.hasOwn(totals, entry.kind) || entry.grade === 'repeat') continue;
+                    if (!entry || (entry.kind !== 'near' && !Object.hasOwn(totals, entry.kind)) || entry.grade === 'repeat') continue;
                     try {
-                        const m = measureEntry(entry), target = totals[entry.kind];
+                        const m = measureEntry(entry), target = totals[entry.kind === 'near' ? 'review' : entry.kind];
                         for (const key of Object.keys(target)) target[key] += m[key];
                     } catch (error) { /* dayStats also excludes malformed entries */ }
                 }
@@ -9216,14 +9235,15 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         function dayAcceptedWeightTenths(day, kindMult) {
             const weight = { new: 0, review: 0, total: 0 };
             for (const e of Object.values(day?.entries || {})) {
-                if (!e || !['new', 'review'].includes(e.kind) || e.grade === 'repeat' || (!e.iv && !e.spec)) continue;
+                if (e?.kind === 'near' && !Object.hasOwn(weight, 'near')) weight.near = 0;
+                if (!e || !['new', 'near', 'review'].includes(e.kind) || e.grade === 'repeat' || (!e.iv && !e.spec)) continue;
                 let lines;
                 try { lines = measureEntry(e).lines; }
                 catch (error) { if (error.code === 'NOT_READY') throw error; continue; }
-                const mult = Number.isFinite(e.mult) ? e.mult : kindMult[e.kind === 'new' ? 'newMemorization' : 'review'];
+                const mult = Number.isFinite(e.mult) ? e.mult : kindMult[e.kind === 'new' ? 'newMemorization' : e.kind];
                 weight[e.kind] += Math.round(Math.round(lines * 10) * mult);
             }
-            weight.total = weight.new + weight.review;
+            weight.total = weight.new + weight.review + (weight.near || 0);
             return weight;
         }
 
@@ -9247,7 +9267,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 if (!student || student.halaqaId !== halaqaId) return 'ليس في الحلقة';
                 if ((explicitSettings ? knightsAttendanceState(student, dateStr) : getAttendanceState(student, dateStr).state) !== 'present') return 'غائب ذلك اليوم';
                 if (explicitSettings && student.joinedOn && dateStr < student.joinedOn) return 'قبل تاريخ الاستحقاق';
-                if (dayAcceptedWeightTenths(student.history?.[dateStr], settings.kindMult).total <= 0) return 'بلا تسميع مقبول (الوزن 0)';
+                const accepted = dayAcceptedWeightTenths(student.history?.[dateStr], settings.kindMult);
+                if (accepted.new + accepted.review <= 0) return 'بلا تسميع مقبول (الوزن 0)';
                 if (dayHasBlockingViolation(student.history?.[dateStr], blocking)) return 'مخالفة حاجبة';
                 return null;
             };
@@ -9343,12 +9364,14 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     if (state === 'unrecorded') unrecorded.push(ds);
                     if (dayHasBlockingViolation(day, blocking)) blocked.push(ds);
                     const weight = dayAcceptedWeightTenths(day, settings.kindMult);
+                    if (Object.hasOwn(weight, 'near') && !Object.hasOwn(weightTenths, 'near')) { weightTenths.near = 0; multipliers.near = new Set(); }
                     for (const kind of ['new', 'review', 'total']) weightTenths[kind] += weight[kind];
+                    if (Object.hasOwn(weight, 'near')) weightTenths.near += weight.near;
                     for (const e of Object.values(day?.entries || {})) {
-                        if (!e || !['new', 'review'].includes(e.kind) || e.grade === 'repeat' || (!e.iv && !e.spec)) continue;
+                        if (!e || !['new', 'near', 'review'].includes(e.kind) || e.grade === 'repeat' || (!e.iv && !e.spec)) continue;
                         // يطابق استبعاد التسجيل غير القابل للقياس في حساب الوزن.
                         try { measureEntry(e); } catch (error) { if (error.code === 'NOT_READY') throw error; continue; }
-                        multipliers[e.kind].add(Number.isFinite(e.mult) ? e.mult : settings.kindMult[e.kind === 'new' ? 'newMemorization' : 'review']);
+                        multipliers[e.kind].add(Number.isFinite(e.mult) ? e.mult : settings.kindMult[e.kind === 'new' ? 'newMemorization' : e.kind]);
                     }
                     weekPointsTenths += knightsDayPointsTenths(day) + (state === 'present' ? Math.round((settings.points?.attendance ?? 10) * 10) : 0);
                     homePrepPointsTenths += Math.max(0, Math.round((Number(day?.criteria?.homeprep) || 0) * 10));
@@ -9366,7 +9389,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 return { ...nominee, joinedOn: student.joinedOn || null, weightTenths, weekPointsTenths, attendance,
                     eligible: reasons.length === 0, rank: null, reasons,
                     weightMultipliers: { new: multipliers.new.size === 1 ? [...multipliers.new][0] : null,
-                        review: multipliers.review.size === 1 ? [...multipliers.review][0] : null }, homePrepPointsTenths };
+                        review: multipliers.review.size === 1 ? [...multipliers.review][0] : null,
+                        ...(multipliers.near ? { near: multipliers.near.size === 1 ? [...multipliers.near][0] : null } : {}) }, homePrepPointsTenths };
             });
             const compare = (a, b) => b.nominations.length - a.nominations.length || b.weightTenths.total - a.weightTenths.total || b.weekPointsTenths - a.weekPointsTenths;
             nominees.sort((a, b) => Number(b.eligible) - Number(a.eligible) || (a.eligible ? compare(a, b) : 0) || knightsIdentityOrder(a, b));
@@ -9604,10 +9628,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const memorized = s => {
                 const w = s.weightTenths, m = s.weightMultipliers || {};
                 // المعامل غائب (تغيّر وسط الأسبوع): لا تُفصل الأوجه، والمجموع بالوزن.
-                if ((w.new > 0 && !m.new) || (w.review > 0 && !m.review)) return 'الحفظ: ' + (w.total / 150).toFixed(1) + ' بالوزن';
+                if ((w.new > 0 && !m.new) || (w.review > 0 && !m.review) || (w.near > 0 && !m.near)) return 'الحفظ: ' + (w.total / 150).toFixed(1) + ' بالوزن';
                 const parts = [];
                 if (w.new > 0) parts.push('جديد ' + (w.new / (150 * m.new)).toFixed(1));
-                if (w.review > 0) parts.push('مراجعة ' + (w.review / (150 * m.review)).toFixed(1));
+                if (w.review > 0 || w.near > 0) parts.push('مراجعة ' + ((w.review > 0 ? w.review / (150 * m.review) : 0)
+                    + (w.near > 0 ? w.near / (150 * m.near) : 0)).toFixed(1));
                 return parts.length ? parts[0] + ' وجه' + parts.slice(1).map(p => ' · ' + p).join('') : '—';
             };
             const reasonText = (s, reason) => {
@@ -9648,7 +9673,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 // الإعدادات تعرض الحلقات بترتيب المصفوفة، بما فيها الموقوفة.
                 halaqaOrder: Number.isFinite(halaqa.order) ? halaqa.order : settings.halaqas.findIndex(h => h.id === halaqa.id),
                 stageId: halaqa.stageId, stageName: stage?.name || '', period: stage?.period || '', n,
-                kindMult: { newMemorization: settings.kindMult.newMemorization, review: settings.kindMult.review },
+                kindMult: { newMemorization: settings.kindMult.newMemorization, review: settings.kindMult.review,
+                    ...(students.some(s => s.halaqaId === halaqa.id && knightsSchoolDates(range, settings).some(ds => Object.values(s.history?.[ds]?.entries || {}).some(e => e?.kind === 'near'))) ? { near:Number.isFinite(Number(settings.kindMult?.near)) && settings.kindMult?.near != null ? Number(settings.kindMult.near) : 1 } : {}) },
                 weeklyAttendancePct: settings.titleRules?.weeklyAttendancePct ?? 75, schoolDates: knightsSchoolDates(range, settings),
                 homePrepPointsTenths: Object.fromEntries(students.filter(s => s.halaqaId === halaqa.id).slice().sort(knightsIdentityOrder).map(s => [String(s.id),
                     knightsSchoolDates(range, settings).filter(ds => !s.joinedOn || ds >= s.joinedOn).reduce((sum, ds) => sum + Math.max(0, Math.round((Number(s.history?.[ds]?.criteria?.homeprep) || 0) * 10)), 0)])),
@@ -9687,10 +9713,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (outside.length) steps.push({ scene: 'exit', ...exit(outside) });
             if (tie.length) {
                 const group = tie.map(s => {
-                    const T = Math.round(s.weightTenths.total / 15), N = Math.round(s.weightTenths.new / 15), R = T - N;
+                    const T = Math.round(s.weightTenths.total / 15), N = Math.round(s.weightTenths.new / 15), R = Object.hasOwn(s.weightTenths, 'near') ? Math.round(s.weightTenths.review / 15) : T - N;
                     const mult = kind => s.weightMultipliers[kind] === null ? '' : ' (×' + s.weightMultipliers[kind] + ')';
                     const item = { name: s.name, pagesText: (T / 10).toFixed(1) + ' أوجه = جديد ' + (N / 10).toFixed(1) + mult('new')
-                        + ' + مراجعة ' + (R / 10).toFixed(1) + mult('review') };
+                        + ' + مراجعة ' + (R / 10).toFixed(1) + mult('review')
+                        + (Object.hasOwn(s.weightTenths, 'near') ? ' + قريب ' + (Math.round(s.weightTenths.near / 15) / 10).toFixed(1) + mult('near') : '') };
                     if (tie.some(other => Math.round(other.weightTenths.total / 15) === T && other.weightTenths.total !== s.weightTenths.total))
                         item.linesText = '(' + (s.weightTenths.total / 10).toFixed(1) + ' سطراً بالوزن)';
                     if (tie.some(other => other !== s && other.weightTenths.total === s.weightTenths.total)) item.pointsText = String(s.weekPointsTenths / 10);
@@ -10600,6 +10627,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             updateGeneralUndoButton();
         }
         function generalQuickSectionValues(kind) {
+            if (kind === 'near') return [String(teacherAcc?.nearSurah || ''), String(document.getElementById('quick_near_fromAyah')?.value ?? ''),
+                String(teacherAcc?.nearSurah || ''), String(document.getElementById('quick_near_toAyah')?.value ?? '')];
             return ['from', 'to'].flatMap(edge => ['Surah', 'Ayah'].map(field => String(document.getElementById(`quick_${kind}_${edge}${field}`)?.value ?? '')));
         }
         function generalQuickPositionValues() {
@@ -10609,7 +10638,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             return !!generalQuickEntry.grades[kind] || JSON.stringify(generalQuickSectionValues(kind)) !== JSON.stringify(generalQuickEntry.initial[kind]);
         }
         function generalQuickHasUnsavedInput(student) {
-            return generalQuickSectionUsed('new') || generalQuickSectionUsed('review') || generalCriteriaChange(student).changed
+            return generalQuickSectionUsed('new') || (generalQuickEntry.nearEnabled && generalQuickSectionUsed('near')) || generalQuickSectionUsed('review') || generalCriteriaChange(student).changed
                 || JSON.stringify(generalQuickPositionValues()) !== generalQuickEntry.positionAtOpen;
         }
         function openGeneralFrontierFixFromQuick() {
@@ -10654,9 +10683,10 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         function initGeneralQuickEntry(student, dateStr = todayStr) {
             resetGeneralQuickReviewConfirmation();
             const teacherModeQuick = !!window.almahraAuth?.isTeacher?.();
+            const nearEnabled = teacherModeQuick && window.almahraPrograms?.getSettings()?.features?.near === true;
             document.getElementById('generalQuickSection').dataset.ready = 'false';
             const suggestions = generalQuickSuggestions(student);
-            Object.assign(generalQuickEntry, { grades: { new: '', review: '' }, newStart: suggestions.newStart,
+            Object.assign(generalQuickEntry, { grades: { new: '', near: '', review: '' }, newStart: suggestions.newStart, nearEnabled,
                 locked: true, needsPosition: !suggestions.known && !suggestions.invalid, previewKey: null, context: generalQuickContext(student),
                 dateStr, initial: {}, attempted: false, behaviorLocked: isGeneralProgram() && teacherModeQuick
                     && Object.keys(student?.history?.[dateStr]?.criteria || {}).some(id => !getActiveCriteria().some(c => c.id === id && c.optIn)) });
@@ -10677,11 +10707,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const rangeFields = (kind, edge) => `<div class="qe-field"><label for="quick_${kind}_${edge}Surah">${edge === 'from' ? 'من' : 'إلى'}</label>${teacherModeQuick ? `<div class="tch-field-captions"><label for="quick_${kind}_${edge}Surah_search">السورة</label><label for="quick_${kind}_${edge}Ayah">الآية</label></div>` : ''}<div class="qe-pair"><select aria-label="سورة ${edge === 'from' ? 'البداية' : 'النهاية'}" id="quick_${kind}_${edge}Surah" onchange="quickSurahChanged('${kind}', '${edge}')">${options}</select><input aria-label="آية ${edge === 'from' ? 'البداية' : 'النهاية'}" id="quick_${kind}_${edge}Ayah" type="number" min="1" step="1" placeholder="${teacherModeQuick ? '' : 'الآية'}" oninput="quickAyahInput('${kind}', '${edge}')"></div></div>`;
             const oldBehavior = document.querySelector('#generalQuickPanels [data-sec="behavior"] .qe-criteria');
             if (oldBehavior) document.getElementById('generalQuickFields').appendChild(oldBehavior);
-            document.getElementById('generalQuickPanels').innerHTML = ['new', 'review'].map(kind => `<section id="quick_${kind}_row" class="qe-row qe-${kind}">
-                <h3>${kind === 'new' ? 'الجديد' : 'المراجعة'}</h3>
-                ${kind === 'new' ? `<div class="qe-field"><label>من ${teacherModeQuick ? '' : '<i class="fas fa-lock qe-lock-icon" aria-hidden="true"></i>'}</label>${generalQuickEntry.needsPosition ? `<div class="qe-position">${teacherModeQuick ? '<strong>أول إنجاز: حدّد موضعه</strong>' : ''}<label>آخر آية حفظها:</label><div class="qe-pair"><select id="quick_positionSurah" aria-label="سورة آخر محفوظ" onchange="generalQuickPositionChanged(true)">${options}</select><input id="quick_positionAyah" aria-label="آخر آية حفظها" type="number" min="1" step="1" oninput="generalQuickPositionChanged()"></div>${teacherModeQuick ? '<label hidden><input id="quick_positionNone" type="checkbox" onchange="generalQuickPositionChanged()"> لم يحفظ شيئاً بعد</label><button type="button" class="tch-position-none" aria-pressed="false" onclick="teacherToggleNoPosition()">لم يحفظ شيئاً بعد</button>' : '<label><input id="quick_positionNone" type="checkbox" onchange="generalQuickPositionChanged()"> لم يحفظ شيئاً بعد</label>'}</div>` : ''}<p id="quick_new_start" class="qe-locked"></p></div>` : rangeFields(kind, 'from')}
-                ${rangeFields(kind, 'to')}<div id="quick_${kind}_grades" class="qe-grades" aria-label="تقدير ${kind === 'new' ? 'الجديد' : 'المراجعة'}"></div>
-                <button id="quick_${kind}_clear" type="button" class="qe-clear" onclick="clearGeneralQuickSection('${kind}')">مسح القسم</button>
+            document.getElementById('generalQuickPanels').innerHTML = (nearEnabled ? ['new', 'near', 'review'] : ['new', 'review']).map(kind => `<section id="quick_${kind}_row" class="qe-row qe-${kind}">
+                <h3>${kind === 'new' ? 'الجديد' : kind === 'near' ? 'القريب' : 'المراجعة'}</h3>
+                ${kind === 'new' ? `<div class="qe-field"><label>من ${teacherModeQuick ? '' : '<i class="fas fa-lock qe-lock-icon" aria-hidden="true"></i>'}</label>${generalQuickEntry.needsPosition ? `<div class="qe-position">${teacherModeQuick ? '<strong>أول إنجاز: حدّد موضعه</strong>' : ''}<label>آخر آية حفظها:</label><div class="qe-pair"><select id="quick_positionSurah" aria-label="سورة آخر محفوظ" onchange="generalQuickPositionChanged(true)">${options}</select><input id="quick_positionAyah" aria-label="آخر آية حفظها" type="number" min="1" step="1" ${teacherModeQuick ? 'oninput="generalQuickPositionChanged(false, false)" onchange="generalQuickPositionChanged()" onblur="generalQuickPositionChanged()"' : 'oninput="generalQuickPositionChanged()"'}></div>${teacherModeQuick ? '<label hidden><input id="quick_positionNone" type="checkbox" onchange="generalQuickPositionChanged()"> لم يحفظ شيئاً بعد</label><button type="button" class="tch-position-none" aria-pressed="false" onclick="teacherToggleNoPosition()">لم يحفظ شيئاً بعد</button>' : '<label><input id="quick_positionNone" type="checkbox" onchange="generalQuickPositionChanged()"> لم يحفظ شيئاً بعد</label>'}</div>` : ''}<p id="quick_new_start" class="qe-locked"></p></div>` : kind === 'near' ? '<p id="quick_near_surah" class="qe-locked"><span class="tch-from-next"></span></p><div class="qe-pair tch-near-pair"><div class="qe-field"><label for="quick_near_fromAyah">من الآية</label><input id="quick_near_fromAyah" type="number" inputmode="numeric" min="1" step="1"></div><div class="qe-field"><label for="quick_near_toAyah">إلى الآية</label><input id="quick_near_toAyah" type="number" inputmode="numeric" min="1" step="1"></div></div>' : rangeFields(kind, 'from')}
+                ${kind === 'near' ? '' : rangeFields(kind, 'to')}<div id="quick_${kind}_grades" class="qe-grades" aria-label="تقدير ${kind === 'new' ? 'الجديد' : kind === 'near' ? 'القريب' : 'المراجعة'}"></div>
+                ${kind === 'near' ? '' : `<button id="quick_${kind}_clear" type="button" class="qe-clear" onclick="clearGeneralQuickSection('${kind}')">مسح القسم</button>`}
                 ${kind === 'new' ? `<div class="qe-below">${teacherModeQuick ? '<p>لتصحيح الموضع أبلغ المشرف</p>' : '<button type="button" onclick="openGeneralFrontierFixFromQuick()" class="qe-fix">موضعه غير صحيح؟ تصحيح الموضع</button>'}<p id="quick_new_after" class="qe-hint"></p></div>` : ''}
                 <p id="quick_${kind}_message" class="qe-message" aria-live="polite"></p>
                 ${teacherModeQuick ? '' : kind === 'new' ? '<button id="quick_position_fix" type="button" class="qe-fix" onclick="openGeneralFrontierFixFromQuick()">تصحيح الموضع</button>' : '<button id="quick_review_fix" type="button" class="qe-fix" onclick="openGeneralFrontierFixFromQuick()">تصحيح الموضع</button>'}
@@ -10700,7 +10730,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 if (entries.length) {
                     const box = document.createElement('div'); box.id = 'quickTodayBox'; box.className = 'tch-today-box';
                     const mine = entries.some(e => e.by === window.almahraAuth?.currentUser?.uid);
-                    const order = e => e?.kind === 'new' ? 0 : e?.kind === 'review' ? 1 : 2;   // ب12-ف2 ف1: الجديد ثم المراجعة ثم الباقي (فرز مستقر للعرض فقط؛ التراجع على آخر محفوظ)
+                    const order = e => e?.kind === 'new' ? 0 : e?.kind === 'near' ? 1 : e?.kind === 'review' ? 2 : 3;
                     box.innerHTML = `<span>سُجّل اليوم: ${entries.slice().sort((a,b) => order(a) - order(b)).map(e => escapeHTML(teacherSavedEntryLabel(e))).join(' · ')}</span>${mine ? '<button type="button" onclick="undoLastGeneralEntry()">تراجع</button>' : '<span>سُجّل من جهاز آخر؛ لتعديله أبلغ المشرف</span>'}`;
                     section.querySelector('#generalQuickPanels').before(box);
                 }
@@ -10717,6 +10747,10 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 generalQuickEntry.initial[kind] = generalQuickSectionValues(kind);
             }
             if (generalQuickEntry.needsPosition) document.getElementById('quick_positionSurah').value = generalNextPoint(null, student.direction).surah;
+            if (nearEnabled) {
+                teacherNearRefresh(true);
+                generalQuickEntry.initial.near = generalQuickSectionValues('near');
+            }
             generalQuickEntry.positionAtOpen = JSON.stringify(generalQuickPositionValues());
             for (const id of ['quick_positionSurah', 'quick_new_toSurah', 'quick_review_fromSurah', 'quick_review_toSurah']) mountSurahPicker(document.getElementById(id));
             moveGeneralQuickSections(true);
@@ -10791,21 +10825,27 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const context = teacherDraftContext(), student = students.find(s => s.id === currentEditingStudentId);
             if (!context || !teacherAcc || !student || !generalQuickContextMatches(generalQuickEntry.context)) return;
             const drafts = teacherDraftRead(), id = teacherDraftId(student), confirmed = teacherAcc.confirmed;
-            if (!confirmed.new && !confirmed.review) { if (drafts[id]) { delete drafts[id]; teacherDraftWrite(drafts); } return; }
+            if (!confirmed.new && !confirmed.near && !confirmed.review) { if (drafts[id]) { delete drafts[id]; teacherDraftWrite(drafts); } return; }
             const draft = { id: student.id, sid: student.sid, day: context.day, seasonId: context.seasonId, teacherId: context.teacherId, savedAt: Date.now(),
                 todayCount: Object.keys(student.history?.[context.day]?.entries || {}).length,   // ح7: عدد تسجيلات اليوم لحظة الكتابة
-                confirmed: { new: !!confirmed.new, review: !!confirmed.review, behavior: !!confirmed.behavior } };
+                confirmed: { new: !!confirmed.new, near: !!confirmed.near, review: !!confirmed.review, behavior: !!confirmed.behavior } };
             if (confirmed.new) {
                 const start = generalQuickEntry.newStart;
                 draft.new = { values: generalQuickSectionValues('new'), grade: generalQuickEntry.grades.new, start: start ? { surah: start.surah, ayah: start.ayah } : null };
                 if (generalQuickEntry.needsPosition) { const [surah, ayah, none] = generalQuickPositionValues(); draft.new.position = { surah, ayah, none }; }
             }
             if (confirmed.review) draft.review = { values: generalQuickSectionValues('review'), grade: generalQuickEntry.grades.review };
+            if (confirmed.near) draft.near = { values: generalQuickSectionValues('near'), grade: generalQuickEntry.grades.near };
             if (confirmed.behavior) draft.behavior = { selection: getCriteriaSelection() };
             drafts[id] = draft;
             teacherDraftWrite(drafts);
         }
         function teacherDraftFill(kind, values) {
+            if (kind === 'near') {
+                document.getElementById('quick_near_fromAyah').value = values[1];
+                document.getElementById('quick_near_toAyah').value = values[3];
+                return;
+            }
             ['fromSurah', 'fromAyah', 'toSurah', 'toAyah'].forEach((field, i) => {
                 const el = document.getElementById(`quick_${kind}_${field}`);
                 if (!el || values?.[i] === undefined) return;
@@ -10823,6 +10863,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (draft.new !== undefined && !(plain(draft.new) && four(draft.new.values) && typeof draft.new.grade === 'string' && (draft.new.start === null || plain(draft.new.start))
                 && (draft.new.position === undefined || (plain(draft.new.position) && typeof draft.new.position.surah === 'string' && typeof draft.new.position.ayah === 'string')))) throw Error('مسودة فاسدة: new');
             if (draft.review !== undefined && !(plain(draft.review) && four(draft.review.values) && typeof draft.review.grade === 'string')) throw Error('مسودة فاسدة: review');
+            if (draft.near !== undefined && !(plain(draft.near) && four(draft.near.values) && typeof draft.near.grade === 'string')) throw Error('مسودة فاسدة: near');
             if (draft.behavior !== undefined && !(plain(draft.behavior) && plain(draft.behavior.selection))) throw Error('مسودة فاسدة: behavior');
         }
         // الاسترجاع بعد جاهزية النافذة: الجديد بشرط بداية الجديد نفسها وطالب غير متوقف، والمراجعة دائماً، والسلوك إن كان مؤكَّداً؛ ثم التحقق القائم.
@@ -10839,7 +10880,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     document.querySelector('#generalQuickPanels [data-sec="new"]')?.insertAdjacentHTML('beforebegin', '<p class="tch-draft-line tch-draft-stale">سُجّل للطالب بعد مسودتك فأُلغيت؛ أدخل ما بقي</p>');
                     return;
                 }
-                const confirmed = { new: false, review: false, behavior: false };
+                const confirmed = { new: false, near: false, review: false, behavior: false };
                 if (draft.new) {
                     const start = generalQuickEntry.newStart ? { surah: generalQuickEntry.newStart.surah, ayah: generalQuickEntry.newStart.ayah } : null;
                     if (!teacherAcc.paused && JSON.stringify(draft.new.start ?? null) === JSON.stringify(start) && !!draft.new.position === !!generalQuickEntry.needsPosition) {
@@ -10866,6 +10907,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     generalQuickEntry.grades.review = draft.review.grade || '';
                     confirmed.review = !!draft.confirmed?.review;
                 }
+                if (draft.near && generalQuickEntry.nearEnabled && !teacherNearBasis().off && Number(draft.near.values[0]) === teacherNearBasis().surah) {
+                    teacherDraftFill('near', draft.near.values);
+                    generalQuickEntry.grades.near = draft.near.grade || '';
+                    confirmed.near = !!draft.confirmed?.near;
+                }
                 if (draft.behavior && draft.confirmed?.behavior && !generalQuickEntry.behaviorLocked) {
                     const selection = draft.behavior.selection || {};
                     document.querySelectorAll('.crit-box').forEach(box => { box.checked = Object.hasOwn(selection, box.dataset.cid); });
@@ -10875,12 +10921,12 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 teacherAcc.confirmed = confirmed;
                 renderGeneralQuickGrades();
                 teacherRevalidate();
-                teacherAcc.open = ['new', 'review', 'behavior'].find(kind => !(kind === 'new' && teacherAcc.paused) && !teacherAcc.confirmed[kind]) || null;
+                teacherAcc.open = (generalQuickEntry.nearEnabled ? ['new', 'near', 'review', 'behavior'] : ['new', 'review', 'behavior']).find(kind => !(kind === 'new' && teacherAcc.paused) && !(kind === 'near' && teacherNearBasis().off) && !teacherAcc.confirmed[kind]) || null;
                 teacherRenderAccordion(); updateGeneralQuickPreview();
             } catch (e) {
                 try { teacherDraftDrop(student); } catch (_) {}
                 try {
-                    if (teacherAcc) { teacherAcc.confirmed = { new: false, review: false, behavior: false }; teacherRenderAccordion(); updateGeneralQuickPreview(); }
+                    if (teacherAcc) { teacherAcc.confirmed = { new: false, near: false, review: false, behavior: false }; teacherRenderAccordion(); updateGeneralQuickPreview(); }
                 } catch (_) {}
             }
         }
@@ -10893,15 +10939,17 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         const teacherChevron = open => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${open ? 'm5 14 7-7 7 7' : 'm5 9 7 7 7-7'}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         const teacherCheck = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12 5 5L20 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         const teacherDisplaySurah = name => String(name || '').replace(/^سُورَةُ\s*|^سورة\s*/, '').replace(/[ـً-ٰٟۖ-ۭ]/gu, '').replace(/ٱ/gu, 'ا').replace(/آ/gu, 'آ');
+        const teacherNearSurah = number => teacherDisplaySurah(quranMeta.surahs.references[number - 1]?.name).replace('النبإ', 'النبأ');
+        const teacherNearPointLabel = point => `${teacherNearSurah(point.surah)} ${Number(point.ayah).toLocaleString('ar-SA-u-nu-latn', { useGrouping:false })}`;
         function teacherRangeLabel(from, to) {
             if (!from || !to) return '';
             const point = pair => `${teacherDisplaySurah(quranMeta.surahs.references[Number(pair[0]) - 1]?.name)} ${Number(pair[1]).toLocaleString('ar-SA-u-nu-latn',{useGrouping:false})}`;
             return Number(from[0]) === Number(to[0]) ? `${teacherDisplaySurah(quranMeta.surahs.references[Number(from[0]) - 1]?.name)} ${Number(from[1]).toLocaleString('ar-SA-u-nu-latn',{useGrouping:false})}–${Number(to[1]).toLocaleString('ar-SA-u-nu-latn',{useGrouping:false})}` : `${point(from)} إلى ${point(to)}`;
         }
         function teacherSavedEntryLabel(entry) {
-            const range = entry.spec?.from && entry.spec?.to ? teacherRangeLabel(entry.spec.from, entry.spec.to) : '';
+            const range = entry.spec?.from && entry.spec?.to ? (entry.kind === 'near' ? teacherRangeLabel(entry.spec.from, entry.spec.to).replace('النبإ', 'النبأ') : teacherRangeLabel(entry.spec.from, entry.spec.to)) : '';
             const grade = getProgramSettings().grades?.find(g => g.id === entry.grade)?.name || '';
-            return `${entry.kind === 'new' ? 'جديد' : entry.kind === 'review' ? 'مراجعة' : 'سلوك'} ${range}${grade ? ` (${grade})` : ''}`.trim();
+            return `${entry.kind === 'new' ? 'جديد' : entry.kind === 'near' ? 'قريب' : entry.kind === 'review' ? 'مراجعة' : 'سلوك'} ${range}${grade ? ` (${grade})` : ''}`.trim();
         }
         function teacherToggleNoPosition() {
             const check = document.getElementById('quick_positionNone');
@@ -10909,6 +10957,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             check.checked = !check.checked;
             document.querySelector('.tch-position-none')?.setAttribute('aria-pressed', String(check.checked));
             generalQuickPositionChanged();
+            teacherRevalidate();   // ن1 (المراجع جولة 3): الخانة المخفية تتغير برمجياً بلا حدث change، فتُرسم الأقسام هنا كما في حقلي الموضع (سطر القريب يتبع الحال فوراً، بلا تغيير للقسم المفتوح ولا للتركيز).
         }
         function teacherExceptionCount() {
             const selected = getCriteriaSelection();
@@ -10941,10 +10990,44 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!button || !document.body?.classList?.contains('teacher-mode')) return;
             button.innerHTML = `استثناءات (${teacherExceptionCount()}) ${teacherChevron(false)}`;
         }
+        function teacherNearBasis() {
+            const position = readGeneralQuickPosition();
+            if (!position.valid) return { off:'حدّد آخر آية حفظها أولاً' };
+            if (!position.point) return { off:'لا قريب اليوم: الجديد من أول السورة' };
+            if (teacherAcc?.confirmed.new) {
+                const start = generalNextPoint(position.point, students.find(s => s.id === currentEditingStudentId)?.direction);
+                if (!start || start.ayah === 1) return { off:'لا قريب اليوم: الجديد من أول السورة' };
+                return { surah:start.surah, from:1, to:start.ayah - 1 };
+            }
+            return { surah:position.point.surah, from:1, to:position.point.ayah };
+        }
+        function teacherNearRefresh(first = false) {
+            if (!generalQuickEntry.nearEnabled || !teacherAcc) return;
+            const basis = teacherNearBasis(), key = JSON.stringify(basis);
+            if (key === teacherAcc.nearKey) return;
+            const wasOff = !!teacherAcc.nearOff;
+            teacherAcc.nearKey = key; teacherAcc.nearOff = !!basis.off;
+            if (basis.off) {
+                teacherAcc.confirmed.near = false;
+                if (teacherAcc.open === 'near') teacherAcc.open = null;
+                return;
+            }
+            const changed = teacherAcc.nearSurah !== basis.surah || document.getElementById('quick_near_fromAyah')?.value !== String(basis.from)
+                || document.getElementById('quick_near_toAyah')?.value !== String(basis.to);
+            teacherAcc.nearSurah = basis.surah;
+            document.getElementById('quick_near_fromAyah').value = basis.from;
+            document.getElementById('quick_near_toAyah').value = basis.to;
+            teacherAcc.nearEdited = false;
+            generalQuickEntry.initial.near = generalQuickSectionValues('near');
+            if (!first && changed) teacherAcc.confirmed.near = false;
+            teacherShowSectionErrors('near', []);
+            // ج1 (المراجع جولة 2، قرار المدير 3ب): يُفتح القريب تلقائياً فقط حين لا يكون أي قسم مفتوحاً؛ وإلا يمتلئ صامتاً ولا يأخذ مكان المفتوح (بعد تأكيد الجديد يُفتح من teacherConfirmSection).
+            if (!first && wasOff && teacherAcc.open == null) teacherAcc.open = 'near';
+        }
         function teacherBuildAccordion(section, pause) {
-            teacherAcc = { open:pause ? 'review' : 'new', confirmed:{ new:false, review:false, behavior:false }, paused:!!pause, sheet:null };
+            teacherAcc = { open:pause ? 'review' : 'new', confirmed:{ new:false, near:false, review:false, behavior:false }, paused:!!pause, sheet:null, nearOff:true, nearKey:null, nearSurah:null, nearEdited:false };
             const panels = section.querySelector('#generalQuickPanels');
-            for (const [kind, title] of [['new','الجديد'],['review','المراجعة'],['behavior','السلوك']]) {
+            for (const [kind, title] of (generalQuickEntry.nearEnabled ? [['new','الجديد'],['near','القريب'],['review','المراجعة'],['behavior','السلوك']] : [['new','الجديد'],['review','المراجعة'],['behavior','السلوك']])) {
                 const card = document.createElement('section'); card.className = 'tch-acc'; card.dataset.sec = kind;
                 card.innerHTML = `<div class="tch-acc-head"><button type="button" class="tch-acc-toggle" aria-expanded="false">${pause && kind === 'new' ? '' : teacherChevron(false)}<span class="tch-acc-label"><span>${title}</span><span class="tch-acc-sum" hidden></span></span></button>${kind === 'behavior' && generalQuickEntry.behaviorLocked ? '<span class="tch-behavior-locked">السلوك مسجَّل اليوم</span>' : pause && kind === 'new' ? '' : '<button type="button" class="tch-confirm" aria-pressed="false">تأكيد</button>'}</div><div class="tch-acc-body" hidden></div>`;
                 card.querySelector('.tch-acc-toggle').onclick = () => teacherOpenSection(teacherAcc.open === kind ? null : kind);
@@ -10977,14 +11060,26 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             teacherRenderAccordion();
         }
         function teacherOpenSection(kind) {
-            if (!teacherAcc || kind === 'new' && teacherAcc.paused) return;
+            if (!teacherAcc || kind === 'new' && teacherAcc.paused || kind === 'near' && teacherNearBasis().off) return;
             teacherAcc.open = kind; teacherRenderAccordion();
+            if (kind) requestAnimationFrame(() => {
+                const body = document.querySelector('#generalQuickSection .qe-body'), card = document.querySelector(`#generalQuickPanels [data-sec="${kind}"]`);
+                if (!body || !card) return;
+                const pad = parseFloat(getComputedStyle(body).paddingTop) || 0;
+                body.scrollTop += card.getBoundingClientRect().top - body.getBoundingClientRect().top - pad;
+            });
         }
         function teacherSectionSummary(kind) {
             if (kind === 'behavior') {
                 const count = teacherExceptionCount();
                 const below = teacherMaskedCalculation(students.find(s => s.id === currentEditingStudentId)).criteria.homePrepMissing.length;
                 return (count ? teacherExceptionLabel(count) : 'استوفى المعايير') + (below ? ' · <span class="nowrap">التحضير المنزلي (دون الحد)</span>' : '');
+            }
+            if (kind === 'near') {
+                const from = Number(document.getElementById('quick_near_fromAyah')?.value), to = Number(document.getElementById('quick_near_toAyah')?.value);
+                const range = teacherRangeLabel([teacherAcc.nearSurah, from], [teacherAcc.nearSurah, to]).replace('النبإ', 'النبأ');
+                const grade = getProgramSettings().grades.find(g => g.id === generalQuickEntry.grades.near);
+                return `<bdi>${escapeHTML(range)} · ${escapeHTML(grade?.name || '')}${grade?.id === 'repeat' ? ' · 0' : ''}</bdi>`;
             }
             const surah = document.getElementById(`quick_${kind}_toSurah`), ayah = document.getElementById(`quick_${kind}_toAyah`);
             const grade = getProgramSettings().grades.find(g => g.id === generalQuickEntry.grades[kind]);
@@ -10997,12 +11092,26 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function teacherRenderAccordion() {
             if (!teacherAcc) return;
-            for (const kind of ['new','review','behavior']) {
+            for (const kind of (generalQuickEntry.nearEnabled ? ['new','near','review','behavior'] : ['new','review','behavior'])) {
                 const card = document.querySelector(`#generalQuickPanels [data-sec="${kind}"]`), toggle = card?.querySelector('.tch-acc-toggle');
                 if (!card) continue;
-                const open = teacherAcc.open === kind && !(kind === 'new' && teacherAcc.paused);
+                const nearOff = kind === 'near' && !!teacherNearBasis().off;
+                if (kind === 'near') {
+                    card.classList.toggle('tch-paused', nearOff);
+                    card.classList.toggle('tch-near-repeat', teacherAcc.confirmed.near && generalQuickEntry.grades.near === 'repeat');
+                    toggle.disabled = nearOff; toggle.setAttribute('aria-disabled', String(nearOff));
+                    card.querySelector('.tch-confirm').hidden = nearOff;
+                    let line = card.querySelector('.tch-near-off');
+                    if (nearOff) {
+                        if (!line) { line = document.createElement('p'); line.className = 'tch-paused-line tch-near-off'; card.appendChild(line); }
+                        line.textContent = teacherNearBasis().off;
+                    } else line?.remove();
+                    card.querySelector('#quick_near_surah .tch-from-next').textContent = teacherAcc.nearSurah ? `سورة ${teacherNearSurah(teacherAcc.nearSurah)}` : '';
+                }
+                const open = teacherAcc.open === kind && !(kind === 'new' && teacherAcc.paused) && !nearOff;
                 toggle.setAttribute('aria-expanded',String(open));
-                if (!teacherAcc.paused || kind !== 'new') toggle.querySelector('svg')?.remove(), toggle.insertAdjacentHTML('afterbegin',teacherChevron(open));
+                if ((!teacherAcc.paused || kind !== 'new') && !nearOff) toggle.querySelector('svg')?.remove(), toggle.insertAdjacentHTML('afterbegin',teacherChevron(open));
+                else if (nearOff) toggle.querySelector('svg')?.remove();   // ف2 (مراجع الواجهة النهائي): القريب المعطّل بلا سهم طيّ (كالجديد المتوقف)؛ الرأس معطّل بـdisabled وaria-disabled أعلاه.
                 card.querySelector('.tch-acc-body').hidden = !open;
                 const sum = card.querySelector('.tch-acc-sum'); sum.hidden = open || !teacherAcc.confirmed[kind];
                 if (!sum.hidden) sum.innerHTML = teacherSectionSummary(kind);   // ب12-ف2 ف2: السلوك كبقية الأقسام (تسميات ثابتة من الكود)
@@ -11023,6 +11132,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 }
                 generalQuickEntry.grades[kind] = '';
             }
+            if (generalQuickEntry.nearEnabled && !teacherAcc.confirmed.near) {
+                keep(document.getElementById('quick_near_fromAyah'), 'value', generalQuickEntry.initial.near?.[1] ?? '');
+                keep(document.getElementById('quick_near_toAyah'), 'value', generalQuickEntry.initial.near?.[3] ?? '');
+                generalQuickEntry.grades.near = '';
+            }
             if (!teacherAcc.confirmed.behavior) {
                 const initial = criteriaAtOpen.sel || {};
                 document.querySelectorAll('.crit-box').forEach(cb => {
@@ -11037,6 +11151,26 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function teacherValidateSection(kind) {
             if (kind === 'behavior') return [];
+            if (kind === 'near') {
+                const basis = teacherNearBasis(), fromEl = document.getElementById('quick_near_fromAyah'), toEl = document.getElementById('quick_near_toAyah');
+                if (basis.off) return [['range', basis.off]];
+                const errors = [], fromText = fromEl.value.trim(), toText = toEl.value.trim();
+                if (!fromText) errors.push(['range', 'اكتب آية البداية', ['fromAyah']]);
+                if (!toText) errors.push(['range', 'اكتب آية النهاية', ['toAyah']]);
+                if (!generalQuickEntry.grades.near) errors.push(['grade', 'اختر تقديراً']);
+                if (errors.length) return errors;
+                const count = quranMeta.surahs.references[basis.surah - 1]?.numberOfAyahs;
+                for (const [text, field] of [[fromText, 'fromAyah'], [toText, 'toAyah']]) {
+                    if (!Number.isInteger(Number(text)) || Number(text) < 1 || Number(text) > count)
+                        return [['range', `سورة ${teacherNearSurah(basis.surah)} فيها ${count} آية — اكتب رقماً من 1 إلى ${count}`, [field]]];
+                }
+                if (Number(fromText) > Number(toText)) return [['range', 'آية البداية بعد آية النهاية', ['fromAyah', 'toAyah']]];
+                if (Number(toText) > basis.to) {
+                    const last = readGeneralQuickPosition().point;
+                    return [['range', `يجب أن ينتهي القريب عند ${teacherNearPointLabel(last)} أو قبلها`, ['toAyah']]];
+                }
+                return [];
+            }
             const errors = [], to = document.getElementById(`quick_${kind}_toAyah`);
             if (!to?.value.trim()) errors.push(['toAyah','اكتب آية النهاية']);
             if (kind === 'new' && generalQuickEntry.needsPosition && !readGeneralQuickPosition().valid) errors.push(['position','حدّد آخر آية حفظها أولاً']);
@@ -11056,40 +11190,59 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             card?.querySelectorAll('.tch-error').forEach(e => e.remove());
             card?.querySelector(`#quick_${kind}_grades`)?.classList.toggle('tch-grade-error',errors.some(e => e[0] === 'grade'));
             card?.querySelector(`#quick_${kind}_toAyah`)?.classList.toggle('tch-invalid', errors.some(e => e[0] === 'toAyah'));
+            if (kind === 'near') for (const field of ['fromAyah', 'toAyah']) card?.querySelector(`#quick_near_${field}`)?.classList.toggle('tch-invalid', errors.some(e => e[2]?.includes(field)));
             card?.querySelector('.qe-position')?.classList.toggle('tch-invalid', errors.some(e => e[0] === 'position'));
             for (const [field,message] of errors) {
-                const target = field === 'grade' ? card.querySelector(`#quick_${kind}_grades`) : field === 'position' ? card.querySelector('.qe-position') : card.querySelector(`#quick_${kind}_toAyah`);
+                const target = field === 'grade' ? card.querySelector(`#quick_${kind}_grades`) : field === 'position' ? card.querySelector('.qe-position')
+                    : field === 'range' ? card.querySelector('.tch-near-pair') : card.querySelector(`#quick_${kind}_toAyah`);
                 if (target) target.insertAdjacentHTML('afterend',`<p class="tch-error">${escapeHTML(message)}</p>`);
             }
         }
-        function teacherConfirmSection(kind) {
-            if (!teacherAcc || kind === 'new' && teacherAcc.paused || kind === 'behavior' && generalQuickEntry.behaviorLocked) return;
+        function teacherConfirmSection(kind, longAcknowledged = false) {
+            if (!teacherAcc || kind === 'new' && teacherAcc.paused || kind === 'near' && teacherNearBasis().off || kind === 'behavior' && generalQuickEntry.behaviorLocked) return;
             if (teacherAcc.confirmed[kind]) { teacherAcc.confirmed[kind] = false; teacherOpenSection(kind); updateGeneralQuickPreview(); return; }
             teacherOpenSection(kind);
             const errors = teacherValidateSection(kind);
             teacherShowSectionErrors(kind,errors);
             if (errors.length) { updateGeneralQuickPreview(); return; }
+            if (kind === 'near' && !longAcknowledged) {
+                const surah = teacherAcc.nearSurah, from = Number(document.getElementById('quick_near_fromAyah').value), to = Number(document.getElementById('quick_near_toAyah').value);
+                const lines = QuranMeasure.measure({ spec: { from:[surah, from], to:[surah, to] } }).lines;
+                if (lines > 30) {
+                    const sheet = teacherSheet('teacherNearLongSheet', `<h2>القريب أكثر من ${Math.floor(lines / 15)} صفحات. هل سمّعته كله؟</h2><button type="button" class="primary">نعم</button><button type="button">أعدّل المدى</button>`);
+                    teacherAcc.sheet = 'near-long';
+                    sheet.querySelector('.primary').onclick = () => { sheet.remove(); teacherAcc.sheet = null; teacherConfirmSection('near', true); };
+                    sheet.querySelectorAll('button')[1].onclick = () => { sheet.remove(); teacherAcc.sheet = null; teacherOpenSection('near'); document.getElementById('quick_near_fromAyah')?.focus(); };
+                    return;
+                }
+            }
             teacherAcc.confirmed[kind] = true;
-            teacherAcc.open = kind === 'new' ? 'review' : kind === 'review' ? 'behavior' : null;
+            if (kind === 'new') teacherNearRefresh();
+            teacherAcc.open = kind === 'new' ? generalQuickEntry.nearEnabled && !teacherNearBasis().off ? 'near' : 'review' : kind === 'near' ? 'review' : kind === 'review' ? 'behavior' : null;
             teacherRenderAccordion(); updateGeneralQuickPreview();
+            if (teacherAcc.open) teacherOpenSection(teacherAcc.open);
             teacherDraftSave();
         }
-        function teacherRevalidate() {
+        function teacherRevalidate(refreshNear = true) {
             if (!teacherAcc || !document.body.classList.contains('teacher-mode')) return;
             for (const kind of ['new','review']) if (teacherAcc.confirmed[kind] && teacherValidateSection(kind).length) teacherAcc.confirmed[kind] = false;
+            if (refreshNear) teacherNearRefresh();
+            if (generalQuickEntry.nearEnabled && teacherAcc.confirmed.near && teacherValidateSection('near').length) teacherAcc.confirmed.near = false;
             teacherRenderAccordion(); updateGeneralQuickPreview();
         }
         function teacherRenderFooter(calculation) {
             if (!teacherAcc) return;
             const footer = document.getElementById('generalQuickFooter'), button = document.getElementById('generalQuickSaveBtn');
-            const allowed = teacherAcc.confirmed.new || teacherAcc.confirmed.review;
+            const allowed = teacherAcc.confirmed.new || teacherAcc.confirmed.near || teacherAcc.confirmed.review;
             button.disabled = !allowed || !!calculation.errors.length;
             button.setAttribute('aria-disabled',String(button.disabled));
             const behaviorDirty = !generalQuickEntry.behaviorLocked && !teacherAcc.confirmed.behavior && (document.querySelector('#generalQuickPanels [data-sec="behavior"] .crit-box:checked') || document.getElementById('quickDisciplineHome')?.getAttribute('aria-pressed') === 'true');
+            const nearDirty = generalQuickEntry.nearEnabled && !teacherAcc.confirmed.near && !!generalQuickEntry.grades.near && !teacherNearBasis().off;
             const hint = footer.querySelector('.tch-foot-hint');
-            hint.textContent = !allowed ? teacherAcc.confirmed.behavior ? 'أكّد الجديد أو المراجعة' : 'أكّد قسماً واحداً على الأقل' : behaviorDirty ? 'السلوك لم يُؤكَّد' : '';
-            hint.classList.toggle('tch-behavior-hint', !!allowed && !!behaviorDirty);
-            hint.hidden = allowed && !behaviorDirty;
+            const pending = nearDirty && behaviorDirty ? 'القريب والسلوك لم يُؤكَّدا' : nearDirty ? 'القريب لم يُؤكَّد' : behaviorDirty ? 'السلوك لم يُؤكَّد' : '';
+            hint.textContent = !allowed ? (nearDirty ? 'القريب لم يُؤكَّد · ' : '') + (teacherAcc.confirmed.behavior ? (generalQuickEntry.nearEnabled ? 'أكّد الجديد أو القريب أو المراجعة' : 'أكّد الجديد أو المراجعة') : 'أكّد قسماً واحداً على الأقل') : pending;
+            hint.classList.toggle('tch-behavior-hint', !!allowed && !!pending);
+            hint.hidden = allowed && !pending;
             const reason = allowed ? calculation.errors[0]?.message || '' : '';
             const error = footer.querySelector('.tch-foot-error');
             error.textContent = reason;
@@ -11105,14 +11258,16 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (teacherAcc?.sheet) return;
             const student = students.find(s => s.id === currentEditingStudentId);
             if (!student) return saveGeneralQuickEntry();
-            if (!teacherAcc?.confirmed.new && !teacherAcc?.confirmed.review) return;
+            if (!teacherAcc?.confirmed.new && !teacherAcc?.confirmed.near && !teacherAcc?.confirmed.review) return;
             let calculation = null;
             try { calculation = teacherMaskedCalculation(student); } catch (_) { calculation = null; }
             const kinds = calculation && !calculation.errors.length ? calculation.sections.map(entry => entry.kind) : [];
-            if (kinds.length === 1 && !teacherAcc.paused) {
-                const other = kinds[0] === 'new' ? 'review' : 'new';
+            const hasNew = kinds.includes('new'), hasReview = kinds.includes('review'), hasNear = kinds.includes('near');
+            if (hasNew !== hasReview && !teacherAcc.paused) {
+                const other = hasNew ? 'review' : 'new';
                 const action = () => { teacherAcc.sheet = null; document.getElementById('teacherOneSideSheet')?.remove(); teacherOpenSection(other); document.getElementById(`quick_${other}_toAyah`)?.focus(); };
-                const sheet = teacherSheet('teacherOneSideSheet', `<h2>لم تُدخل ${other === 'review' ? 'مراجعة' : 'جديداً'} لِ${escapeHTML(student.name)}</h2><button type="button" class="primary">أدخل ${other === 'review' ? 'المراجعة' : 'الجديد'}</button><button type="button">احفظ ${kinds[0] === 'new' ? 'الجديد' : 'المراجعة'} فقط</button>`);
+                const only = hasNew ? (hasNear ? 'الجديد والقريب' : 'الجديد') : (hasNear ? 'القريب والمراجعة' : 'المراجعة');
+                const sheet = teacherSheet('teacherOneSideSheet', `<h2>لم تُدخل ${other === 'review' ? 'مراجعة' : 'جديداً'} لِ${escapeHTML(student.name)}</h2><button type="button" class="primary">أدخل ${other === 'review' ? 'المراجعة' : 'الجديد'}</button><button type="button">احفظ ${only} فقط</button>`);
                 teacherAcc.sheet = 'oneside';
                 sheet.onclick = event => { if (event.target === sheet) action(); };
                 sheet.querySelector('.primary').onclick = action;
@@ -11139,7 +11294,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         async function teacherCommitQuickEntry(student) {
             const uid = window.almahraAuth?.currentUser?.uid;
-            const mine = () => Object.values(students.find(s => s.id === student.id)?.history?.[todayStr]?.entries || {}).filter(e => e.by === uid).length;
+            const mine = () => JSON.stringify(Object.values(students.find(s => s.id === student.id)?.history?.[todayStr]?.entries || {}).filter(e => e.by === uid));
             const before = mine();
             const restore = teacherMaskUnconfirmed();
             const pending = {};
@@ -11161,7 +11316,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 if (teacherSavePending === pending) teacherSavePending = null;
                 restore();
             }
-            if (mine() > before) {
+            if (mine() !== before) {
                 if (teacherDraftDrop(student)) renderTeacherHome();
                 document.getElementById('toastMessage')?.classList.add('hidden');
                 teacherShowToast(`حُفظ ل${student.name}`);
@@ -11192,17 +11347,23 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 if (!event.target.closest?.('#generalQuickSection') || event.target.tagName === 'BUTTON') return;
                 if (event.target.matches('.sp-search') && !document.getElementById(event.target.id.replace(/_search$/, '_list'))?.hidden) return;
                 event.preventDefault(); event.stopImmediatePropagation();
-                if (/^(quick_(new|review)_(?:from|to)Ayah|quick_positionAyah)$/.test(event.target.id))
-                    teacherConfirmSection(event.target.id.includes('review') ? 'review' : 'new');
+                if (/^(quick_(new|near|review)_(?:from|to)Ayah|quick_positionAyah)$/.test(event.target.id))
+                    teacherConfirmSection(event.target.id.includes('review') ? 'review' : event.target.id.includes('near') ? 'near' : 'new');
             }, true);
             document.addEventListener('input', event => {
-                if (document.body.classList.contains('teacher-mode') && event.target.closest?.('#generalQuickSection')) queueMicrotask(teacherRevalidate);
+                if (generalQuickEntry.nearEnabled && /^quick_near_(from|to)Ayah$/.test(event.target.id) && teacherAcc) {
+                    teacherAcc.nearEdited = true; teacherAcc.confirmed.near = false; teacherShowSectionErrors('near', []);
+                }
+                if (document.body.classList.contains('teacher-mode') && event.target.closest?.('#generalQuickSection')) {
+                    const refreshNear = event.target.id !== 'quick_positionAyah';
+                    queueMicrotask(() => teacherRevalidate(refreshNear));
+                }
             });
             document.addEventListener('change', event => {
                 if (document.body.classList.contains('teacher-mode') && event.target.closest?.('#generalQuickSection')) queueMicrotask(teacherRevalidate);
             });
         }
-        function generalQuickPositionChanged(surahChanged = false) {
+        function generalQuickPositionChanged(surahChanged = false, refreshNear = true) {
             const none = document.getElementById('quick_positionNone').checked, input = document.getElementById('quick_positionAyah');
             input.disabled = none; document.getElementById('quick_positionSurah').disabled = none;
             input.max = quranMeta.surahs.references[Number(document.getElementById('quick_positionSurah').value) - 1]?.numberOfAyahs || 1;
@@ -11217,6 +11378,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 generalQuickEntry.initial.new = generalQuickSectionValues('new');
             }
             refreshSurahPicker(document.getElementById('quick_positionSurah')); refreshSurahPicker(document.getElementById('quick_new_toSurah'));
+            if (generalQuickEntry.nearEnabled && refreshNear) teacherNearRefresh();
             updateGeneralQuickPreview();
         }
         function readGeneralQuickPosition() {
@@ -11256,7 +11418,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function renderGeneralQuickGrades() {
             const grades = getProgramSettings().grades;
-            for (const kind of ['new', 'review']) {
+            for (const kind of (generalQuickEntry.nearEnabled ? ['new', 'near', 'review'] : ['new', 'review'])) {
                 const box = document.getElementById(`quick_${kind}_grades`);
                 box.replaceChildren();
                 grades.forEach(grade => {
@@ -11266,7 +11428,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     button.setAttribute('aria-pressed', String(selected));
                     button.onclick = () => {
                         resetGeneralQuickReviewConfirmation();
-                        generalQuickEntry.grades[kind] = grade.id;
+                        generalQuickEntry.grades[kind] = kind === 'near' && selected ? '' : grade.id;
+                        if (kind === 'near' && teacherAcc) teacherAcc.confirmed.near = false;
                         renderGeneralQuickGrades(); updateGeneralQuickPreview();
                     };
                     box.appendChild(button);
@@ -11543,6 +11706,24 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 }
                 sections.push(entry);
             }
+            if (generalQuickEntry.nearEnabled) {
+                used.near = !!generalQuickEntry.grades.near;
+                if (used.near) {
+                    const basis = teacherNearBasis(), fromText = document.getElementById('quick_near_fromAyah')?.value.trim() || '',
+                        toText = document.getElementById('quick_near_toAyah')?.value.trim() || '', grade = generalQuickEntry.grades.near;
+                    const from = Number(fromText), to = Number(toText), count = quranMeta.surahs.references[basis.surah - 1]?.numberOfAyahs;
+                    if (basis.off || !fromText || !toText || !Number.isInteger(from) || !Number.isInteger(to) ||
+                        from < 1 || to < from || to > count || to > basis.to)
+                        error('near', 'quick_near_toAyah', basis.off || `يجب أن ينتهي القريب عند ${teacherNearPointLabel(position.point)} أو قبلها`);
+                    else if (!settings.grades.some(g => g.id === grade)) error('near', 'quick_near_grades', 'اختر تقدير القريب');
+                    else {
+                        const spec = { from:[basis.surah, from], to:[basis.surah, to] };
+                        const measured = QuranMeasure.measure({ spec });
+                        const points = generalEntryPoints({ lines:measured.lines, kind:'near', gradeId:grade, settings });
+                        sections.push({ kind:'near', grade, mult:points.mult, points:points.points, spec, iv:measured.intervals, rep:1 });
+                    }
+                }
+            }
             const criteria = generalCriteriaChange(student);
             const dayEntries = Object.values(student.history?.[generalQuickEntry.dateStr || todayStr]?.entries || {});
             // حدّ التحضير يقاس على مجموع اليوم؛ الاختيار يبقى معلَّماً بقيمة صفر دون الحد.
@@ -11564,7 +11745,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function generalQuickEntryLabel(entry, settings = getProgramSettings()) {
             const point = pair => generalPointLabel({ surah: pair[0], ayah: pair[1] });
-            return `${entry.kind === 'new' ? 'الجديد' : 'المراجعة'}: ${point(entry.spec.from)} ← ${point(entry.spec.to)} (${settings.grades.find(g => g.id === entry.grade)?.name || ''})`;
+            return `${entry.kind === 'new' ? 'الجديد' : entry.kind === 'near' ? 'القريب' : 'المراجعة'}: ${point(entry.spec.from)} ← ${point(entry.spec.to)} (${settings.grades.find(g => g.id === entry.grade)?.name || ''})`;
         }
         function resetGeneralQuickReviewConfirmation() {
             generalQuickEntry.noReviewConfirmation = null;
@@ -11731,10 +11912,10 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (firstFix) entryPatches.forEach((patch, i) => Object.entries(patch).forEach(([key, entry]) => {
                 if (key.startsWith(p + 'entries.') && entry.kind === calculation.sections[i].kind) entry.at = Math.max(entry.at, firstFix.at + i + 1);
             }));
-            if (entryPatches.length === 2) {
-                // قد يضيف الباني تسجيلات ترحيل قديمة؛ نرتّب الجديد والمراجعة وحدهما.
+            if (entryPatches.length >= 2) {
+                // قد يضيف الباني تسجيلات ترحيل قديمة؛ نرتّب التسجيلات الجديدة في الطلب نفسه.
                 const savedEntry = (patch, kind) => Object.entries(patch).find(([key, entry]) => key.startsWith(p + 'entries.') && entry.kind === kind)[1];
-                savedEntry(entryPatches[1], 'review').at = savedEntry(entryPatches[0], 'new').at + 1;
+                for (let i = 1; i < entryPatches.length; i++) savedEntry(entryPatches[i], calculation.sections[i].kind).at = savedEntry(entryPatches[i - 1], calculation.sections[i - 1].kind).at + 1;
             }
             entryPatches.forEach(patch => Object.assign(fields, patch));
             if (firstFix) fields.frontierFix = firstFix;
@@ -11847,6 +12028,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             updateSmartSimplification();
             const modal = document.getElementById('smartModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
             if (isGeneralProgram() && window.almahraAuth?.isTeacher?.()) document.body.style.setProperty('--teacher-footer-height', document.getElementById('generalQuickFooter').offsetHeight + 'px');
+            if (isGeneralProgram() && window.almahraAuth?.isTeacher?.()) document.querySelector('#generalQuickSection .qe-body').scrollTop = 0;   // ف1 (مراجع الواجهة النهائي): كل فتح يبدأ من أعلى منطقة الأقسام قبل الرسم (بعد إظهار النافذة، فالمخفية لا تقبل التصفير ويعود تمرير الفتح السابق)، فيُرى «سُجّل اليوم» و«تراجع» ثم رأس الجديد كاملاً؛ ورفع الرأس (ق-ح) يبقى لفتح قسم باليد أو بـ«تأكيد».
             // «متوقف عن الجديد»: المؤشر في «إلى» للمراجعة.
             const pause = Array.isArray(student.newPaused) ? student.newPaused[student.newPaused.length - 1] : null;
             if (isGeneralProgram() && !window.almahraAuth?.isTeacher?.()) document.getElementById(generalQuickEntry.needsPosition ? 'quick_positionAyah' : pause && pause.to == null ? 'quick_review_toAyah' : 'quick_new_toAyah').focus();
@@ -12376,11 +12558,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             }
             // الإنجاز يبقى ظاهراً حتى لو أضيفت إجازة بأثر رجعي.
             const entries = Object.keys(history).filter(ds => ds >= week.startStr && ds <= week.endStr && ds <= settings.todayStr).flatMap(ds => Object.values(history[ds]?.entries || {})
-                .filter(e => e && (e.kind === 'new' || e.kind === 'review'))
+                .filter(e => e && (e.kind === 'new' || e.kind === 'review' || e.kind === 'near'))
                 .map(e => ({ ...e, dateStr: ds })))
                 .sort((a, b) => a.dateStr.localeCompare(b.dateStr) || (a.at || 0) - (b.at || 0));
             const newEntries = entries.filter(e => e.kind === 'new');
-            const reviewEntries = entries.filter(e => e.kind === 'review');
+            const reviewEntries = entries.filter(e => e.kind === 'review' || e.kind === 'near');
             const linesText = n => n === 1 ? 'سطر واحد' : n === 2 ? 'سطران' : number(n) + ' '
                 + (Number.isInteger(n) && n >= 3 && n <= 10 ? 'أسطر' : Number.isInteger(n) && n >= 11 ? 'سطراً' : 'سطر');
             const quantity = list => {
@@ -12502,7 +12684,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const uid = window.almahraAuth?.currentUser?.uid;
             if (!isGeneralProgram() || !uid) return null;
             return Object.entries(student?.history?.[todayStr]?.entries || {})
-                .filter(([, entry]) => entry && ['new', 'review'].includes(entry.kind) && entry.by === uid)
+                .filter(([, entry]) => entry && ['new', 'near', 'review'].includes(entry.kind) && entry.by === uid)
                 .map(([id, entry]) => ({ id, entry }))
                 .sort((a, b) => (b.entry.at || 0) - (a.entry.at || 0))[0] || null;
         }
@@ -12513,7 +12695,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const range = spec?.from && spec?.to ? (spec.from[0] === spec.to[0]
                 ? `${surah(spec.from[0])} ${number(spec.from[1])}–${number(spec.to[1])}`
                 : `${surah(spec.from[0])} ${number(spec.from[1])} إلى ${surah(spec.to[0])} ${number(spec.to[1])}`) : 'نطاق غير متاح';
-            return `${entry.kind === 'new' ? 'حفظ جديد' : 'مراجعة'}، ${range} (النقاط: ${number(Math.max(0, Number(entry.points) || 0))})`;
+            return `${entry.kind === 'new' ? 'حفظ جديد' : entry.kind === 'near' ? 'قريب' : 'مراجعة'}، ${range} (النقاط: ${number(Math.max(0, Number(entry.points) || 0))})`;
         }
         let generalUndoInProgress = false;
         function updateGeneralUndoButton() {
@@ -14955,6 +15137,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     tvReveal = readGeneralTvReveal();
                     attendancePoints = readGeneralNumber('psPtAtt', 'نقاط الحضور', true);
                     kindMult = {
+                        ...prog.settings.kindMult,
                         newMemorization: readGeneralNumber('psMultNew', 'معامل الجديد', false),
                         review: readGeneralNumber('psMultRev', 'معامل المراجعة', false)
                     };

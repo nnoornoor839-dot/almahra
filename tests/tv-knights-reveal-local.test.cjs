@@ -460,10 +460,11 @@ test('ن12 الحساب لا يُمَس: الفارس والنقاط والمر�
 
 test('ن12 دوال الحسم والقفل والرسائل ونصوص سطر الفرسان بلا تغيير عن 4a9221c', () => {
     const base = baseFile('index.html');
+    const prior = require('./helpers/near-audit.cjs').beforeNear(html);
     for (const n of ['getLockedWeekKnights', 'lockWeekRows', 'lockKnightsForMessage', 'ensureWeekKnightsFrozen', 'knightsFreezeRow', 'buildWeekKnightsRow',
         'buildRevealSteps', 'knightsStoredSeason', 'knightsDisplayWeekStart', 'buildWeeklyKnightsAnnouncement', 'copyWeeklyKnightsAnnouncement',
         'renderWeekKnightsReview', 'rankHalaqaWeekKnights', 'getDayHalaqaKnights'])
-        assert.equal(source(n, html), source(n, base), n);
+        assert.equal(source(n, prior), source(n, base), n);
     const beforeBatch12 = require('./helpers/batch-12-audit.cjs').beforeBatch12;
     for (const n of ['buildGeneralWeeklyMessage', 'knightsMessageLines'])
         assert.equal(source(n, beforeBatch12(html)), source(n, base), n + ' قبل الدفعة 12');
@@ -473,7 +474,7 @@ test('ن12 دوال الحسم والقفل والرسائل ونصوص سطر �
         const cut = t => { const i = t.indexOf('\n    ' + n + ': async'), re = /\n(?:    (?:[A-Za-z]\w*[:,]|\/\/)|\n)/g; assert.ok(i >= 0, n); re.lastIndex = i + 1; return t.slice(i, re.exec(t).index); };
         assert.equal(cut(store), cut(baseStore), n);
     }
-    for (const f of ['firestore.rules', 'auth.js', 'data-store.js', 'general-points.js']) assert.equal(read(f), baseFile(f), f);
+    for (const f of ['firestore.rules', 'auth.js', 'data-store.js', 'general-points.js']) assert.equal(require('./helpers/near-audit.cjs').beforeNear(read(f), f), baseFile(f), f);
 });
 
 test('ن13 الصوت: مؤثرات مولّدة بالكود بلا ملف صوت ولا موسيقى ولا مذبذب، وإعداد الصوت يُحترم', async () => {

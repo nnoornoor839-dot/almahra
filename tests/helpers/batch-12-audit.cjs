@@ -5,6 +5,7 @@ const sha = text => crypto.createHash('sha256').update(text).digest('hex');
 
 function beforeBatch12(text, file = 'index.html') {
     text = text.replaceAll('\r\n', '\n');
+    text = require('./near-audit.cjs').beforeNear(text, file);
     const row = require('../rules/design-expectation-audit.json').batch12?.changes.find(x => x.file === file);
     if (!row || sha(text) !== row.sha256) return text;
     const lines = text.split('\n');

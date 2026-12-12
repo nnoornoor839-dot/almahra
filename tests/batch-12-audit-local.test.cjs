@@ -6,6 +6,7 @@ const path = require('node:path');
 const cp = require('node:child_process');
 const crypto = require('node:crypto');
 const { beforeBatch12 } = require('./helpers/batch-12-audit.cjs');
+const { beforeNear } = require('./helpers/near-audit.cjs');
 const root = path.resolve(__dirname, '..');
 const base = '8da66c1';
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
@@ -21,22 +22,27 @@ test('الفئة 37: كل قطعة معدّلة تُعكس إلى 8da66c1 وبص
     assert.equal(row.baseline, base);
     assert.equal(row.reason, audit.categories['37']);
     assert.deepEqual(row.reverseChain.slice(0, 2), ['batch12', 'tvKnightsReveal']);
-    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));
+    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)
+        && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
     assert.deepEqual(row.changes.map(r => r.file).sort(), changed);
     for (const file of ['index.html', 'tv.js']) assert.ok(row.changes.some(r => r.file === file), file);
     for (const r of row.changes) {
         const original = cp.execFileSync('git', ['show', `${base}:${r.file}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).replaceAll('\r\n', '\n');
         assert.equal(r.beforeSha256, sha(original), r.file + ' base');
-        assert.equal(r.sha256, sha(current(r.file)), r.file + ' current');
+        assert.equal(r.sha256, sha(beforeNear(current(r.file), r.file)), r.file + ' current');
         assert.equal(beforeBatch12(current(r.file), r.file), original, r.file + ' reverse');
     }
 });
 
 test('الفئة 37: الملفات المضافة فقط مسجّلة، والمحظورات لم تُمس', () => {
     const row = require('./rules/design-expectation-audit.json').batch12;
-    const added = filesSince().filter(file => !existsAtBase(file));
+    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').near.addedFiles.some(r => r.file === file));
     assert.deepEqual(row.addedFiles.map(r => r.file).sort(), added);
-    for (const r of row.addedFiles) assert.equal(r.sha256, sha(current(r.file)), r.file);
-    for (const file of ['firestore.rules', 'auth.js', 'data-store.js', 'general-points.js', 'tv-reveal.js', 'tv-reveal.css', 'programs-store.js'])
+    for (const r of row.addedFiles) assert.equal(r.sha256, sha(beforeNear(current(r.file), r.file)), r.file);
+    for (const file of ['firestore.rules', 'auth.js', 'data-store.js', 'tv-reveal.js', 'tv-reveal.css'])
         assert.equal(git('diff', '--name-only', base, '--', file), '', file);
+    for (const file of ['general-points.js', 'programs-store.js']) {
+        const original = cp.execFileSync('git', ['show', `${base}:${file}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).replaceAll('\r\n', '\n');
+        assert.equal(beforeNear(current(file), file), original, file + ' remains untouched before near');
+    }
 });

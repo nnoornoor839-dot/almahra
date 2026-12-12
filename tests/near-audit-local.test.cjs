@@ -1,0 +1,52 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const crypto = require('node:crypto');
+const { beforeNear } = require('./helpers/near-audit.cjs');
+const root = path.resolve(__dirname, '..');
+const base = '9d7ff0e';
+const sha = text => crypto.createHash('sha256').update(text).digest('hex');
+const current = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+const git = (...args) => cp.execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
+const existsAtBase = file => cp.spawnSync('git', ['cat-file', '-e', `${base}:${file}`], { cwd: root }).status === 0;
+const filesSince = () => [...new Set([...git('diff', '--name-only', base).split(/\r?\n/),
+    ...git('ls-files', '--others', '--exclude-standard').split(/\r?\n/)])].filter(Boolean).sort();
+
+test('إصلاح 4: beforeNear لا يغير نهايات أسطر ملف بلا قطعة قريب', () => {
+    const original = 'A\r\r\nB\r\n';
+    assert.equal(beforeNear(original, 'assets/fonts/IBMPlexSansArabic-Regular.ttf'), original);
+});
+
+test('إصلاح 5: جرد إضافات الفئة 38 لا يضم مجلد أدلة البناء', () => {
+    const row = require('./rules/design-expectation-audit.json').near;
+    assert.equal(row.addedFiles.some(r => r.file.startsWith('tests/near-build-evidence/')), false);
+});
+
+test('الفئة 38: كل قطعة معدّلة تُعكس إلى 9d7ff0e وبصمتها مطابقة', () => {
+    const audit = require('./rules/design-expectation-audit.json'), row = audit.near;
+    assert.equal(row.category, 38);
+    assert.equal(row.baseline, base);
+    assert.equal(row.reason, audit.categories['38']);
+    assert.deepEqual(row.reverseChain.slice(0, 2), ['near', 'batch12']);
+    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));
+    assert.deepEqual(row.changes.map(r => r.file).sort(), changed);
+    for (const file of ['index.html', 'programs-store.js', 'general-points.js']) assert.ok(row.changes.some(r => r.file === file), file);
+    for (const r of row.changes) {
+        const original = cp.execFileSync('git', ['show', `${base}:${r.file}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).replaceAll('\r\n', '\n');
+        assert.equal(r.beforeSha256, sha(original), r.file + ' base');
+        assert.equal(r.sha256, sha(current(r.file)), r.file + ' current');
+        assert.equal(beforeNear(current(r.file), r.file), original, r.file + ' reverse');
+    }
+});
+
+test('الفئة 38: الملفات المضافة فقط مسجّلة، والمحظورات لم تُمس', () => {
+    const row = require('./rules/design-expectation-audit.json').near;
+    const added = filesSince().filter(file => !existsAtBase(file));
+    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), added);
+    for (const r of row.addedFiles) assert.equal(r.sha256, sha(current(r.file)), r.file);
+    for (const file of ['firestore.rules', 'auth.js', 'data-store.js', 'tv-reveal.js', 'tv-reveal.css', 'tv.html'])
+        assert.equal(git('diff', '--name-only', base, '--', file), '', file);
+});

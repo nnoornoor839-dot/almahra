@@ -3,7 +3,7 @@
     'use strict';
     function generalEntryPoints({ lines, kind, gradeId, settings }) {
         if (!Number.isFinite(lines) || lines < 0) throw new Error('مقدار الأسطر غير صالح');
-        const key = kind === 'new' ? 'newMemorization' : kind === 'review' ? 'review' : null;
+        const key = kind === 'new' ? 'newMemorization' : kind === 'review' ? 'review' : kind === 'near' ? 'near' : null;
         if (!key) throw new Error('نوع التسميع غير معروف');
         const mult = settings?.kindMult?.[key];
         if (!Number.isFinite(mult) || mult < 0) throw new Error('معامل التسميع غير صالح');

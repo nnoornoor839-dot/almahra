@@ -265,8 +265,9 @@ test('summer/review-day frontier ignores frontierFix and matches 83da984; protec
             assert.deepEqual(copy(h.run('computeFrontier(fixture)')), copy(h.run('baselineFrontier(fixture)')));
         }
     }
+    const prior = require('./helpers/near-audit.cjs').beforeNear(html);
     for (const name of ['saveSmartProgress', 'buildEntryPatch', 'commitGeneralStudentPatch', 'canWriteHistory', 'resetStudentToday'])
-        assert.equal(source(name), source(name, base), name);
+        assert.equal(source(name, prior), source(name, base), name);
     const legacy = text => text.slice(text.indexOf('            <div id="smartDailySection"'), text.indexOf('            <div id="smartMasterySection"'));
     assert.equal(legacy(html), legacy(base));
     for (const file of ['firestore.rules', 'programs-store.js', 'data-store.js', 'general-points.js'])

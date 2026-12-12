@@ -305,9 +305,10 @@ test('draft cancellation protects all starts, ends, grades, position and criteri
 
 test('07719ee isolation is literal for legacy engine branches, modal, saver and protected functions', () => {
     const base=cp.execFileSync('git',['show','07719ee:index.html'],{cwd:root,encoding:'utf8'}).replaceAll('\r\n','\n');
+    const prior=require('./helpers/near-audit.cjs').beforeNear(html);
     for(const name of ['saveSmartProgress','buildEntryPatch','commitGeneralStudentPatch','migrateSettings']) {
         if(name==='migrateSettings') continue;
-        assert.equal(source(name),source(name,base),name);
+        assert.equal(source(name,prior),source(name,base),name);
     }
     assert.equal(source('computeFrontier').replace('            if (isGeneralProgram()) return computeGeneralFrontier(student);\n',''),source('computeFrontier',base));
     const legacyPin=text=>text.slice(text.indexOf('// أول كتابة لطالب قديم'));

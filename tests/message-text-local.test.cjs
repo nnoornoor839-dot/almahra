@@ -103,3 +103,25 @@ test('ق4: programBrandName() ما زالت تعيد «البرنامج العا
     const h = setup();
     assert.equal(h.run('programBrandName()'), 'البرنامج العام');
 });
+
+test('قرار 16: رسالة ولي الأمر تضع أسطر القريب في المراجعة، حتى حين يكون وحده، بلا ذكر اسمه', async () => {
+    const h = setup({ rows: [] });
+    const student = h.run('students.find(s => s.id === 1)');
+    const N = require('./helpers/near-harness.cjs');
+    student.history = { '2026-11-22': { attended: true, entries: { near: N.nearEntry([67, 1], [67, 15]) } } };
+    const message = await send(h);
+    assert.match(message, /🔁 المراجعة: 16 سطراً/);
+    assert.doesNotMatch(message, /لا مراجعة هذا الأسبوع|القريب/);
+});
+
+test('قرار 16: رسالة ولي الأمر تجمع المراجعة والقريب في سطر واحد', async () => {
+    const h = setup({ rows: [] });
+    const student = h.run('students.find(s => s.id === 1)');
+    const N = require('./helpers/near-harness.cjs');
+    const review = N.nearEntry([67, 16], [67, 30], 'excellent', { kind: 'review' });
+    student.history = { '2026-11-22': { attended: true, entries: { review, near: N.nearEntry([67, 1], [67, 15]) } } };
+    const expected = Math.round((N.lines([67, 16], [67, 30]) + N.lines([67, 1], [67, 15])) * 10) / 10;
+    const message = await send(h);
+    assert.match(message, new RegExp(`🔁 المراجعة: ${expected} سطر`));
+    assert.doesNotMatch(message, /القريب/);
+});
