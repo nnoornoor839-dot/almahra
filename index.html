@@ -3156,7 +3156,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
     </div>
 
 
-    <!-- قائمة غياب الحلقة — للبرنامج العام وحده -->
+    <!-- نافذة التسجيلات لتصحيح تسجيلات الأسبوع عند المشرف -->
     <div id="supervisorEditModal" class="fixed inset-0 z-[2600] hidden items-center justify-center bg-emerald-950 bg-opacity-90 p-4" dir="rtl">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col border-4 border-emerald-700" style="font-family:Cairo,sans-serif">
             <div class="bg-emerald-800 text-white p-5 flex items-center gap-4">
@@ -3165,17 +3165,17 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             </div>
             <div class="p-5 overflow-y-auto space-y-5 bg-emerald-50">
                 <section><h4 class="text-lg font-black text-emerald-900 mb-2">الأيام</h4><div id="supervisorEditDays" class="flex flex-wrap gap-2"></div></section>
-                <section><h4 class="text-lg font-black text-emerald-900 mb-2">تسجيلات اليوم</h4><div id="supervisorEditEntries" class="space-y-2"></div></section>
-                <section id="supervisorEditForm" class="hidden bg-white border border-amber-500 rounded-xl p-4 space-y-3">
+                <section><h4 id="supervisorEditEntriesTitle" class="hidden text-lg font-black text-emerald-900 mb-2"></h4><div id="supervisorEditEntries" class="space-y-2"></div></section>
+                <section id="supervisorEditForm" class="hidden bg-white rounded-xl p-4 space-y-3">
                     <h4 id="supervisorEditFormTitle" class="text-lg font-black text-emerald-900"></h4>
                     <div id="supervisorEditEditFields" class="grid grid-cols-3 gap-3">
                         <label class="font-bold text-emerald-900">سورة النهاية<select id="supervisorEditToSurah" onchange="previewSupervisorEdit()" class="block w-full border border-emerald-700 rounded-lg p-2"></select></label>
-                        <label class="font-bold text-emerald-900">آية النهاية<input id="supervisorEditToAyah" type="number" min="1" oninput="previewSupervisorEdit()" class="block w-full border border-emerald-700 rounded-lg p-2"></label>
+                        <label class="font-bold text-emerald-900">آية النهاية<input id="supervisorEditToAyah" type="number" min="1" oninput="previewSupervisorEdit()" class="block w-full border border-emerald-700 focus:border-emerald-700 focus:ring-emerald-700 focus:outline-none rounded-lg p-2"></label>
                         <label class="font-bold text-emerald-900">التقدير<select id="supervisorEditGrade" onchange="previewSupervisorEdit()" class="block w-full border border-emerald-700 rounded-lg p-2"></select></label>
                     </div>
                     <p id="supervisorEditError" class="text-red-700 font-bold" role="alert"></p>
-                    <div id="supervisorEditPreview" class="bg-amber-50 border border-amber-500 rounded-xl p-3 text-emerald-950 leading-8"></div>
-                    <div class="flex gap-2"><button type="button" id="supervisorEditSave" onclick="saveSupervisorEdit()" class="bg-emerald-700 text-white rounded-xl px-5 py-2 font-black">تأكيد التصحيح</button><button type="button" onclick="selectSupervisorEditDay(supervisorEditState.dateStr)" class="border border-emerald-700 text-emerald-900 rounded-xl px-5 py-2 font-bold">إلغاء</button></div>
+                    <div id="supervisorEditPreview" class="bg-[#fff9e6] border border-[#c9b14b] rounded-xl p-3 text-emerald-950 leading-8"></div>
+                    <div class="flex gap-2"><button type="button" id="supervisorEditSave" onclick="saveSupervisorEdit()" class="bg-emerald-700 text-white rounded-xl px-5 py-2 font-black disabled:opacity-40 disabled:cursor-not-allowed"></button><button type="button" id="supervisorEditCancel" onclick="selectSupervisorEditDay(supervisorEditState.dateStr)" class="border border-emerald-700 text-emerald-900 rounded-xl px-5 py-2 font-bold">إلغاء</button><button type="button" id="supervisorEditClose" onclick="closeSupervisorEditModal()" class="hidden border border-emerald-700 text-emerald-900 rounded-xl px-5 py-2 font-bold">إغلاق</button></div>
                 </section>
             </div>
         </div>
@@ -12909,7 +12909,18 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (isGeneralProgram() && !curr) { fields[`history.${todayStr}.absence`] = DEL_FIELD; fields[`history.${todayStr}.note`] = DEL_FIELD; }
             if (!commitStudentPatch(student, fields)) return; updateAllUIs(); if(!curr) showToast(`تم تحضير الطالب ${escapeHTML(student.name)}`); }
 
-        const supervisorEditState = { studentId: null, sid: null, seasonId: null, dateStr: null, keys: [], action: null, entryId: null, before: null, preview: null, busy: false };
+        const supervisorEditState = { studentId: null, sid: null, seasonId: null, dateStr: null, keys: [], action: null, entryId: null, before: null, preview: null, busy: false, stale: false };
+        function supervisorEditDayLabel(dateStr) {
+            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            return `${ALL_DAY_NAMES[schoolCivilDate(dateStr).getDay()]} ${Number(dateStr.slice(8, 10))} ${months[Number(dateStr.slice(5, 7)) - 1]}`;
+        }
+        function renderSupervisorEditDays(student) {
+            const days = getSupervisorEditDays(student);
+            document.getElementById('supervisorEditDays').innerHTML = days.length ? days.map(({ date, count }) => {
+                const selected = date === supervisorEditState.dateStr;
+                return `<button type="button" class="border border-emerald-700 rounded-xl ${selected ? 'bg-emerald-700 text-white' : 'bg-white text-emerald-900'} px-4 py-2 font-bold" onclick="selectSupervisorEditDay('${date}')">${supervisorEditDayLabel(date)} · التسجيلات: ${count.toLocaleString('ar-SA-u-nu-latn')}</button>`;
+            }).join('') : '<p class="text-emerald-900 font-bold">لا أيام قابلة للتصحيح في هذا الأسبوع</p>';
+        }
         function supervisorEditWeekLocked(season, start) {
             if (!season || season.frozenWeeks?.[start] || season.revealedWeeks?.[start + '|asr'] || season.revealedWeeks?.[start + '|maghrib']) return true;
             const rows = season.weekKnightsLog || {};
@@ -12922,7 +12933,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const days = [], date = schoolCivilDate(start);
             for (; formatDateLocal(date) < todayStr; date.setDate(date.getDate() + 1)) {
                 const ds = formatDateLocal(date);
-                if (getSchoolDayInfo(ds).isSchoolDay) days.push({ date: ds, count: Object.values(student?.history?.[ds]?.entries || {}).filter(e => e && ['new', 'near', 'review'].includes(e.kind)).length });
+                const count = Object.values(student?.history?.[ds]?.entries || {}).filter(e => e && ['new', 'near', 'review'].includes(e.kind)).length;
+                if (getSchoolDayInfo(ds).isSchoolDay && count) days.push({ date: ds, count });
             }
             return days;
         }
@@ -12935,7 +12947,10 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 const from = before.spec?.from, end = to;
                 if (!Array.isArray(from) || from.length !== 2 || !Array.isArray(end) || end.length !== 2 ||
                     !end.every(Number.isInteger) || !generalValidPoint({ surah: end[0], ayah: end[1] })) return { error: 'نهاية المدى غير صالحة' };
-                if (isFurther(from[0], from[1], end[0], end[1], dir)) return { error: 'النهاية قبل البداية' };
+                if (isFurther(from[0], from[1], end[0], end[1], dir)) {
+                    const surah = quranMeta.surahs.references.find(ref => ref.number === from[0])?.name.replace(/^سُورَةُ |^سورة /, '').normalize('NFD').replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g, '') || from[0];
+                    return { error: `النهاية قبل البداية (البداية: ${surah} ${from[1]})` };
+                }
                 if (!settings.grades.some(g => g.id === grade)) return { error: 'اختر تقديراً صالحاً' };
                 if (before.kind === 'near' && (entryId !== 'near' || from[0] !== end[0] || before.rep !== 1 || window.almahraPrograms?.getSettings()?.features?.near !== true)) return { error: 'القريب في سورة واحدة فقط' };
                 try {
@@ -12992,12 +13007,15 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             refreshToday();
             if (!isGeneralProgram() || document.body?.classList?.contains('teacher-mode')) return;
             const student = students.find(s => s.id === id); if (!student) return;
-            Object.assign(supervisorEditState, { studentId: id, sid: student.sid, seasonId: window.almahraPrograms.getCurrentSeasonId(), dateStr: null, keys: [], action: null, entryId: null, before: null, preview: null, busy: false });
+            Object.assign(supervisorEditState, { studentId: id, sid: student.sid, seasonId: window.almahraPrograms.getCurrentSeasonId(), dateStr: null, keys: [], action: null, entryId: null, before: null, preview: null, busy: false, stale: false });
             document.getElementById('supervisorEditName').textContent = student.name;
             document.getElementById('supervisorEditForm').classList.add('hidden');
+            document.getElementById('supervisorEditEntriesTitle').classList.add('hidden');
+            document.getElementById('supervisorEditSave').classList.remove('hidden');
+            document.getElementById('supervisorEditCancel').classList.remove('hidden');
+            document.getElementById('supervisorEditClose').classList.add('hidden');
             document.getElementById('supervisorEditEntries').innerHTML = '';
-            const days = getSupervisorEditDays(student);
-            document.getElementById('supervisorEditDays').innerHTML = days.length ? days.map(({ date, count }) => `<button type="button" class="border border-emerald-700 rounded-xl bg-white text-emerald-900 px-4 py-2 font-bold" onclick="selectSupervisorEditDay('${date}')">${generalQuickDayName(date)} · ${count.toLocaleString('ar-SA-u-nu-latn')} تسجيل</button>`).join('') : '<p class="text-emerald-900 font-bold">لا أيام قابلة للتصحيح في هذا الأسبوع</p>';
+            renderSupervisorEditDays(student);
             const modal = document.getElementById('supervisorEditModal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
         }
@@ -13006,28 +13024,43 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             modal.classList.remove('flex'); modal.classList.add('hidden');
             supervisorEditState.action = null; supervisorEditState.preview = null;
         }
-        function selectSupervisorEditDay(dateStr) {
+        function selectSupervisorEditDay(dateStr, keepSelection = false) {
+            if (supervisorEditState.stale) return;
             const student = students.find(s => s.id === supervisorEditState.studentId && s.sid === supervisorEditState.sid);
             if (!student || !getSupervisorEditDays(student).some(d => d.date === dateStr)) return;
-            supervisorEditState.dateStr = dateStr; supervisorEditState.action = null; supervisorEditState.entryId = null; supervisorEditState.preview = null;
-            document.getElementById('supervisorEditForm').classList.add('hidden');
+            supervisorEditState.dateStr = dateStr;
+            if (!keepSelection) {
+                supervisorEditState.action = null; supervisorEditState.entryId = null; supervisorEditState.preview = null;
+                document.getElementById('supervisorEditForm').classList.add('hidden');
+            }
+            const title = document.getElementById('supervisorEditEntriesTitle');
+            title.textContent = `تسجيلات ${supervisorEditDayLabel(dateStr)}`; title.classList.remove('hidden');
+            renderSupervisorEditDays(student);
             const rows = Object.entries(student.history?.[dateStr]?.entries || {}).filter(([, e]) => e && ['new', 'near', 'review'].includes(e.kind));
             rows.sort((a, b) => ['new', 'near', 'review'].indexOf(a[1].kind) - ['new', 'near', 'review'].indexOf(b[1].kind) || (a[1].at || 0) - (b[1].at || 0));
             supervisorEditState.keys = rows.map(([id]) => id);
             document.getElementById('supervisorEditEntries').innerHTML = rows.length ? rows.map(([id, e], i) => {
                 const grade = getProgramSettings().grades.find(g => g.id === e.grade)?.name || e.grade;
                 const time = Number.isFinite(Number(e.at)) ? new Date(Number(e.at)).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : '—';
-                return `<div class="bg-white border border-emerald-200 rounded-xl p-3 flex items-center gap-3"><div class="flex-1"><p class="font-bold text-emerald-950">${escapeHTML(generalUndoLabel(e))}</p><p class="text-emerald-800">${escapeHTML(grade)} · ${time}</p></div><button type="button" class="text-emerald-800 border border-emerald-700 rounded-lg px-3 py-2" onclick="startSupervisorEdit('edit', ${i})">تعديل</button><button type="button" class="text-red-700 border border-red-700 rounded-lg px-3 py-2" onclick="startSupervisorEdit('delete', ${i})">حذف</button></div>`;
+                const selected = id === supervisorEditState.entryId;
+                return `<div class="${selected ? 'border-[#c9b14b] bg-[#fff9e6]' : 'border-emerald-200 bg-white'} border rounded-xl p-3 flex items-center gap-3"><div class="flex-1"><p class="font-bold text-emerald-950">${escapeHTML(generalUndoLabel(e))}</p><p class="text-emerald-800">${escapeHTML(grade)} · ${time}</p></div><button type="button" class="text-emerald-800 border border-emerald-700 rounded-lg px-3 py-2" onclick="startSupervisorEdit('edit', ${i})">تعديل</button><button type="button" class="text-red-700 border border-red-700 rounded-lg px-3 py-2" onclick="startSupervisorEdit('delete', ${i})">حذف</button></div>`;
             }).join('') : '<p class="text-emerald-900">لا تسجيلات لهذا اليوم</p>';
         }
         function startSupervisorEdit(action, key) {
+            if (supervisorEditState.stale) return;
             const entryId = typeof key === 'number' ? supervisorEditState.keys[key] : key;
             const student = students.find(s => s.id === supervisorEditState.studentId && s.sid === supervisorEditState.sid);
             const entry = student?.history?.[supervisorEditState.dateStr]?.entries?.[entryId];
             if (!entry || !['edit', 'delete'].includes(action)) return;
             Object.assign(supervisorEditState, { action, entryId, before: structuredClone(entry), preview: null });
+            selectSupervisorEditDay(supervisorEditState.dateStr, true);
             document.getElementById('supervisorEditForm').classList.remove('hidden');
-            document.getElementById('supervisorEditFormTitle').textContent = action === 'delete' ? 'معاينة الحذف' : 'تعديل النهاية والتقدير';
+            const label = generalUndoLabel(entry).replace(/ \(النقاط:.*\)$/, '');
+            document.getElementById('supervisorEditFormTitle').textContent = `${action === 'delete' ? 'حذف' : 'تعديل'}: ${label} · ${supervisorEditDayLabel(supervisorEditState.dateStr)}`;
+            const save = document.getElementById('supervisorEditSave');
+            save.textContent = action === 'delete' ? 'تأكيد الحذف' : 'حفظ التعديل';
+            save.classList.toggle('bg-red-700', action === 'delete');
+            save.classList.toggle('bg-emerald-700', action === 'edit');
             document.getElementById('supervisorEditEditFields').classList.toggle('hidden', action === 'delete');
             if (action === 'edit') {
                 document.getElementById('supervisorEditToSurah').innerHTML = quranMeta.surahs.references.map(ref => `<option value="${ref.number}">${escapeHTML(ref.name)}</option>`).join('');
@@ -13046,15 +13079,26 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const built = supervisorEditBuildPatch(student, state.dateStr, state.entryId, state.action, to, grade);
             state.preview = built.error ? null : built;
             document.getElementById('supervisorEditError').textContent = built.error || '';
-            document.getElementById('supervisorEditSave').disabled = !!built.error || state.busy;
-            document.getElementById('supervisorEditPreview').innerHTML = built.error ? '' : `<p>نقاط التسجيل: ${built.preview.entryBefore} ← ${built.preview.entryAfter}</p><p>صافي نقاط اليوم: ${built.preview.dayBefore} ← ${built.preview.dayAfter}</p><p>الموضع: ${escapeHTML(built.preview.pointBefore)} ← ${escapeHTML(built.preview.pointAfter)}</p>${built.preview.sameLaterLine ? `<p>${built.preview.sameLaterLine}</p>` : ''}${built.preview.homeprepLine ? `<p>${built.preview.homeprepLine}</p>` : ''}`;
+            const save = document.getElementById('supervisorEditSave'), preview = document.getElementById('supervisorEditPreview');
+            save.disabled = !!built.error || state.busy;
+            save.classList.toggle('opacity-40', !!built.error);
+            preview.classList.toggle('hidden', !!built.error);
+            preview.innerHTML = built.error ? '' : `<p>نقاط التسجيل: ${built.preview.entryBefore} ← ${built.preview.entryAfter}</p><p>صافي نقاط اليوم: ${built.preview.dayBefore} ← ${built.preview.dayAfter}</p><p>الموضع: ${escapeHTML(built.preview.pointBefore)} ← ${escapeHTML(built.preview.pointAfter)}</p>${built.preview.sameLaterLine ? `<p>${built.preview.sameLaterLine}</p>` : ''}${built.preview.homeprepLine ? `<p>${built.preview.homeprepLine}</p>` : ''}`;
             return built;
         }
         async function saveSupervisorEdit() {
             const state = supervisorEditState;
-            if (state.busy || !state.action || !state.entryId) return;
+            if (state.busy || state.stale || !state.action || !state.entryId) return;
             const built = previewSupervisorEdit(); if (!built || built.error) return;
-            const stale = () => { document.getElementById('supervisorEditError').textContent = 'تغيّرت البيانات؛ أعد فتح التسجيلات'; state.preview = null; };
+            const stale = () => {
+                document.getElementById('supervisorEditError').textContent = 'لم يُحفظ. تغيّرت البيانات؛ أعد فتح التسجيلات';
+                document.getElementById('supervisorEditPreview').classList.add('hidden');
+                document.getElementById('supervisorEditEditFields').classList.add('hidden');
+                document.getElementById('supervisorEditSave').classList.add('hidden');
+                document.getElementById('supervisorEditCancel').classList.add('hidden');
+                document.getElementById('supervisorEditClose').classList.remove('hidden');
+                state.preview = null; state.stale = true;
+            };
             state.busy = true; document.getElementById('supervisorEditSave').disabled = true;
             try {
                 refreshToday();
@@ -13074,7 +13118,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 openSupervisorEditModal(id); if (getSupervisorEditDays(local).some(d => d.date === date)) selectSupervisorEditDay(date);
                 updateAllUIs(); showToast(message, 'success');
             } catch (error) { stale(); }
-            finally { state.busy = false; document.getElementById('supervisorEditSave').disabled = false; }
+            finally { state.busy = false; document.getElementById('supervisorEditSave').disabled = state.stale; }
         }
 
         let attEditStudentId = null; let attEditChoice = null; let attendanceDateFollowsToday = true;

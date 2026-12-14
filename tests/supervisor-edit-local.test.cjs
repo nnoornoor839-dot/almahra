@@ -24,8 +24,9 @@ function setup(s = fixture()) {
     h.state.settings.kindMult.near = 1;
     h.state.calendar = { id: 's1', termStart: '2026-10-01', termEnd: '2026-12-31', calendar: [],
         frozenWeeks: {}, revealedWeeks: {}, weekKnightsLog: {} };
+    h.state.serverSeason = copy(h.state.calendar);
     h.state.serverStudents = [copy(s)];
-    h.ctx.window.almahraPrograms.getSeasonFromServer = async () => copy(h.state.calendar);
+    h.ctx.window.almahraPrograms.getSeasonFromServer = async () => copy(h.state.serverSeason);
     h.ctx.window.almahraPrograms.getStudentsFromServer = async () => copy(h.state.serverStudents);
     h.ctx.document.body = { classList: { contains: () => false } };
     h.run(`todayStr = '${TUE}'`);
@@ -33,7 +34,7 @@ function setup(s = fixture()) {
     const toolState = html.match(/const supervisorEditState = .*;/);
     assert.ok(toolState, 'أداة «التسجيلات» غائبة: supervisorEditState');
     h.run(toolState[0]);
-    h.install('supervisorEditWeekLocked', 'getSupervisorEditDays', 'supervisorEditBuildPatch',
+    h.install('supervisorEditDayLabel', 'renderSupervisorEditDays', 'supervisorEditWeekLocked', 'getSupervisorEditDays', 'supervisorEditBuildPatch',
         'openSupervisorEditModal', 'closeSupervisorEditModal', 'selectSupervisorEditDay',
         'startSupervisorEdit', 'previewSupervisorEdit', 'saveSupervisorEdit');
     h.build = (action = 'delete', to = null, grade = null, id = 'first', date = SUN) => {
@@ -129,23 +130,25 @@ test('ت8 إلغاء التحضير غير المؤهل ظاهر ويعيد جم
     assert.equal(built.fields[`history.${SUN}.criteriaPoints`], 5);
 });
 
-test('ت9 قريب عابر للسورة أو مراجعة فوق الموضع أو نهاية قبل البداية ترفض بلا كتابة', async () => {
-    for (const [entry, to] of [
-        [recording('near', [114, 1], [114, 3]), [113, 1]],
-        [recording('review', [114, 1], [114, 3]), [113, 1]],
-        [first(), [114, 0]]
+test('ت9 قريب عابر للسورة أو مراجعة فوق الموضع أو نهاية قبل البداية ترفض بنص محدد بلا كتابة', async () => {
+    for (const [id, entry, to, message] of [
+        ['near', recording('near', [66, 1], [66, 3]), [65, 1], 'القريب في سورة واحدة فقط'],
+        ['first', recording('review', [114, 1], [114, 3]), [113, 1], 'المراجعة تتعدّى موضع الحفظ في ذلك اليوم'],
+        ['first', recording('new', [66, 5], [66, 6]), [66, 3], 'النهاية قبل البداية (البداية: التحريم 5)']
     ]) {
-        const h = setup(fixture({ first: entry })); h.open(); h.select(SUN); h.start('edit');
+        const h = setup(fixture({ [id]: entry })); h.state.settings.features.near = true;
+        h.open(); h.select(SUN); h.start('edit', id);
         h.element('supervisorEditToSurah').value = to[0]; h.element('supervisorEditToAyah').value = to[1];
         h.run('previewSupervisorEdit()');
-        assert.ok(h.element('supervisorEditError').textContent);
+        assert.equal(h.element('supervisorEditError').textContent, message);
         await h.saveEdit(); assert.equal(h.state.writes.length, 0);
     }
 });
 
 test('ت10 حسم الأسبوع على الخادم بعد فتح النافذة يمنع الكتابة', async () => {
     const h = setup(); h.open(); h.select(SUN); h.start('delete');
-    h.state.calendar.frozenWeeks[SUN] = true;
+    h.state.serverSeason.frozenWeeks[SUN] = true;
+    assert.equal(h.state.calendar.frozenWeeks[SUN], undefined, 'الذاكرة لا تعلم بالحسم');
     await h.saveEdit(); assert.equal(h.state.writes.length, 0);
     assert.match(h.element('supervisorEditError').textContent, /تغيّرت البيانات؛ أعد فتح التسجيلات/);
 });
@@ -172,4 +175,74 @@ test('ت12 نقاط الأسبوع وإحصاء اليوم بعد التصحيح
         assert.equal(h.run('dayPoints(students[0].history["' + SUN + '"]) + dayPoints(students[0].history["' + MON + '"])'),
             Math.max(0, hand + day.criteriaPoints));
     }
+});
+
+test('ت15 اليوم المختار أخضر وعنوانه ظاهر باسمه، والعنوان مخفي قبل الاختيار وعند خلو الأيام', () => {
+    const h = setup(); h.open();
+    assert.equal(h.element('supervisorEditEntriesTitle').classList.contains('hidden'), true);
+    h.select(SUN);
+    assert.equal(h.element('supervisorEditEntriesTitle').classList.contains('hidden'), false);
+    assert.equal(h.element('supervisorEditEntriesTitle').textContent, 'تسجيلات الأحد 1 نوفمبر');
+    assert.match(h.element('supervisorEditDays').innerHTML, /bg-emerald-700 text-white/);
+    h.state.calendar.frozenWeeks[SUN] = true; h.open();
+    assert.equal(h.element('supervisorEditEntriesTitle').classList.contains('hidden'), true);
+});
+
+test('ت16 عنوان المعاينة يسمي التسجيل واليوم، والسطر المختار ذهبي وكريمي', () => {
+    for (const action of ['delete', 'edit']) {
+        const h = setup(); h.open(); h.select(SUN); h.start(action);
+        const label = h.run('generalUndoLabel(students[0].history["' + SUN + '"].entries.first)').replace(/ \(النقاط:.*\)$/, '');
+        assert.equal(h.element('supervisorEditFormTitle').textContent,
+            `${action === 'delete' ? 'حذف' : 'تعديل'}: ${label} · الأحد 1 نوفمبر`);
+        assert.match(h.element('supervisorEditEntries').innerHTML, /border-\[#c9b14b\].*bg-\[#fff9e6\]/);
+    }
+});
+
+test('ت17 نصا التأكيد ولونا الحذف والتعديل', () => {
+    for (const [action, label, color] of [['delete', 'تأكيد الحذف', 'bg-red-700'], ['edit', 'حفظ التعديل', 'bg-emerald-700']]) {
+        const h = setup(); h.open(); h.select(SUN); h.start(action);
+        assert.equal(h.element('supervisorEditSave').textContent, label);
+        assert.equal(h.element('supervisorEditSave').classList.contains(color), true);
+    }
+});
+
+test('ت18 خطأ التعديل يخفي المعاينة ويعطل التأكيد بمظهر باهت', () => {
+    const h = setup(); h.open(); h.select(SUN); h.start('edit');
+    h.element('supervisorEditToAyah').value = '0'; h.run('previewSupervisorEdit()');
+    assert.equal(h.element('supervisorEditPreview').classList.contains('hidden'), true);
+    assert.equal(h.element('supervisorEditSave').disabled, true);
+    assert.equal(h.element('supervisorEditSave').classList.contains('opacity-40'), true);
+});
+
+test('ت19 تغير البيانات يترك رسالة لم يحفظ وإغلاق وحده حتى إعادة الفتح', async () => {
+    const h = setup(); h.open(); h.select(SUN); h.start('delete');
+    h.state.serverStudents[0].history[SUN].entries.first = later();
+    await h.saveEdit();
+    assert.equal(h.element('supervisorEditError').textContent, 'لم يُحفظ. تغيّرت البيانات؛ أعد فتح التسجيلات');
+    assert.equal(h.element('supervisorEditPreview').classList.contains('hidden'), true);
+    assert.equal(h.element('supervisorEditSave').classList.contains('hidden'), true);
+    assert.equal(h.element('supervisorEditCancel').classList.contains('hidden'), true);
+    assert.equal(h.element('supervisorEditClose').classList.contains('hidden'), false);
+    h.open(); assert.equal(h.element('supervisorEditClose').classList.contains('hidden'), true);
+});
+
+test('ت20 الأيام بلا تسجيلات تختفي ورسالة الخلو تظهر إن لم يبق يوم', () => {
+    const h = setup(fixture({}, { history: { [SUN]: { entries: {} }, [MON]: { entries: {} } } }));
+    assert.deepEqual(copy(h.run('getSupervisorEditDays(students[0])')), []);
+    h.open(); assert.equal(h.element('supervisorEditDays').innerHTML.includes('لا أيام قابلة للتصحيح في هذا الأسبوع'), true);
+    assert.equal(h.element('supervisorEditEntriesTitle').classList.contains('hidden'), true);
+});
+
+test('ت21 صيغة اليوم باسم الشهر الميلادي وأرقام غربية وعدد التسجيلات', () => {
+    const h = setup(); h.open();
+    assert.match(h.element('supervisorEditDays').innerHTML, /الأحد 1 نوفمبر · التسجيلات: 1/);
+    assert.doesNotMatch(h.element('supervisorEditDays').innerHTML, /01-11|١/);
+});
+
+test('ت22 هوية النموذج: تركيز أخضر ومعاينة واحدة ذهبية وتعليق صحيح', () => {
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    assert.match(block, /id="supervisorEditToAyah"[^>]*focus:border-emerald-700/);
+    assert.match(block, /id="supervisorEditPreview"[^>]*bg-\[#fff9e6\][^>]*border-\[#c9b14b\]/);
+    assert.doesNotMatch(block, /amber|#f59e0b/);
+    assert.match(html.slice(html.indexOf('id="supervisorEditModal"') - 70, html.indexOf('id="supervisorEditModal"')), /نافذة التسجيلات/);
 });
