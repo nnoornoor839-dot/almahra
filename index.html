@@ -3275,6 +3275,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const s = (typeof window !== 'undefined' && window.almahraPrograms)
                 ? window.almahraPrograms.getSettings()
                 : null;
+            const defKindMult = window.almahraPrograms?.PROGRAM_DEFS?.general?.defaultSettings?.kindMult
+                || { newMemorization: 3, review: 1, near: 1 };
             return {
                 points: {
                     attendance: s?.points?.attendance ?? 10,
@@ -3289,7 +3291,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 ...(isGeneralProgram() ? {
                     halaqas: Array.isArray(s?.halaqas) ? s.halaqas : [],
                     grades: Array.isArray(s?.grades) ? s.grades : window.almahraPrograms.PROGRAM_DEFS.general.defaultSettings.grades,
-                    kindMult: s?.kindMult || window.almahraPrograms.PROGRAM_DEFS.general.defaultSettings.kindMult,
+                    kindMult: { ...defKindMult, ...(s?.kindMult || {}) },
                     absence: Array.isArray(s?.absence) ? s.absence : window.almahraPrograms.PROGRAM_DEFS.general.defaultSettings.absence,
                     ...(s?.homePrepMinGrade ? { homePrepMinGrade: s.homePrepMinGrade } : {}),
                     ...(s?.titleRules ? { titleRules: s.titleRules } : {})
@@ -10835,7 +10837,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 if (generalQuickEntry.needsPosition) { const [surah, ayah, none] = generalQuickPositionValues(); draft.new.position = { surah, ayah, none }; }
             }
             if (confirmed.review) draft.review = { values: generalQuickSectionValues('review'), grade: generalQuickEntry.grades.review };
-            if (confirmed.near) draft.near = { values: generalQuickSectionValues('near'), grade: generalQuickEntry.grades.near };
+            if (confirmed.near) draft.near = { values: generalQuickSectionValues('near'), grade: generalQuickEntry.grades.near,
+                basisKey: teacherAcc.nearKey };
             if (confirmed.behavior) draft.behavior = { selection: getCriteriaSelection() };
             drafts[id] = draft;
             teacherDraftWrite(drafts);
@@ -10907,10 +10910,21 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     generalQuickEntry.grades.review = draft.review.grade || '';
                     confirmed.review = !!draft.confirmed?.review;
                 }
-                if (draft.near && generalQuickEntry.nearEnabled && !teacherNearBasis().off && Number(draft.near.values[0]) === teacherNearBasis().surah) {
-                    teacherDraftFill('near', draft.near.values);
-                    generalQuickEntry.grades.near = draft.near.grade || '';
-                    confirmed.near = !!draft.confirmed?.near;
+                if (generalQuickEntry.nearEnabled) {
+                    teacherAcc.confirmed.new = confirmed.new;
+                    teacherNearRefresh();
+                }
+                if (draft.near) {
+                    const basis = generalQuickEntry.nearEnabled ? teacherNearBasis() : { off:true };
+                    if (!basis.off && draft.near.basisKey === teacherAcc.nearKey && Number(draft.near.values[0]) === basis.surah) {
+                        teacherDraftFill('near', draft.near.values);
+                        generalQuickEntry.grades.near = draft.near.grade || '';
+                        confirmed.near = !!draft.confirmed?.near;
+                    } else {
+                        delete draft.near; draft.confirmed.near = false;
+                        if (draft.new || draft.review || draft.behavior) drafts[id] = draft; else delete drafts[id];
+                        teacherDraftWrite(drafts);
+                    }
                 }
                 if (draft.behavior && draft.confirmed?.behavior && !generalQuickEntry.behaviorLocked) {
                     const selection = draft.behavior.selection || {};
@@ -10994,16 +11008,41 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const position = readGeneralQuickPosition();
             if (!position.valid) return { off:'حدّد آخر آية حفظها أولاً' };
             if (!position.point) return { off:'لا قريب اليوم: الجديد من أول السورة' };
+            const student = students.find(s => s.id === currentEditingStudentId);
+            const dateStr = generalQuickEntry.dateStr || todayStr;
+            const history = student?.history || {};
+            const older = Object.fromEntries(Object.entries(history).filter(([day]) => day < dateStr));
+            const throughToday = Object.fromEntries(Object.entries(history).filter(([day]) => day <= dateStr));
+            const previous = generalQuickEntry.needsPosition ? position.point : computeGeneralFrontier({ ...student, history:older });
+            let reached = computeGeneralFrontier({ ...student, history:throughToday });
+            if (teacherAcc?.confirmed.new && generalQuickEntry.grades.new !== 'repeat') {
+                const point = { surah:Number(document.getElementById('quick_new_toSurah')?.value),
+                    ayah:Number(document.getElementById('quick_new_toAyah')?.value) };
+                if (generalValidPoint(point) && (!reached || isFurther(point.surah, point.ayah, reached.surah, reached.ayah, student?.direction))) reached = point;
+            }
+            if (previous && reached && previous.surah !== reached.surah) {
+                const surah = reached.surah + (student?.direction === 'down' ? -1 : 1);
+                if (surah >= 1 && surah <= 114) return { surah, from:1,
+                    to:quranMeta.surahs.references[surah - 1].numberOfAyahs, whole:true };
+            }
             if (teacherAcc?.confirmed.new) {
-                const start = generalNextPoint(position.point, students.find(s => s.id === currentEditingStudentId)?.direction);
+                const start = generalNextPoint(position.point, student?.direction);
                 if (!start || start.ayah === 1) return { off:'لا قريب اليوم: الجديد من أول السورة' };
                 return { surah:start.surah, from:1, to:start.ayah - 1 };
             }
             return { surah:position.point.surah, from:1, to:position.point.ayah };
         }
+        function teacherNearFingerprint(basis) {
+            const dateStr = generalQuickEntry.dateStr || todayStr;
+            const student = students.find(s => s.id === currentEditingStudentId);
+            const savedNew = Object.values(student?.history?.[dateStr]?.entries || {}).filter(e => e?.kind === 'new')
+                .map(e => [e.at, e.grade, e.spec, e.iv]);
+            const confirmedNew = teacherAcc.confirmed.new ? [generalQuickSectionValues('new'), generalQuickEntry.grades.new] : null;
+            return JSON.stringify([dateStr, basis, savedNew, confirmedNew]);
+        }
         function teacherNearRefresh(first = false) {
             if (!generalQuickEntry.nearEnabled || !teacherAcc) return;
-            const basis = teacherNearBasis(), key = JSON.stringify(basis);
+            const basis = teacherNearBasis(), key = teacherNearFingerprint(basis);
             if (key === teacherAcc.nearKey) return;
             const wasOff = !!teacherAcc.nearOff;
             teacherAcc.nearKey = key; teacherAcc.nearOff = !!basis.off;
@@ -11062,6 +11101,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         function teacherOpenSection(kind) {
             if (!teacherAcc || kind === 'new' && teacherAcc.paused || kind === 'near' && teacherNearBasis().off) return;
             teacherAcc.open = kind; teacherRenderAccordion();
+            if (teacherAcc.calculationErrorLogged) updateGeneralQuickPreview();
             if (kind) requestAnimationFrame(() => {
                 const body = document.querySelector('#generalQuickSection .qe-body'), card = document.querySelector(`#generalQuickPanels [data-sec="${kind}"]`);
                 if (!body || !card) return;
@@ -11106,7 +11146,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                         if (!line) { line = document.createElement('p'); line.className = 'tch-paused-line tch-near-off'; card.appendChild(line); }
                         line.textContent = teacherNearBasis().off;
                     } else line?.remove();
-                    card.querySelector('#quick_near_surah .tch-from-next').textContent = teacherAcc.nearSurah ? `سورة ${teacherNearSurah(teacherAcc.nearSurah)}` : '';
+                    card.querySelector('#quick_near_surah .tch-from-next').textContent = teacherAcc.nearSurah
+                        ? `سورة ${teacherNearSurah(teacherAcc.nearSurah)}${teacherNearBasis().whole ? ' كاملة' : ''}` : '';
                 }
                 const open = teacherAcc.open === kind && !(kind === 'new' && teacherAcc.paused) && !nearOff;
                 toggle.setAttribute('aria-expanded',String(open));
@@ -11147,7 +11188,23 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function teacherMaskedCalculation(student) {
             const restore = teacherMaskUnconfirmed();
-            try { return calculateGeneralQuickEntry(student); } finally { restore(); }
+            try { return teacherSafeCalculation(student); } finally { restore(); }
+        }
+        const teacherCalculationErrorText = 'تعذّر حساب النقاط — أبلغ المشرف';
+        function teacherCalculationFailure(err) {
+            if (teacherAcc && !teacherAcc.calculationErrorLogged) {
+                console.error(teacherCalculationErrorText, err);
+                teacherAcc.calculationErrorLogged = true;
+            }
+            let position;
+            try { position = readGeneralQuickPosition(); } catch (_) { position = { valid:false, point:null, supplied:false }; }
+            return { calcFailed:true, sections:[], criteria:{ selection:{}, points:0, delta:0, homePrepMissing:[] },
+                total:0, errors:[{ kind:'calculation', field:'', message:teacherCalculationErrorText }], used:{ new:false, review:false, near:false },
+                frontier:position.point, position, key:'calculation-error' };
+        }
+        function teacherSafeCalculation(student) {
+            try { return calculateGeneralQuickEntry(student); }
+            catch (err) { return teacherCalculationFailure(err); }
         }
         function teacherValidateSection(kind) {
             if (kind === 'behavior') return [];
@@ -11166,8 +11223,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 }
                 if (Number(fromText) > Number(toText)) return [['range', 'آية البداية بعد آية النهاية', ['fromAyah', 'toAyah']]];
                 if (Number(toText) > basis.to) {
-                    const last = readGeneralQuickPosition().point;
-                    return [['range', `يجب أن ينتهي القريب عند ${teacherNearPointLabel(last)} أو قبلها`, ['toAyah']]];
+                    return [['range', `يجب أن ينتهي القريب عند ${teacherNearPointLabel({ surah:basis.surah, ayah:basis.to })} أو قبلها`, ['toAyah']]];
                 }
                 return [];
             }
@@ -11177,8 +11233,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!generalQuickEntry.grades[kind]) errors.push(['grade','اختر تقديراً']);
             if (!errors.length) {
                 const before = teacherAcc.confirmed[kind]; teacherAcc.confirmed[kind] = true;
-                const student = students.find(s => s.id === currentEditingStudentId), calculation = teacherMaskedCalculation(student);
-                teacherAcc.confirmed[kind] = before;
+                let calculation;
+                try {
+                    const student = students.find(s => s.id === currentEditingStudentId);
+                    calculation = teacherMaskedCalculation(student);
+                } finally { teacherAcc.confirmed[kind] = before; }
                 for (const e of calculation.errors.filter(e => e.kind === kind || kind === 'new' && e.field === 'quick_positionAyah')) {
                     errors.push([e.field.includes('grades') ? 'grade' : e.field.includes('position') ? 'position' : 'toAyah', e.message]);
                 }
@@ -11207,9 +11266,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (errors.length) { updateGeneralQuickPreview(); return; }
             if (kind === 'near' && !longAcknowledged) {
                 const surah = teacherAcc.nearSurah, from = Number(document.getElementById('quick_near_fromAyah').value), to = Number(document.getElementById('quick_near_toAyah').value);
-                const lines = QuranMeasure.measure({ spec: { from:[surah, from], to:[surah, to] } }).lines;
+                let lines;
+                try { lines = QuranMeasure.measure({ spec: { from:[surah, from], to:[surah, to] } }).lines; }
+                catch (err) { teacherRenderFooter(teacherCalculationFailure(err)); return; }
                 if (lines > 30) {
-                    const sheet = teacherSheet('teacherNearLongSheet', `<h2>القريب أكثر من ${Math.floor(lines / 15)} صفحات. هل سمّعته كله؟</h2><button type="button" class="primary">نعم</button><button type="button">أعدّل المدى</button>`);
+                    const sheet = teacherSheet('teacherNearLongSheet', `<h2>القريب أكثر من ${((n) => n < 3 ? 'صفحتين' : n + ' ' + (n <= 10 ? 'صفحات' : 'صفحة'))(Math.floor(lines / 15))}. <span class="nowrap">هل سمّعته كله؟</span></h2><button type="button" class="primary">نعم</button><button type="button">أعدّل المدى</button>`);
                     teacherAcc.sheet = 'near-long';
                     sheet.querySelector('.primary').onclick = () => { sheet.remove(); teacherAcc.sheet = null; teacherConfirmSection('near', true); };
                     sheet.querySelectorAll('button')[1].onclick = () => { sheet.remove(); teacherAcc.sheet = null; teacherOpenSection('near'); document.getElementById('quick_near_fromAyah')?.focus(); };
@@ -11243,7 +11304,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             hint.textContent = !allowed ? (nearDirty ? 'القريب لم يُؤكَّد · ' : '') + (teacherAcc.confirmed.behavior ? (generalQuickEntry.nearEnabled ? 'أكّد الجديد أو القريب أو المراجعة' : 'أكّد الجديد أو المراجعة') : 'أكّد قسماً واحداً على الأقل') : pending;
             hint.classList.toggle('tch-behavior-hint', !!allowed && !!pending);
             hint.hidden = allowed && !pending;
-            const reason = allowed ? calculation.errors[0]?.message || '' : '';
+            const reason = calculation.calcFailed ? teacherCalculationErrorText : allowed ? calculation.errors[0]?.message || '' : '';
             const error = footer.querySelector('.tch-foot-error');
             error.textContent = reason;
             error.hidden = !reason;
@@ -11260,7 +11321,9 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!student) return saveGeneralQuickEntry();
             if (!teacherAcc?.confirmed.new && !teacherAcc?.confirmed.near && !teacherAcc?.confirmed.review) return;
             let calculation = null;
-            try { calculation = teacherMaskedCalculation(student); } catch (_) { calculation = null; }
+            try { calculation = teacherMaskedCalculation(student); }
+            catch (err) { calculation = teacherCalculationFailure(err); teacherRenderFooter(calculation); }
+            if (calculation.calcFailed) return;
             const kinds = calculation && !calculation.errors.length ? calculation.sections.map(entry => entry.kind) : [];
             const hasNew = kinds.includes('new'), hasReview = kinds.includes('review'), hasNear = kinds.includes('near');
             if (hasNew !== hasReview && !teacherAcc.paused) {
@@ -11712,9 +11775,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     const basis = teacherNearBasis(), fromText = document.getElementById('quick_near_fromAyah')?.value.trim() || '',
                         toText = document.getElementById('quick_near_toAyah')?.value.trim() || '', grade = generalQuickEntry.grades.near;
                     const from = Number(fromText), to = Number(toText), count = quranMeta.surahs.references[basis.surah - 1]?.numberOfAyahs;
-                    if (basis.off || !fromText || !toText || !Number.isInteger(from) || !Number.isInteger(to) ||
+                    if (teacherAcc && teacherAcc.nearKey !== teacherNearFingerprint(basis))
+                        error('near', 'quick_near_toAyah', 'تغيّر الجديد؛ أعد تأكيد القريب');
+                    else if (basis.off || !fromText || !toText || !Number.isInteger(from) || !Number.isInteger(to) ||
                         from < 1 || to < from || to > count || to > basis.to)
-                        error('near', 'quick_near_toAyah', basis.off || `يجب أن ينتهي القريب عند ${teacherNearPointLabel(position.point)} أو قبلها`);
+                        error('near', 'quick_near_toAyah', basis.off || `يجب أن ينتهي القريب عند ${teacherNearPointLabel({ surah:basis.surah, ayah:basis.to })} أو قبلها`);
                     else if (!settings.grades.some(g => g.id === grade)) error('near', 'quick_near_grades', 'اختر تقدير القريب');
                     else {
                         const spec = { from:[basis.surah, from], to:[basis.surah, to] };
@@ -11762,7 +11827,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             if (!isGeneralProgram() || document.getElementById('generalQuickSection')?.dataset.ready !== 'true') return;
             const student = students.find(s => s.id === currentEditingStudentId);
             if (!student || !document.getElementById('quick_new_toSurah')) return;
-            const calculation = window.almahraAuth?.isTeacher?.() ? teacherMaskedCalculation(student) : calculateGeneralQuickEntry(student), { errors, used, position } = calculation;
+            const teacherMode = !!window.almahraAuth?.isTeacher?.();
+            const calculation = teacherMode ? teacherMaskedCalculation(student) : calculateGeneralQuickEntry(student), { errors, used, position } = calculation;
             if (generalQuickEntry.noReviewConfirmation && (errors.length
                 || generalQuickEntry.noReviewConfirmation !== generalQuickReviewConfirmationKey())) resetGeneralQuickReviewConfirmation();
             const invalidPosition = generalOriginalPosition(student).invalid;
@@ -11809,7 +11875,13 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             document.getElementById('generalQuickPreview').classList.toggle('qe-error', errors.length > 0);
             document.getElementById('generalQuickTotal').textContent = errors.length ? '—' : calculation.total === 0 ? '0' : num(calculation.total);
             // حالة السلوك الظاهرة من خانات الواجهة، ولو لم يُؤكَّد القسم؛ العزل للحفظ ونقاط الذيل فقط.
-            const uiCriteria = window.almahraAuth?.isTeacher?.() ? calculateGeneralQuickEntry(student).criteria : calculation.criteria;
+            const uiCalculation = teacherMode ? teacherSafeCalculation(student) : calculation;
+            if (uiCalculation.calcFailed && !calculation.calcFailed) {
+                calculation.calcFailed = true;
+                errors.push({ kind:'calculation', field:'', message:teacherCalculationErrorText });
+            }
+            if (teacherMode && !calculation.calcFailed && !uiCalculation.calcFailed && teacherAcc) teacherAcc.calculationErrorLogged = false;
+            const uiCriteria = uiCalculation.criteria;
             const selection = uiCriteria.selection, criteria = getActiveCriteria();
             const positives = criteria.filter(c => Number(c.points) >= 0 && !c.optIn), negatives = criteria.filter(c => Number(c.points) < 0 && Object.hasOwn(selection, c.id));
             const missing = positives.filter(c => !Object.hasOwn(selection, c.id));
@@ -14135,7 +14207,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                         <h3 class="font-black text-lg text-slate-700 mb-4 flex items-center gap-2">
                             <i class="fas fa-star text-yellow-500"></i> أوزان النقاط
                         </h3>
-                        <div class="grid grid-cols-3 gap-3">
+                        <div class="grid grid-cols-3 lg:grid-cols-4 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1">الحضور</label>
                                 <input type="number" id="psPtAtt" value="${(s.points?.attendance ?? (isGeneralProgram() ? def.defaultSettings.points.attendance : 10))}" min="0"
@@ -14151,6 +14223,11 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                                  <label class="block text-xs font-bold text-slate-600 mb-1">معامل المراجعة</label>
                                  <input type="number" id="psMultRev" value="${s.kindMult?.review ?? def.defaultSettings.kindMult.review}" min="0" step="any"
                                         class="w-full p-2.5 border-2 border-slate-300 rounded-xl font-black text-center text-lg focus:border-yellow-500 outline-none">
+                              </div>
+                              <div>
+                                   <label class="block text-xs font-bold text-slate-600 mb-1">معامل القريب</label>
+                                  <input type="number" id="psMultNear" value="${s.kindMult?.near ?? def.defaultSettings.kindMult.near}" min="0" step="any"
+                                          class="w-full p-2.5 border-2 border-slate-300 rounded-xl font-black text-center text-lg focus:border-yellow-500 outline-none">
                              </div>` : `
                              <div>
                                  <label class="block text-xs font-bold text-slate-600 mb-1">حفظ جديد</label>
@@ -15137,9 +15214,13 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     tvReveal = readGeneralTvReveal();
                     attendancePoints = readGeneralNumber('psPtAtt', 'نقاط الحضور', true);
                     kindMult = {
+                        ...window.almahraPrograms.PROGRAM_DEFS?.general?.defaultSettings?.kindMult,
                         ...prog.settings.kindMult,
                         newMemorization: readGeneralNumber('psMultNew', 'معامل الجديد', false),
-                        review: readGeneralNumber('psMultRev', 'معامل المراجعة', false)
+                        review: readGeneralNumber('psMultRev', 'معامل المراجعة', false),
+                        near: document.getElementById('psMultNear')?.isConnected
+                            ? readGeneralNumber('psMultNear', 'معامل القريب', false)
+                            : (prog.settings.kindMult?.near ?? window.almahraPrograms.PROGRAM_DEFS?.general?.defaultSettings?.kindMult?.near ?? 1)
                     };
                     grades = (prog.settings.grades || window.almahraPrograms.PROGRAM_DEFS.general.defaultSettings.grades).map(g => ({ ...g, percent: readGeneralNumber(
                         'psGrade_' + g.id, 'نسبة ' + g.name, true, 100) }));

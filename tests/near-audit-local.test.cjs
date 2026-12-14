@@ -9,7 +9,7 @@ const { beforeNear } = require('./helpers/near-audit.cjs');
 const root = path.resolve(__dirname, '..');
 const base = '9d7ff0e';
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
-const current = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+const current = file => require('./helpers/near-surah-audit.cjs').beforeNearSurah(fs.readFileSync(path.join(root, file), 'utf8'), file).replaceAll('\r\n', '\n');
 const git = (...args) => cp.execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
 const existsAtBase = file => cp.spawnSync('git', ['cat-file', '-e', `${base}:${file}`], { cwd: root }).status === 0;
 const filesSince = () => [...new Set([...git('diff', '--name-only', base).split(/\r?\n/),
@@ -31,7 +31,8 @@ test('الفئة 38: كل قطعة معدّلة تُعكس إلى 9d7ff0e وبص
     assert.equal(row.baseline, base);
     assert.equal(row.reason, audit.categories['38']);
     assert.deepEqual(row.reverseChain.slice(0, 2), ['near', 'batch12']);
-    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));
+    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)
+        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
     assert.deepEqual(row.changes.map(r => r.file).sort(), changed);
     for (const file of ['index.html', 'programs-store.js', 'general-points.js']) assert.ok(row.changes.some(r => r.file === file), file);
     for (const r of row.changes) {
@@ -44,7 +45,7 @@ test('الفئة 38: كل قطعة معدّلة تُعكس إلى 9d7ff0e وبص
 
 test('الفئة 38: الملفات المضافة فقط مسجّلة، والمحظورات لم تُمس', () => {
     const row = require('./rules/design-expectation-audit.json').near;
-    const added = filesSince().filter(file => !existsAtBase(file));
+    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file));
     assert.deepEqual(row.addedFiles.map(r => r.file).sort(), added);
     for (const r of row.addedFiles) assert.equal(r.sha256, sha(current(r.file)), r.file);
     for (const file of ['firestore.rules', 'auth.js', 'data-store.js', 'tv-reveal.js', 'tv-reveal.css', 'tv.html'])

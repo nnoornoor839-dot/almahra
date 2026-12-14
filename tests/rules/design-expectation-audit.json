@@ -15638,7 +15638,8 @@
     "35": "بطاقة ي: مسودة المعلم — ما أُكِّد ولم يُحفظ يبقى على جهاز المعلم لليوم نفسه بمفتاح محلي واحد وشارة «مسودة» وخطوة دليل سابعة، بلا كتابة في السحابة قبل الحفظ وبلا تغيير في وضع المشرف أو حمولة الحفظ",
     "36": "بطاقة «إعلان فرسان الأسبوع التشويقي» على شاشة التلفاز: شريحة «ترقبوا» مكان شريحة الفرسان حتى علامة «أُعلن» لكل فترة، وتسلسل الإعلان (افتتاح، حلقة حلقة، ختام) بمحرّك النموذج المغلق وآلة حالات الشاشة وأزرار المشرف ومفاتيح قلم العروض، وقسيمة كل فارس بلا إرسال قيمتها، وعلامة revealedWeeks في وثيقة الموسم؛ بلا تغيير في الحسم والقفل والرسائل والقواعد",
     "37": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
-    "38": "القريب: قراءة المرحلة 0 وإدخال المرحلة أ ونقاطها وفرسانها (2026-12-11)"
+    "38": "القريب: قراءة المرحلة 0 وإدخال المرحلة أ ونقاطها وفرسانها (2026-12-11)",
+    "39": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)"
   },
   "files": [
     {
@@ -53126,6 +53127,901 @@
       {
         "file": "tests/near-ui-local.test.cjs",
         "sha256": "42c6942344ebab4ef26c54f74941825285d6dc474f51fb54ee98cc292d97e941"
+      }
+    ]
+  },
+  "nearSurah": {
+    "category": 39,
+    "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+    "baseline": "086a349",
+    "changes": [
+      {
+        "file": "index.html",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "5a835ef5591980997243140493b0a22b18eae3446843104a8fe85a7af161b141",
+        "sha256": "c9000dd5e8f2f9cc33760e723a6b4f63bf6786b7aec4a4418880cbe56977e7a7",
+        "hunks": [
+          {
+            "oldLine": 3278,
+            "newLine": 3278,
+            "before": [],
+            "after": [
+              "            const defKindMult = window.almahraPrograms?.PROGRAM_DEFS?.general?.defaultSettings?.kindMult",
+              "                || { newMemorization: 3, review: 1, near: 1 };"
+            ]
+          },
+          {
+            "oldLine": 3292,
+            "newLine": 3294,
+            "before": [
+              "                    kindMult: s?.kindMult || window.almahraPrograms.PROGRAM_DEFS.general.defaultSettings.kindMult,"
+            ],
+            "after": [
+              "                    kindMult: { ...defKindMult, ...(s?.kindMult || {}) },"
+            ]
+          },
+          {
+            "oldLine": 10838,
+            "newLine": 10840,
+            "before": [
+              "            if (confirmed.near) draft.near = { values: generalQuickSectionValues('near'), grade: generalQuickEntry.grades.near };"
+            ],
+            "after": [
+              "            if (confirmed.near) draft.near = { values: generalQuickSectionValues('near'), grade: generalQuickEntry.grades.near,",
+              "                basisKey: teacherAcc.nearKey };"
+            ]
+          },
+          {
+            "oldLine": 10910,
+            "newLine": 10913,
+            "before": [
+              "                if (draft.near && generalQuickEntry.nearEnabled && !teacherNearBasis().off && Number(draft.near.values[0]) === teacherNearBasis().surah) {",
+              "                    teacherDraftFill('near', draft.near.values);",
+              "                    generalQuickEntry.grades.near = draft.near.grade || '';",
+              "                    confirmed.near = !!draft.confirmed?.near;"
+            ],
+            "after": [
+              "                if (generalQuickEntry.nearEnabled) {",
+              "                    teacherAcc.confirmed.new = confirmed.new;",
+              "                    teacherNearRefresh();",
+              "                }",
+              "                if (draft.near) {",
+              "                    const basis = generalQuickEntry.nearEnabled ? teacherNearBasis() : { off:true };",
+              "                    if (!basis.off && draft.near.basisKey === teacherAcc.nearKey && Number(draft.near.values[0]) === basis.surah) {",
+              "                        teacherDraftFill('near', draft.near.values);",
+              "                        generalQuickEntry.grades.near = draft.near.grade || '';",
+              "                        confirmed.near = !!draft.confirmed?.near;",
+              "                    } else {",
+              "                        delete draft.near; draft.confirmed.near = false;",
+              "                        if (draft.new || draft.review || draft.behavior) drafts[id] = draft; else delete drafts[id];",
+              "                        teacherDraftWrite(drafts);",
+              "                    }"
+            ]
+          },
+          {
+            "oldLine": 10997,
+            "newLine": 11011,
+            "before": [],
+            "after": [
+              "            const student = students.find(s => s.id === currentEditingStudentId);",
+              "            const dateStr = generalQuickEntry.dateStr || todayStr;",
+              "            const history = student?.history || {};",
+              "            const older = Object.fromEntries(Object.entries(history).filter(([day]) => day < dateStr));",
+              "            const throughToday = Object.fromEntries(Object.entries(history).filter(([day]) => day <= dateStr));",
+              "            const previous = generalQuickEntry.needsPosition ? position.point : computeGeneralFrontier({ ...student, history:older });",
+              "            let reached = computeGeneralFrontier({ ...student, history:throughToday });",
+              "            if (teacherAcc?.confirmed.new && generalQuickEntry.grades.new !== 'repeat') {",
+              "                const point = { surah:Number(document.getElementById('quick_new_toSurah')?.value),",
+              "                    ayah:Number(document.getElementById('quick_new_toAyah')?.value) };",
+              "                if (generalValidPoint(point) && (!reached || isFurther(point.surah, point.ayah, reached.surah, reached.ayah, student?.direction))) reached = point;",
+              "            }",
+              "            if (previous && reached && previous.surah !== reached.surah) {",
+              "                const surah = reached.surah + (student?.direction === 'down' ? -1 : 1);",
+              "                if (surah >= 1 && surah <= 114) return { surah, from:1,",
+              "                    to:quranMeta.surahs.references[surah - 1].numberOfAyahs, whole:true };",
+              "            }"
+            ]
+          },
+          {
+            "oldLine": 10998,
+            "newLine": 11029,
+            "before": [
+              "                const start = generalNextPoint(position.point, students.find(s => s.id === currentEditingStudentId)?.direction);"
+            ],
+            "after": [
+              "                const start = generalNextPoint(position.point, student?.direction);"
+            ]
+          },
+          {
+            "oldLine": 11004,
+            "newLine": 11035,
+            "before": [],
+            "after": [
+              "        function teacherNearFingerprint(basis) {",
+              "            const dateStr = generalQuickEntry.dateStr || todayStr;",
+              "            const student = students.find(s => s.id === currentEditingStudentId);",
+              "            const savedNew = Object.values(student?.history?.[dateStr]?.entries || {}).filter(e => e?.kind === 'new')",
+              "                .map(e => [e.at, e.grade, e.spec, e.iv]);",
+              "            const confirmedNew = teacherAcc.confirmed.new ? [generalQuickSectionValues('new'), generalQuickEntry.grades.new] : null;",
+              "            return JSON.stringify([dateStr, basis, savedNew, confirmedNew]);",
+              "        }"
+            ]
+          },
+          {
+            "oldLine": 11006,
+            "newLine": 11045,
+            "before": [
+              "            const basis = teacherNearBasis(), key = JSON.stringify(basis);"
+            ],
+            "after": [
+              "            const basis = teacherNearBasis(), key = teacherNearFingerprint(basis);"
+            ]
+          },
+          {
+            "oldLine": 11065,
+            "newLine": 11104,
+            "before": [],
+            "after": [
+              "            if (teacherAcc.calculationErrorLogged) updateGeneralQuickPreview();"
+            ]
+          },
+          {
+            "oldLine": 11109,
+            "newLine": 11149,
+            "before": [
+              "                    card.querySelector('#quick_near_surah .tch-from-next').textContent = teacherAcc.nearSurah ? `سورة ${teacherNearSurah(teacherAcc.nearSurah)}` : '';"
+            ],
+            "after": [
+              "                    card.querySelector('#quick_near_surah .tch-from-next').textContent = teacherAcc.nearSurah",
+              "                        ? `سورة ${teacherNearSurah(teacherAcc.nearSurah)}${teacherNearBasis().whole ? ' كاملة' : ''}` : '';"
+            ]
+          },
+          {
+            "oldLine": 11150,
+            "newLine": 11191,
+            "before": [
+              "            try { return calculateGeneralQuickEntry(student); } finally { restore(); }"
+            ],
+            "after": [
+              "            try { return teacherSafeCalculation(student); } finally { restore(); }",
+              "        }",
+              "        const teacherCalculationErrorText = 'تعذّر حساب النقاط — أبلغ المشرف';",
+              "        function teacherCalculationFailure(err) {",
+              "            if (teacherAcc && !teacherAcc.calculationErrorLogged) {",
+              "                console.error(teacherCalculationErrorText, err);",
+              "                teacherAcc.calculationErrorLogged = true;",
+              "            }",
+              "            let position;",
+              "            try { position = readGeneralQuickPosition(); } catch (_) { position = { valid:false, point:null, supplied:false }; }",
+              "            return { calcFailed:true, sections:[], criteria:{ selection:{}, points:0, delta:0, homePrepMissing:[] },",
+              "                total:0, errors:[{ kind:'calculation', field:'', message:teacherCalculationErrorText }], used:{ new:false, review:false, near:false },",
+              "                frontier:position.point, position, key:'calculation-error' };",
+              "        }",
+              "        function teacherSafeCalculation(student) {",
+              "            try { return calculateGeneralQuickEntry(student); }",
+              "            catch (err) { return teacherCalculationFailure(err); }"
+            ]
+          },
+          {
+            "oldLine": 11169,
+            "newLine": 11226,
+            "before": [
+              "                    const last = readGeneralQuickPosition().point;",
+              "                    return [['range', `يجب أن ينتهي القريب عند ${teacherNearPointLabel(last)} أو قبلها`, ['toAyah']]];"
+            ],
+            "after": [
+              "                    return [['range', `يجب أن ينتهي القريب عند ${teacherNearPointLabel({ surah:basis.surah, ayah:basis.to })} أو قبلها`, ['toAyah']]];"
+            ]
+          },
+          {
+            "oldLine": 11180,
+            "newLine": 11236,
+            "before": [
+              "                const student = students.find(s => s.id === currentEditingStudentId), calculation = teacherMaskedCalculation(student);",
+              "                teacherAcc.confirmed[kind] = before;"
+            ],
+            "after": [
+              "                let calculation;",
+              "                try {",
+              "                    const student = students.find(s => s.id === currentEditingStudentId);",
+              "                    calculation = teacherMaskedCalculation(student);",
+              "                } finally { teacherAcc.confirmed[kind] = before; }"
+            ]
+          },
+          {
+            "oldLine": 11210,
+            "newLine": 11269,
+            "before": [
+              "                const lines = QuranMeasure.measure({ spec: { from:[surah, from], to:[surah, to] } }).lines;"
+            ],
+            "after": [
+              "                let lines;",
+              "                try { lines = QuranMeasure.measure({ spec: { from:[surah, from], to:[surah, to] } }).lines; }",
+              "                catch (err) { teacherRenderFooter(teacherCalculationFailure(err)); return; }"
+            ]
+          },
+          {
+            "oldLine": 11212,
+            "newLine": 11273,
+            "before": [
+              "                    const sheet = teacherSheet('teacherNearLongSheet', `<h2>القريب أكثر من ${Math.floor(lines / 15)} صفحات. هل سمّعته كله؟</h2><button type=\"button\" class=\"primary\">نعم</button><button type=\"button\">أعدّل المدى</button>`);"
+            ],
+            "after": [
+              "                    const sheet = teacherSheet('teacherNearLongSheet', `<h2>القريب أكثر من ${((n) => n < 3 ? 'صفحتين' : n + ' ' + (n <= 10 ? 'صفحات' : 'صفحة'))(Math.floor(lines / 15))}. <span class=\"nowrap\">هل سمّعته كله؟</span></h2><button type=\"button\" class=\"primary\">نعم</button><button type=\"button\">أعدّل المدى</button>`);"
+            ]
+          },
+          {
+            "oldLine": 11246,
+            "newLine": 11307,
+            "before": [
+              "            const reason = allowed ? calculation.errors[0]?.message || '' : '';"
+            ],
+            "after": [
+              "            const reason = calculation.calcFailed ? teacherCalculationErrorText : allowed ? calculation.errors[0]?.message || '' : '';"
+            ]
+          },
+          {
+            "oldLine": 11263,
+            "newLine": 11324,
+            "before": [
+              "            try { calculation = teacherMaskedCalculation(student); } catch (_) { calculation = null; }"
+            ],
+            "after": [
+              "            try { calculation = teacherMaskedCalculation(student); }",
+              "            catch (err) { calculation = teacherCalculationFailure(err); teacherRenderFooter(calculation); }",
+              "            if (calculation.calcFailed) return;"
+            ]
+          },
+          {
+            "oldLine": 11715,
+            "newLine": 11778,
+            "before": [
+              "                    if (basis.off || !fromText || !toText || !Number.isInteger(from) || !Number.isInteger(to) ||"
+            ],
+            "after": [
+              "                    if (teacherAcc && teacherAcc.nearKey !== teacherNearFingerprint(basis))",
+              "                        error('near', 'quick_near_toAyah', 'تغيّر الجديد؛ أعد تأكيد القريب');",
+              "                    else if (basis.off || !fromText || !toText || !Number.isInteger(from) || !Number.isInteger(to) ||"
+            ]
+          },
+          {
+            "oldLine": 11717,
+            "newLine": 11782,
+            "before": [
+              "                        error('near', 'quick_near_toAyah', basis.off || `يجب أن ينتهي القريب عند ${teacherNearPointLabel(position.point)} أو قبلها`);"
+            ],
+            "after": [
+              "                        error('near', 'quick_near_toAyah', basis.off || `يجب أن ينتهي القريب عند ${teacherNearPointLabel({ surah:basis.surah, ayah:basis.to })} أو قبلها`);"
+            ]
+          },
+          {
+            "oldLine": 11765,
+            "newLine": 11830,
+            "before": [
+              "            const calculation = window.almahraAuth?.isTeacher?.() ? teacherMaskedCalculation(student) : calculateGeneralQuickEntry(student), { errors, used, position } = calculation;"
+            ],
+            "after": [
+              "            const teacherMode = !!window.almahraAuth?.isTeacher?.();",
+              "            const calculation = teacherMode ? teacherMaskedCalculation(student) : calculateGeneralQuickEntry(student), { errors, used, position } = calculation;"
+            ]
+          },
+          {
+            "oldLine": 11812,
+            "newLine": 11878,
+            "before": [
+              "            const uiCriteria = window.almahraAuth?.isTeacher?.() ? calculateGeneralQuickEntry(student).criteria : calculation.criteria;"
+            ],
+            "after": [
+              "            const uiCalculation = teacherMode ? teacherSafeCalculation(student) : calculation;",
+              "            if (uiCalculation.calcFailed && !calculation.calcFailed) {",
+              "                calculation.calcFailed = true;",
+              "                errors.push({ kind:'calculation', field:'', message:teacherCalculationErrorText });",
+              "            }",
+              "            if (teacherMode && !calculation.calcFailed && !uiCalculation.calcFailed && teacherAcc) teacherAcc.calculationErrorLogged = false;",
+              "            const uiCriteria = uiCalculation.criteria;"
+            ]
+          },
+          {
+            "oldLine": 14138,
+            "newLine": 14210,
+            "before": [
+              "                        <div class=\"grid grid-cols-3 gap-3\">"
+            ],
+            "after": [
+              "                        <div class=\"grid grid-cols-3 lg:grid-cols-4 gap-3\">"
+            ]
+          },
+          {
+            "oldLine": 14154,
+            "newLine": 14226,
+            "before": [],
+            "after": [
+              "                              </div>",
+              "                              <div>",
+              "                                   <label class=\"block text-xs font-bold text-slate-600 mb-1\">معامل القريب</label>",
+              "                                  <input type=\"number\" id=\"psMultNear\" value=\"${s.kindMult?.near ?? def.defaultSettings.kindMult.near}\" min=\"0\" step=\"any\"",
+              "                                          class=\"w-full p-2.5 border-2 border-slate-300 rounded-xl font-black text-center text-lg focus:border-yellow-500 outline-none\">"
+            ]
+          },
+          {
+            "oldLine": 15140,
+            "newLine": 15217,
+            "before": [],
+            "after": [
+              "                        ...window.almahraPrograms.PROGRAM_DEFS?.general?.defaultSettings?.kindMult,"
+            ]
+          },
+          {
+            "oldLine": 15142,
+            "newLine": 15220,
+            "before": [
+              "                        review: readGeneralNumber('psMultRev', 'معامل المراجعة', false)"
+            ],
+            "after": [
+              "                        review: readGeneralNumber('psMultRev', 'معامل المراجعة', false),",
+              "                        near: document.getElementById('psMultNear')?.isConnected",
+              "                            ? readGeneralNumber('psMultNear', 'معامل القريب', false)",
+              "                            : (prog.settings.kindMult?.near ?? window.almahraPrograms.PROGRAM_DEFS?.general?.defaultSettings?.kindMult?.near ?? 1)"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/batch-12-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "05f5eac1232f70894d528294a917c54f52e518237afbea0eed1c4ed3deea53dc",
+        "sha256": "db18ee29ab49f4648be1b261d5f844598fbd815d625583411d641db5714fc160",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "        && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ],
+            "after": [
+              "        && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))",
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 39,
+            "newLine": 40,
+            "before": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').near.addedFiles.some(r => r.file === file));"
+            ],
+            "after": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').near.addedFiles.some(r => r.file === file)",
+              "        && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/helpers/near-audit.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "25c42c1f0948618cf10580f9121c856d3211815b765a0a656e9c6caf42dc8ac2",
+        "sha256": "40d82882eaa4d03f35673c2670ecbf5fd7f52f4be25533afa74a3543ff95250e",
+        "hunks": [
+          {
+            "oldLine": 7,
+            "newLine": 7,
+            "before": [],
+            "after": [
+              "    text = require('./near-surah-audit.cjs').beforeNearSurah(text, file);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/journey-fixes-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "ea55ac8db71225f238cf54c0f274b432936b51b26c151af96b4bb0dcc34acb0c",
+        "sha256": "c595fdb471fc720e3afa47ad6288451e8c2d5a50c1dd144a8fda53f2c7f90549",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 69,
+            "newLine": 69,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 71,
+            "newLine": 71,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-last-week-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "18a926bfc7a2c1ae679f964e541a5ed1fbe13c970b1fa20fbbaeff9beb943784",
+        "sha256": "a1c0c556dffe6ed71b1177be4cc989ccfb7f95fd66ad4121c75fa440e38f0684",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-lines-x3-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "08a77bff9c1769caffcae2545bf6f4514ca34ff943d7993c203bc70f4851e5a9",
+        "sha256": "9e7ce529bb88e2a79674f8c8fcc3e2abf47062df3f7b3ba693d3689d2eb80182",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 51,
+            "newLine": 51,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 53,
+            "newLine": 53,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p4-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "3b15995d187d5135e018529c6fe8138d50b5ed91a1f2bc13fe2a6c8ba224c5b5",
+        "sha256": "35c78d10acd3c8a6f3253df8ab82500324022340f95936b6d2306d2a42454dd5",
+        "hunks": [
+          {
+            "oldLine": 27,
+            "newLine": 27,
+            "before": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-rising-star-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "b948910d430c90eab82685679271af6836e0810b9bab279853e862cd0c1f2e7c",
+        "sha256": "6b0380016489799981ec587ca354fd0d99e5876da630c45e116ea1c7d29da242",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 74,
+            "newLine": 74,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-tv-points-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "b20bc5453e9e43c3343dd09881504e9a5c8280b8d5ea085948d5393ec83aac7f",
+        "sha256": "4a1236d88396a1bbe5675834bf5c631881acc5cbb4e9052ac5703daaa654820e",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 55,
+            "newLine": 55,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 57,
+            "newLine": 57,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/near-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "61f54e3ace6a685175dcdf0c3fd95c56814a9b5c0041e4e4db57fef3c280d93f",
+        "sha256": "b6164bb19634256212f8cf1e5b389d80d62de930fe06ac94fc062d6d859a3148",
+        "hunks": [
+          {
+            "oldLine": 12,
+            "newLine": 12,
+            "before": [
+              "const current = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\\r\\n', '\\n');"
+            ],
+            "after": [
+              "const current = file => require('./helpers/near-surah-audit.cjs').beforeNearSurah(fs.readFileSync(path.join(root, file), 'utf8'), file).replaceAll('\\r\\n', '\\n');"
+            ]
+          },
+          {
+            "oldLine": 34,
+            "newLine": 34,
+            "before": [
+              "    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));"
+            ],
+            "after": [
+              "    const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)",
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 47,
+            "newLine": 48,
+            "before": [
+              "    const added = filesSince().filter(file => !existsAtBase(file));"
+            ],
+            "after": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/surah-search-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "a36ce7b74106b4152d7536caec7cea1197f8d0f24c319058ff8031fb543ae63f",
+        "sha256": "25a6524566e71d9669f7de86eb3555942c2458618539733dfc7087bc276cb3c3",
+        "hunks": [
+          {
+            "oldLine": 120,
+            "newLine": 120,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 122,
+            "newLine": 122,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-ui-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "c292cffba2729a15ef131a0517d4b57bb37b63163f9479878f0308b433d0b51f",
+        "sha256": "5a8c5cd840810237407677cba64ee91711c0fc11bc091dc3306a0f9a0ae9ea62",
+        "hunks": [
+          {
+            "oldLine": 32,
+            "newLine": 32,
+            "before": [],
+            "after": [
+              "const added39 = () => require('./rules/design-expectation-audit.json').nearSurah.addedFiles.map(r => r.file);"
+            ]
+          },
+          {
+            "oldLine": 52,
+            "newLine": 53,
+            "before": [
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 56,
+            "newLine": 57,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ]
+          },
+          {
+            "oldLine": 135,
+            "newLine": 136,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ]
+          },
+          {
+            "oldLine": 167,
+            "newLine": 168,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ]
+          },
+          {
+            "oldLine": 289,
+            "newLine": 290,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 291,
+            "newLine": 292,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file) && !added38().includes(file)), 'category 29 added inventory');"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file) && !added38().includes(file) && !added39().includes(file)), 'category 29 added inventory');"
+            ]
+          },
+          {
+            "oldLine": 307,
+            "newLine": 308,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 309,
+            "newLine": 310,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 325,
+            "newLine": 326,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 327,
+            "newLine": 328,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 343,
+            "newLine": 344,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 345,
+            "newLine": 346,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 361,
+            "newLine": 362,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 363,
+            "newLine": 364,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 380,
+            "newLine": 381,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 382,
+            "newLine": 383,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 399,
+            "newLine": 400,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 401,
+            "newLine": 402,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f) && !added38().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 419,
+            "newLine": 420,
+            "before": [
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 421,
+            "newLine": 422,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file) && !added38().includes(file)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file) && !added38().includes(file) && !added39().includes(file)));"
+            ]
+          }
+        ]
+      }
+    ],
+    "reverseChain": [
+      "nearSurah",
+      "near",
+      "batch12",
+      "tvKnightsReveal",
+      "teacherDraft",
+      "teacherLoginWait",
+      "parentMessageText",
+      "weekMessagesLastSchoolWeek",
+      "teacherToastColor",
+      "tvIshaIqama",
+      "teacherOffline",
+      "teacherAccountsR4"
+    ],
+    "addedFiles": [
+      {
+        "file": "tests/helpers/near-surah-audit.cjs",
+        "sha256": "e575671d0bc1e7515e6ab587ffde3d566d844a731552108bc34689595abbcb62"
+      },
+      {
+        "file": "tests/near-surah-audit-local.test.cjs",
+        "sha256": "f1305fa9c0ff7cf07a29e17f2c895fb86e00b45b56dd8e4fcf472329ed182157"
+      },
+      {
+        "file": "tests/near-surah-local.test.cjs",
+        "sha256": "b0e29929bad91c25f05b977f2db8a63b953c1e0fc3c1d7c11650a2fbec8c35e0"
       }
     ]
   }
