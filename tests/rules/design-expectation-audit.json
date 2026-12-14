@@ -53613,6 +53613,63 @@
         ]
       },
       {
+        "file": "tests/knights-oneplace-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "73b279116ac1489d1caf46264e4dd24e83a9a7c4ceed4df958f37fa87e104d11",
+        "sha256": "550231527ab79ff5b7d1d570e588992309d4f7e765e8f12e99c5b94cb438023a",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p2-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "8c03fb0d91e33611c60b01a5eba34f437ff3d682db5bc01c935a5f1e5292281e",
+        "sha256": "55a2cdc5a0f50d5324c5236b89bfebb69fb382dde54c8fde295c799af021dc28",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p3-audit-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "e6e876a3d5d8e75ae65ba1caed534ed417c8601d51c477ff8576f5a6ac6ad229",
+        "sha256": "66be42ccdac333a56238a8b737f9b09db6094ba95fbcca3f3c5df48887d44c58",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
         "file": "tests/knights-oneplace-p4-audit-local.test.cjs",
         "category": 39,
         "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
@@ -53627,6 +53684,25 @@
             ],
             "after": [
               "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-owner-auto-local.test.cjs",
+        "category": 39,
+        "reason": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+        "beforeSha256": "4fbdc697b71c7829ac91bfecc760d2ec7458a8dcf89caad39ed46a9d323c7fc5",
+        "sha256": "9a2e840fb75578fd191c016c980e21517f01a189dfff820ca4bf0cb46b69ca08",
+        "hunks": [
+          {
+            "oldLine": 326,
+            "newLine": 326,
+            "before": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ],
+            "after": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
             ]
           }
         ]
