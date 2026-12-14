@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
 
 function beforeNearSurah(text, file = 'index.html') {
+    text = require('./supervisor-edit-audit.cjs').beforeSupervisorEdit(text, file);
     const row = require('../rules/design-expectation-audit.json').nearSurah?.changes.find(x => x.file === file);
     if (!row) return text;
     const normalized = text.replaceAll('\r\n', '\n');

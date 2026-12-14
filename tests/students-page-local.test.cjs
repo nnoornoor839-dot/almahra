@@ -142,13 +142,14 @@ test('answer key: one pure count uses attendance/hasEntries; 2 of 4, absent 1; d
     assert.match(source('generalCardTodayState'), /getAttendanceState/); assert.match(source('generalHalaqaTodayCounts'), /generalCardTodayState/);
 });
 
-test('four card states distinguish recitation from attendance; cards have only entry and attendance actions', () => {
+test('four card states distinguish recitation from attendance; category 40 adds supervisor records action', () => {
+    assert.ok(require('./rules/design-expectation-audit.json').categories['40']);
     const h = harness();
     for (const [id, label, style] of [[28, 'سمّع', 'done'], [30, 'حاضر', 'present'], [31, 'لم يُسجَّل', 'none'], [32, 'غائب', 'absent']]) {
         const card = h.run(`generalStudentsCardHtml(students.find(s => s.id === ${id}))`);
         assert.match(card, new RegExp(`gs-${style}">${label}<`));
-        assert.equal((card.match(/<button\b/g) || []).length, 2);
-        assert.match(card, /إدخال إنجاز/); assert.match(card, /الحضور/);
+        assert.equal((card.match(/<button\b/g) || []).length, 3);
+        assert.match(card, /إدخال إنجاز/); assert.match(card, /الحضور/); assert.match(card, /التسجيلات/);
         assert.doesNotMatch(card, /genericStudentIcon|fa-check|fa-calendar|حفظ:|مراجعة:|opacity|truncate/);
     }
     assert.equal(h.run("generalStudentAttendanceLabel(students[0], todayStr)"), 'حاضر');

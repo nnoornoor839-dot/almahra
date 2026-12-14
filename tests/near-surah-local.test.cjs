@@ -598,7 +598,7 @@ test('ns ف33 ورقة الملك كاملة: السؤال داخل span.nowrap 
 const root = path.resolve(__dirname, '..');
 const BASE = '086a349';
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
-const current = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+const current = file => require('./helpers/supervisor-edit-audit.cjs').beforeSupervisorEdit(fs.readFileSync(path.join(root, file), 'utf8'), file).replaceAll('\r\n', '\n');
 const git = (...args) => cp.execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
 const existsAtBase = file => cp.spawnSync('git', ['cat-file', '-e', `${BASE}:${file}`], { cwd: root }).status === 0;
 const filesSince = () => [...new Set([...git('diff', '--name-only', BASE).split(/\r?\n/),
@@ -623,7 +623,8 @@ test('ns تدقيق البصمة: الفئة 39 nearSurah — كل قطعة مع
     assert.equal(row.reason, audit.categories['39']);
     assert.deepEqual(row.reverseChain.slice(0, 2), ['nearSurah', 'near']);
     const all = filesSince();
-    const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));
+    const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)
+        && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
     assert.deepEqual(row.changes.map(r => r.file).sort(), changed);
     assert.ok(row.changes.some(r => r.file === 'index.html'), 'index.html');
     for (const r of row.changes) {
@@ -632,7 +633,7 @@ test('ns تدقيق البصمة: الفئة 39 nearSurah — كل قطعة مع
         assert.equal(r.sha256, sha(current(r.file)), r.file + ' current');
         assert.equal(reverseRow(current(r.file), r, r.file), original, r.file + ' reverse');
     }
-    const added = all.filter(file => !existsAtBase(file));
+    const added = all.filter(file => !existsAtBase(file) && !audit.supervisorEdit.addedFiles.some(r => r.file === file));
     assert.deepEqual(row.addedFiles.map(r => r.file).sort(), added);
     assert.ok(added.includes('tests/near-surah-local.test.cjs'));
     for (const r of row.addedFiles) assert.equal(r.sha256, sha(current(r.file)), r.file);

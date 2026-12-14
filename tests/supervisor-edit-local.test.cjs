@@ -1,0 +1,175 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { harness, student, copy, source, html, QuranMeasure, generalEntryPoints } = require('./helpers/quick-entry-harness.cjs');
+
+const SUN = '2026-11-01', MON = '2026-11-02', TUE = '2026-11-03';
+function recording(kind, from, to, grade = 'good', at = 1, extra = {}) {
+    const spec = { from, to }, measured = QuranMeasure.measure({ spec });
+    const points = generalEntryPoints({ lines: measured.lines, kind, gradeId: grade, settings: {
+        grades: [{ id: 'good', percent: 100 }, { id: 'repeat', percent: 0 }], kindMult: { newMemorization: 3, review: 1, near: 1 }
+    } });
+    return { kind, spec, grade, iv: measured.intervals.flat(), mult: points.mult, points: points.points,
+        rep: 1, at, by: 'original-teacher', halaqaId: 'h1', stageId: 'stage1', heardBy: 't1', ...extra };
+}
+const first = () => recording('new', [114, 1], [114, 6], 'good', 101);
+const later = () => recording('new', [113, 1], [113, 5], 'good', 202);
+function fixture(entries = { first: first() }, extra = {}) {
+    return student({}, { id: 1, sid: 'fake-sid', lastSurah: 114, lastAyah: 1, history: {
+        [SUN]: { attended: true, absence: '', note: 'ملاحظة وهمية', criteria: { early: 5 }, criteriaPoints: 5,
+            hijri: 'وهمي', entries }, [MON]: { attended: true, entries: {} }
+    }, ...extra });
+}
+function setup(s = fixture()) {
+    const h = harness(s);
+    h.state.settings.kindMult.near = 1;
+    h.state.calendar = { id: 's1', termStart: '2026-10-01', termEnd: '2026-12-31', calendar: [],
+        frozenWeeks: {}, revealedWeeks: {}, weekKnightsLog: {} };
+    h.state.serverStudents = [copy(s)];
+    h.ctx.window.almahraPrograms.getSeasonFromServer = async () => copy(h.state.calendar);
+    h.ctx.window.almahraPrograms.getStudentsFromServer = async () => copy(h.state.serverStudents);
+    h.ctx.document.body = { classList: { contains: () => false } };
+    h.run(`todayStr = '${TUE}'`);
+    h.run(html.match(/const dayPoints = .*;/)[0]);
+    const toolState = html.match(/const supervisorEditState = .*;/);
+    assert.ok(toolState, 'أداة «التسجيلات» غائبة: supervisorEditState');
+    h.run(toolState[0]);
+    h.install('supervisorEditWeekLocked', 'getSupervisorEditDays', 'supervisorEditBuildPatch',
+        'openSupervisorEditModal', 'closeSupervisorEditModal', 'selectSupervisorEditDay',
+        'startSupervisorEdit', 'previewSupervisorEdit', 'saveSupervisorEdit');
+    h.build = (action = 'delete', to = null, grade = null, id = 'first', date = SUN) => {
+        h.ctx.input = { action, to, grade, id, date };
+        return copy(h.run('supervisorEditBuildPatch(students[0], input.date, input.id, input.action, input.to, input.grade)'));
+    };
+    h.apply = fields => { h.ctx.fields = fields; h.run('applyFieldsLocally(students[0], fields)'); };
+    h.open = () => h.run('openSupervisorEditModal(1)');
+    h.select = date => { h.ctx.editDate = date; h.run('selectSupervisorEditDay(editDate)'); };
+    h.start = (action, id = 'first') => { h.ctx.editAction = action; h.ctx.editEntryId = id; h.run('startSupervisorEdit(editAction, editEntryId)'); };
+    h.saveEdit = () => h.run('saveSupervisorEdit()');
+    return h;
+}
+
+test('ت1 زر التسجيلات للمشرف في العام فقط', () => {
+    const h = setup();
+    h.ctx.generalCardTodayState = () => ({ hasEntries: false, cardState: 'ready', label: 'جاهز' });
+    h.install('generalStudentsCardHtml');
+    assert.match(h.run('generalStudentsCardHtml(students[0])'), /openSupervisorEditModal\(1\).*التسجيلات/);
+    h.ctx.document.body.classList.contains = name => name === 'teacher-mode';
+    assert.doesNotMatch(h.run('generalStudentsCardHtml(students[0])'), /التسجيلات/);
+});
+
+test('ت2 الأحد والإثنين فقط وعدد التسجيلات يوم الثلاثاء', () => {
+    const h = setup(fixture({ first: first() }, { history: {
+        [SUN]: { entries: { first: first() } }, [MON]: { entries: { x: later(), y: later() } }
+    } }));
+    assert.deepEqual(copy(h.run('getSupervisorEditDays(students[0])')), [
+        { date: SUN, count: 1 }, { date: MON, count: 2 }
+    ]);
+    h.open();
+    assert.match(h.element('supervisorEditDays').innerHTML, /الأحد.*1/);
+    assert.doesNotMatch(h.element('supervisorEditDays').innerHTML, /الثلاثاء/);
+});
+
+test('ت3 الأسبوع المحسوم أو المعلن أو ذو صف مقفل بلا أيام', () => {
+    const h = setup();
+    for (const update of [{ frozenWeeks: { [SUN]: true } }, { revealedWeeks: { [SUN + '|asr']: true } },
+        { revealedWeeks: { [SUN + '|maghrib']: true } }, { weekKnightsLog: { row: { weekStart: SUN, lockedAt: 1 } } }]) {
+        Object.assign(h.state.calendar, { frozenWeeks: {}, revealedWeeks: {}, weekKnightsLog: {} }, update);
+        assert.deepEqual(copy(h.run('getSupervisorEditDays(students[0])')), []);
+        h.open();
+        assert.match(h.element('supervisorEditDays').innerHTML, /لا أيام قابلة للتصحيح في هذا الأسبوع/);
+    }
+});
+
+test('ت4 حذف جديد يبقي حقول اليوم ويعيد النقاط والمؤشر ويسجل before كاملا', () => {
+    const h = setup();
+    const before = copy(h.run('dayPoints(students[0].history["' + SUN + '"])'));
+    const built = h.build(); assert.equal(built.error, undefined);
+    assert.deepEqual(built.fields[`history.${SUN}.entries.first`], { __almahraDelete: true });
+    assert.deepEqual(built.fields[Object.keys(built.fields).find(k => k.startsWith('correctionLog.'))].before, copy(first()));
+    h.apply(built.fields);
+    const day = h.s.history[SUN];
+    for (const key of ['attended', 'absence', 'note', 'criteria', 'criteriaPoints', 'hijri']) assert.ok(Object.hasOwn(day, key), key);
+    assert.equal(Object.hasOwn(day.entries, 'first'), false);
+    assert.equal(before - h.run('dayPoints(students[0].history["' + SUN + '"])'), first().points);
+    assert.equal(h.s.lastDailySurah, undefined);
+});
+
+test('ت5 حذف الأحدث يبقي التسجيل الأقدم بايتا بايتا', () => {
+    const old = first(), h = setup(fixture({ old, first: later() }));
+    const bytes = JSON.stringify(old); h.apply(h.build('delete').fields);
+    assert.equal(JSON.stringify(h.s.history[SUN].entries.old), bytes);
+});
+
+test('ت6 تعديل نهاية الجديد وتقديره يحفظ المفتاح والختم ويعيد القياس والسجل', () => {
+    const h = setup(), to = [114, 5], before = copy(h.s.history[SUN].entries.first);
+    const built = h.build('edit', to, 'repeat'), after = built.fields[`history.${SUN}.entries.first`];
+    assert.equal(built.error, undefined);
+    for (const key of ['at', 'by', 'halaqaId', 'stageId', 'heardBy', 'rep']) assert.deepEqual(after[key], before[key]);
+    assert.deepEqual(after.spec.from, before.spec.from); assert.deepEqual(after.spec.to, to);
+    const measured = QuranMeasure.measure({ spec: after.spec });
+    const points = generalEntryPoints({ lines: measured.lines, kind: 'new', gradeId: 'repeat', settings: h.state.settings });
+    assert.deepEqual(after.iv, copy(measured.intervals.flat())); assert.equal(after.points, points.points);
+    assert.equal(after.mult, points.mult); assert.equal(after.editedBy, 'fake-admin'); assert.ok(after.editedAt > 0);
+    const log = built.fields[Object.keys(built.fields).find(k => k.startsWith('correctionLog.'))];
+    assert.deepEqual(log.before, before); assert.deepEqual(log.after, after);
+});
+
+test('ت7 جديد أبعد يوم الإثنين يبقي الموضع وتنجح الكتابة', async () => {
+    const s = fixture(); s.history[MON].entries.later = later(); const h = setup(s);
+    h.open(); h.select(SUN); h.start('delete');
+    assert.match(h.element('supervisorEditPreview').innerHTML, /الموضع لا يتغير لأن بعده تسجيل جديد في يوم لاحق/);
+    await h.saveEdit(); assert.equal(h.state.writes.length, 1);
+});
+
+test('ت8 إلغاء التحضير غير المؤهل ظاهر ويعيد جمع نقاط المعايير', () => {
+    const s = fixture(); s.history[SUN].criteria = { early: 5, homeprep: 10 }; s.history[SUN].criteriaPoints = 15;
+    const h = setup(s), built = h.build();
+    assert.match(built.preview.homeprepLine, /سيُلغى التحضير المنزلي لهذا اليوم \(−10\)/);
+    assert.equal(built.fields[`history.${SUN}.criteria`].homeprep, 0);
+    assert.equal(built.fields[`history.${SUN}.criteriaPoints`], 5);
+});
+
+test('ت9 قريب عابر للسورة أو مراجعة فوق الموضع أو نهاية قبل البداية ترفض بلا كتابة', async () => {
+    for (const [entry, to] of [
+        [recording('near', [114, 1], [114, 3]), [113, 1]],
+        [recording('review', [114, 1], [114, 3]), [113, 1]],
+        [first(), [114, 0]]
+    ]) {
+        const h = setup(fixture({ first: entry })); h.open(); h.select(SUN); h.start('edit');
+        h.element('supervisorEditToSurah').value = to[0]; h.element('supervisorEditToAyah').value = to[1];
+        h.run('previewSupervisorEdit()');
+        assert.ok(h.element('supervisorEditError').textContent);
+        await h.saveEdit(); assert.equal(h.state.writes.length, 0);
+    }
+});
+
+test('ت10 حسم الأسبوع على الخادم بعد فتح النافذة يمنع الكتابة', async () => {
+    const h = setup(); h.open(); h.select(SUN); h.start('delete');
+    h.state.calendar.frozenWeeks[SUN] = true;
+    await h.saveEdit(); assert.equal(h.state.writes.length, 0);
+    assert.match(h.element('supervisorEditError').textContent, /تغيّرت البيانات؛ أعد فتح التسجيلات/);
+});
+
+test('ت11 تغيير التسجيل أو حذفه من جهاز آخر يمنع الكتابة', async () => {
+    for (const changed of [later(), null]) {
+        const h = setup(); h.open(); h.select(SUN); h.start('delete');
+        if (changed) h.state.serverStudents[0].history[SUN].entries.first = changed;
+        else delete h.state.serverStudents[0].history[SUN].entries.first;
+        await h.saveEdit(); assert.equal(h.state.writes.length, 0);
+        assert.match(h.element('supervisorEditError').textContent, /تغيّرت البيانات؛ أعد فتح التسجيلات/);
+    }
+});
+
+test('ت12 نقاط الأسبوع وإحصاء اليوم بعد التصحيح لا يقرآن سجل التصحيح', () => {
+    for (const action of ['delete', 'edit']) {
+        const h = setup(), built = action === 'delete' ? h.build() : h.build('edit', [114, 5], 'repeat');
+        h.apply(built.fields);
+        const day = h.s.history[SUN], entries = Object.values(day.entries);
+        const hand = entries.reduce((n, e) => n + e.points, 0);
+        assert.equal(h.run('dayStats(students[0].history["' + SUN + '"]).points'), hand);
+        assert.equal(h.run('dayPoints(students[0].history["' + SUN + '"])'), Math.max(0, hand + day.criteriaPoints));
+        assert.ok(Object.keys(h.s.correctionLog).length === 1);
+        assert.equal(h.run('dayPoints(students[0].history["' + SUN + '"]) + dayPoints(students[0].history["' + MON + '"])'),
+            Math.max(0, hand + day.criteriaPoints));
+    }
+});

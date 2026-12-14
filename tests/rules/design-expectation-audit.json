@@ -15639,7 +15639,8 @@
     "36": "بطاقة «إعلان فرسان الأسبوع التشويقي» على شاشة التلفاز: شريحة «ترقبوا» مكان شريحة الفرسان حتى علامة «أُعلن» لكل فترة، وتسلسل الإعلان (افتتاح، حلقة حلقة، ختام) بمحرّك النموذج المغلق وآلة حالات الشاشة وأزرار المشرف ومفاتيح قلم العروض، وقسيمة كل فارس بلا إرسال قيمتها، وعلامة revealedWeeks في وثيقة الموسم؛ بلا تغيير في الحسم والقفل والرسائل والقواعد",
     "37": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
     "38": "القريب: قراءة المرحلة 0 وإدخال المرحلة أ ونقاطها وفرسانها (2026-12-11)",
-    "39": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)"
+    "39": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
+    "40": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)"
   },
   "files": [
     {
@@ -54098,6 +54099,965 @@
       {
         "file": "tests/near-surah-local.test.cjs",
         "sha256": "b0e29929bad91c25f05b977f2db8a63b953c1e0fc3c1d7c11650a2fbec8c35e0"
+      }
+    ]
+  },
+  "supervisorEdit": {
+    "category": 40,
+    "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+    "baseline": "eafc507",
+    "changes": [
+      {
+        "file": "index.html",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "c9000dd5e8f2f9cc33760e723a6b4f63bf6786b7aec4a4418880cbe56977e7a7",
+        "sha256": "5aaaef020ffaf2beaab04f0f33aaf516b4c47f5c4ce229be305a63f5e82e384c",
+        "hunks": [
+          {
+            "oldLine": 1476,
+            "newLine": 1476,
+            "before": [],
+            "after": [
+              "body.program-general .general-students .gs-supervisor-edit { border:1px solid var(--gold-600); background:var(--gold-50); color:var(--green-900); font-weight:700; }"
+            ]
+          },
+          {
+            "oldLine": 3158,
+            "newLine": 3159,
+            "before": [],
+            "after": [
+              "    <!-- قائمة غياب الحلقة — للبرنامج العام وحده -->",
+              "    <div id=\"supervisorEditModal\" class=\"fixed inset-0 z-[2600] hidden items-center justify-center bg-emerald-950 bg-opacity-90 p-4\" dir=\"rtl\">",
+              "        <div class=\"bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col border-4 border-emerald-700\" style=\"font-family:Cairo,sans-serif\">",
+              "            <div class=\"bg-emerald-800 text-white p-5 flex items-center gap-4\">",
+              "                <div class=\"flex-1\"><h3 class=\"text-2xl font-black\"><i class=\"fas fa-list-check ml-2\"></i>التسجيلات</h3><p id=\"supervisorEditName\" class=\"font-bold\"></p></div>",
+              "                <button type=\"button\" onclick=\"closeSupervisorEditModal()\" class=\"text-white text-3xl\" aria-label=\"إغلاق\"><i class=\"fas fa-times-circle\"></i></button>",
+              "            </div>",
+              "            <div class=\"p-5 overflow-y-auto space-y-5 bg-emerald-50\">",
+              "                <section><h4 class=\"text-lg font-black text-emerald-900 mb-2\">الأيام</h4><div id=\"supervisorEditDays\" class=\"flex flex-wrap gap-2\"></div></section>",
+              "                <section><h4 class=\"text-lg font-black text-emerald-900 mb-2\">تسجيلات اليوم</h4><div id=\"supervisorEditEntries\" class=\"space-y-2\"></div></section>",
+              "                <section id=\"supervisorEditForm\" class=\"hidden bg-white border border-amber-500 rounded-xl p-4 space-y-3\">",
+              "                    <h4 id=\"supervisorEditFormTitle\" class=\"text-lg font-black text-emerald-900\"></h4>",
+              "                    <div id=\"supervisorEditEditFields\" class=\"grid grid-cols-3 gap-3\">",
+              "                        <label class=\"font-bold text-emerald-900\">سورة النهاية<select id=\"supervisorEditToSurah\" onchange=\"previewSupervisorEdit()\" class=\"block w-full border border-emerald-700 rounded-lg p-2\"></select></label>",
+              "                        <label class=\"font-bold text-emerald-900\">آية النهاية<input id=\"supervisorEditToAyah\" type=\"number\" min=\"1\" oninput=\"previewSupervisorEdit()\" class=\"block w-full border border-emerald-700 rounded-lg p-2\"></label>",
+              "                        <label class=\"font-bold text-emerald-900\">التقدير<select id=\"supervisorEditGrade\" onchange=\"previewSupervisorEdit()\" class=\"block w-full border border-emerald-700 rounded-lg p-2\"></select></label>",
+              "                    </div>",
+              "                    <p id=\"supervisorEditError\" class=\"text-red-700 font-bold\" role=\"alert\"></p>",
+              "                    <div id=\"supervisorEditPreview\" class=\"bg-amber-50 border border-amber-500 rounded-xl p-3 text-emerald-950 leading-8\"></div>",
+              "                    <div class=\"flex gap-2\"><button type=\"button\" id=\"supervisorEditSave\" onclick=\"saveSupervisorEdit()\" class=\"bg-emerald-700 text-white rounded-xl px-5 py-2 font-black\">تأكيد التصحيح</button><button type=\"button\" onclick=\"selectSupervisorEditDay(supervisorEditState.dateStr)\" class=\"border border-emerald-700 text-emerald-900 rounded-xl px-5 py-2 font-bold\">إلغاء</button></div>",
+              "                </section>",
+              "            </div>",
+              "        </div>",
+              "    </div>",
+              ""
+            ]
+          },
+          {
+            "oldLine": 8642,
+            "newLine": 8668,
+            "before": [
+              "                <td><div class=\"gs-actions\"><button type=\"button\" class=\"gs-entry\" onclick=\"openSmartModal(${Number(student.id)})\">إدخال إنجاز</button><button type=\"button\" class=\"gs-attendance attendance-btn\" onclick=\"openAttendanceEditModal(${Number(student.id)})\">الحضور</button></div></td>"
+            ],
+            "after": [
+              "                <td><div class=\"gs-actions\"><button type=\"button\" class=\"gs-entry\" onclick=\"openSmartModal(${Number(student.id)})\">إدخال إنجاز</button><button type=\"button\" class=\"gs-attendance attendance-btn\" onclick=\"openAttendanceEditModal(${Number(student.id)})\">الحضور</button>${!document.body?.classList?.contains('teacher-mode') && isGeneralProgram() ? `<button type=\"button\" class=\"gs-attendance gs-supervisor-edit\" onclick=\"openSupervisorEditModal(${Number(student.id)})\">التسجيلات</button>` : ''}</div></td>"
+            ]
+          },
+          {
+            "oldLine": 12886,
+            "newLine": 12912,
+            "before": [],
+            "after": [
+              "        const supervisorEditState = { studentId: null, sid: null, seasonId: null, dateStr: null, keys: [], action: null, entryId: null, before: null, preview: null, busy: false };",
+              "        function supervisorEditWeekLocked(season, start) {",
+              "            if (!season || season.frozenWeeks?.[start] || season.revealedWeeks?.[start + '|asr'] || season.revealedWeeks?.[start + '|maghrib']) return true;",
+              "            const rows = season.weekKnightsLog || {};",
+              "            return Object.values(rows).some(row => row?.weekStart === start && !!row.lockedAt);",
+              "        }",
+              "        function getSupervisorEditDays(student, season = window.almahraPrograms?.getCurrentSeason()) {",
+              "            if (!isGeneralProgram() || document.body?.classList?.contains('teacher-mode')) return [];",
+              "            const start = getWeekStartDate(todayStr);",
+              "            if (supervisorEditWeekLocked(season, start)) return [];",
+              "            const days = [], date = schoolCivilDate(start);",
+              "            for (; formatDateLocal(date) < todayStr; date.setDate(date.getDate() + 1)) {",
+              "                const ds = formatDateLocal(date);",
+              "                if (getSchoolDayInfo(ds).isSchoolDay) days.push({ date: ds, count: Object.values(student?.history?.[ds]?.entries || {}).filter(e => e && ['new', 'near', 'review'].includes(e.kind)).length });",
+              "            }",
+              "            return days;",
+              "        }",
+              "        function supervisorEditBuildPatch(student, dateStr, entryId, action, to = null, grade = null) {",
+              "            const day = student?.history?.[dateStr], entry = day?.entries?.[entryId];",
+              "            if (!entry || !['new', 'near', 'review'].includes(entry.kind) || !['edit', 'delete'].includes(action)) return { error: 'تغيّرت البيانات؛ أعد فتح التسجيلات' };",
+              "            const before = structuredClone(entry), settings = getProgramSettings(), dir = student.direction === 'down' ? 'down' : 'up';",
+              "            let after = null;",
+              "            if (action === 'edit') {",
+              "                const from = before.spec?.from, end = to;",
+              "                if (!Array.isArray(from) || from.length !== 2 || !Array.isArray(end) || end.length !== 2 ||",
+              "                    !end.every(Number.isInteger) || !generalValidPoint({ surah: end[0], ayah: end[1] })) return { error: 'نهاية المدى غير صالحة' };",
+              "                if (isFurther(from[0], from[1], end[0], end[1], dir)) return { error: 'النهاية قبل البداية' };",
+              "                if (!settings.grades.some(g => g.id === grade)) return { error: 'اختر تقديراً صالحاً' };",
+              "                if (before.kind === 'near' && (entryId !== 'near' || from[0] !== end[0] || before.rep !== 1 || window.almahraPrograms?.getSettings()?.features?.near !== true)) return { error: 'القريب في سورة واحدة فقط' };",
+              "                try {",
+              "                    const spec = { ...before.spec, from: structuredClone(from), to: structuredClone(end) };",
+              "                    const measured = QuranMeasure.measure({ spec }), iv = measured.intervals.flat();",
+              "                    const points = generalEntryPoints({ lines: measured.lines, kind: before.kind, gradeId: grade, settings });",
+              "                    after = { ...before, spec, grade, iv, mult: points.mult, points: points.points,",
+              "                        editedBy: window.almahraAuth?.currentUser?.uid || null, editedAt: Date.now() };",
+              "                    if (before.kind === 'near' && JSON.stringify(ivPairs(iv)) !== JSON.stringify(QuranMeasure.specToIntervals({ spec }))) return { error: 'فواصل القريب لا تطابق مداه' };",
+              "                    if (before.kind === 'review') {",
+              "                        const atDay = structuredClone(student);",
+              "                        for (const ds of Object.keys(atDay.history || {})) if (ds > dateStr) delete atDay.history[ds];",
+              "                        atDay.history[dateStr].entries[entryId] = after;",
+              "                        const frontier = computeGeneralFrontier(atDay), endPoint = endPointOf(after, dir);",
+              "                        if (!frontier || isFurther(endPoint.surah, endPoint.ayah, frontier.surah, frontier.ayah, dir)) return { error: 'المراجعة تتعدّى موضع الحفظ في ذلك اليوم' };",
+              "                    }",
+              "                } catch (error) { return { error: 'مقطع التسميع غير صالح' }; }",
+              "            }",
+              "            const fields = pinBaseFields(student), path = `history.${dateStr}.`;",
+              "            fields[path + 'entries.' + entryId] = action === 'delete' ? DEL_FIELD : after;",
+              "            const remaining = Object.entries(day.entries || {}).filter(([id]) => id !== entryId).map(([, e]) => e);",
+              "            if (after) remaining.push(after);",
+              "            const homeprepBefore = Number(day.criteria?.homeprep) || 0;",
+              "            const homeprepAfter = homeprepBefore > 0 && !homePrepQualifies(remaining, [], settings) ? 0 : homeprepBefore;",
+              "            if (homeprepAfter !== homeprepBefore) {",
+              "                const criteria = { ...day.criteria, homeprep: 0 };",
+              "                fields[path + 'criteria'] = criteria;",
+              "                fields[path + 'criteriaPoints'] = Object.values(criteria).reduce((sum, n) => sum + (Number(n) || 0), 0);",
+              "            }",
+              "            const at = Date.now(), by = window.almahraAuth?.currentUser?.uid || null;",
+              "            fields[`correctionLog.c_${at}_${Math.random().toString(36).slice(2, 10)}`] = {",
+              "                date: dateStr, entryId, action, before, after, homeprepBefore, homeprepAfter, by, at",
+              "            };",
+              "            const copy = structuredClone(student);",
+              "            applyFieldsLocally(copy, fields);",
+              "            const last = computeLastDaily(copy);",
+              "            fields.lastDailySurah = last ? (last.surah ?? null) : DEL_FIELD;",
+              "            fields.lastDailyAyah = last ? (last.ayah ?? null) : DEL_FIELD;",
+              "            fields.lastDailySardRange = last ? (last.range ?? null) : DEL_FIELD;",
+              "            const originalPoint = computeGeneralFrontier(student), newPoint = computeGeneralFrontier(copy);",
+              "            const pointLabel = p => p ? generalPointLabel(p) : 'لا موضع';",
+              "            const unchanged = JSON.stringify(originalPoint) === JSON.stringify(newPoint);",
+              "            const laterNew = Object.entries(student.history || {}).some(([ds, record]) => ds > dateStr && Object.values(record?.entries || {}).some(e => e?.kind === 'new' && e.grade !== 'repeat'));",
+              "            const number = n => Number(n || 0).toLocaleString('ar-SA-u-nu-latn', { maximumFractionDigits: 1 });",
+              "            return { fields, before, after, preview: {",
+              "                entryBefore: number(before.points), entryAfter: number(after?.points),",
+              "                dayBefore: number(dayPoints(day)), dayAfter: number(dayPoints(copy.history?.[dateStr])),",
+              "                pointBefore: pointLabel(originalPoint), pointAfter: pointLabel(newPoint),",
+              "                sameLaterLine: unchanged && laterNew && before.kind === 'new' ? 'الموضع لا يتغير لأن بعده تسجيل جديد في يوم لاحق' : '',",
+              "                homeprepLine: homeprepAfter !== homeprepBefore ? `سيُلغى التحضير المنزلي لهذا اليوم (−${number(homeprepBefore)})` : ''",
+              "            } };",
+              "        }",
+              "        function openSupervisorEditModal(id) {",
+              "            refreshToday();",
+              "            if (!isGeneralProgram() || document.body?.classList?.contains('teacher-mode')) return;",
+              "            const student = students.find(s => s.id === id); if (!student) return;",
+              "            Object.assign(supervisorEditState, { studentId: id, sid: student.sid, seasonId: window.almahraPrograms.getCurrentSeasonId(), dateStr: null, keys: [], action: null, entryId: null, before: null, preview: null, busy: false });",
+              "            document.getElementById('supervisorEditName').textContent = student.name;",
+              "            document.getElementById('supervisorEditForm').classList.add('hidden');",
+              "            document.getElementById('supervisorEditEntries').innerHTML = '';",
+              "            const days = getSupervisorEditDays(student);",
+              "            document.getElementById('supervisorEditDays').innerHTML = days.length ? days.map(({ date, count }) => `<button type=\"button\" class=\"border border-emerald-700 rounded-xl bg-white text-emerald-900 px-4 py-2 font-bold\" onclick=\"selectSupervisorEditDay('${date}')\">${generalQuickDayName(date)} · ${count.toLocaleString('ar-SA-u-nu-latn')} تسجيل</button>`).join('') : '<p class=\"text-emerald-900 font-bold\">لا أيام قابلة للتصحيح في هذا الأسبوع</p>';",
+              "            const modal = document.getElementById('supervisorEditModal');",
+              "            modal.classList.remove('hidden'); modal.classList.add('flex');",
+              "        }",
+              "        function closeSupervisorEditModal() {",
+              "            const modal = document.getElementById('supervisorEditModal');",
+              "            modal.classList.remove('flex'); modal.classList.add('hidden');",
+              "            supervisorEditState.action = null; supervisorEditState.preview = null;",
+              "        }",
+              "        function selectSupervisorEditDay(dateStr) {",
+              "            const student = students.find(s => s.id === supervisorEditState.studentId && s.sid === supervisorEditState.sid);",
+              "            if (!student || !getSupervisorEditDays(student).some(d => d.date === dateStr)) return;",
+              "            supervisorEditState.dateStr = dateStr; supervisorEditState.action = null; supervisorEditState.entryId = null; supervisorEditState.preview = null;",
+              "            document.getElementById('supervisorEditForm').classList.add('hidden');",
+              "            const rows = Object.entries(student.history?.[dateStr]?.entries || {}).filter(([, e]) => e && ['new', 'near', 'review'].includes(e.kind));",
+              "            rows.sort((a, b) => ['new', 'near', 'review'].indexOf(a[1].kind) - ['new', 'near', 'review'].indexOf(b[1].kind) || (a[1].at || 0) - (b[1].at || 0));",
+              "            supervisorEditState.keys = rows.map(([id]) => id);",
+              "            document.getElementById('supervisorEditEntries').innerHTML = rows.length ? rows.map(([id, e], i) => {",
+              "                const grade = getProgramSettings().grades.find(g => g.id === e.grade)?.name || e.grade;",
+              "                const time = Number.isFinite(Number(e.at)) ? new Date(Number(e.at)).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : '—';",
+              "                return `<div class=\"bg-white border border-emerald-200 rounded-xl p-3 flex items-center gap-3\"><div class=\"flex-1\"><p class=\"font-bold text-emerald-950\">${escapeHTML(generalUndoLabel(e))}</p><p class=\"text-emerald-800\">${escapeHTML(grade)} · ${time}</p></div><button type=\"button\" class=\"text-emerald-800 border border-emerald-700 rounded-lg px-3 py-2\" onclick=\"startSupervisorEdit('edit', ${i})\">تعديل</button><button type=\"button\" class=\"text-red-700 border border-red-700 rounded-lg px-3 py-2\" onclick=\"startSupervisorEdit('delete', ${i})\">حذف</button></div>`;",
+              "            }).join('') : '<p class=\"text-emerald-900\">لا تسجيلات لهذا اليوم</p>';",
+              "        }",
+              "        function startSupervisorEdit(action, key) {",
+              "            const entryId = typeof key === 'number' ? supervisorEditState.keys[key] : key;",
+              "            const student = students.find(s => s.id === supervisorEditState.studentId && s.sid === supervisorEditState.sid);",
+              "            const entry = student?.history?.[supervisorEditState.dateStr]?.entries?.[entryId];",
+              "            if (!entry || !['edit', 'delete'].includes(action)) return;",
+              "            Object.assign(supervisorEditState, { action, entryId, before: structuredClone(entry), preview: null });",
+              "            document.getElementById('supervisorEditForm').classList.remove('hidden');",
+              "            document.getElementById('supervisorEditFormTitle').textContent = action === 'delete' ? 'معاينة الحذف' : 'تعديل النهاية والتقدير';",
+              "            document.getElementById('supervisorEditEditFields').classList.toggle('hidden', action === 'delete');",
+              "            if (action === 'edit') {",
+              "                document.getElementById('supervisorEditToSurah').innerHTML = quranMeta.surahs.references.map(ref => `<option value=\"${ref.number}\">${escapeHTML(ref.name)}</option>`).join('');",
+              "                document.getElementById('supervisorEditToSurah').value = entry.spec?.to?.[0] || '';",
+              "                document.getElementById('supervisorEditToAyah').value = entry.spec?.to?.[1] || '';",
+              "                document.getElementById('supervisorEditGrade').innerHTML = getProgramSettings().grades.map(g => `<option value=\"${escapeHTML(g.id)}\">${escapeHTML(g.name)}</option>`).join('');",
+              "                document.getElementById('supervisorEditGrade').value = entry.grade;",
+              "            }",
+              "            previewSupervisorEdit();",
+              "        }",
+              "        function previewSupervisorEdit() {",
+              "            const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);",
+              "            if (!student || !state.action || !state.entryId) return null;",
+              "            const to = state.action === 'edit' ? [Number(document.getElementById('supervisorEditToSurah').value), Number(document.getElementById('supervisorEditToAyah').value)] : null;",
+              "            const grade = state.action === 'edit' ? document.getElementById('supervisorEditGrade').value : null;",
+              "            const built = supervisorEditBuildPatch(student, state.dateStr, state.entryId, state.action, to, grade);",
+              "            state.preview = built.error ? null : built;",
+              "            document.getElementById('supervisorEditError').textContent = built.error || '';",
+              "            document.getElementById('supervisorEditSave').disabled = !!built.error || state.busy;",
+              "            document.getElementById('supervisorEditPreview').innerHTML = built.error ? '' : `<p>نقاط التسجيل: ${built.preview.entryBefore} ← ${built.preview.entryAfter}</p><p>صافي نقاط اليوم: ${built.preview.dayBefore} ← ${built.preview.dayAfter}</p><p>الموضع: ${escapeHTML(built.preview.pointBefore)} ← ${escapeHTML(built.preview.pointAfter)}</p>${built.preview.sameLaterLine ? `<p>${built.preview.sameLaterLine}</p>` : ''}${built.preview.homeprepLine ? `<p>${built.preview.homeprepLine}</p>` : ''}`;",
+              "            return built;",
+              "        }",
+              "        async function saveSupervisorEdit() {",
+              "            const state = supervisorEditState;",
+              "            if (state.busy || !state.action || !state.entryId) return;",
+              "            const built = previewSupervisorEdit(); if (!built || built.error) return;",
+              "            const stale = () => { document.getElementById('supervisorEditError').textContent = 'تغيّرت البيانات؛ أعد فتح التسجيلات'; state.preview = null; };",
+              "            state.busy = true; document.getElementById('supervisorEditSave').disabled = true;",
+              "            try {",
+              "                refreshToday();",
+              "                if (!isGeneralProgram() || document.body?.classList?.contains('teacher-mode') || window.almahraPrograms.getCurrentSeasonId() !== state.seasonId ||",
+              "                    state.dateStr >= todayStr || state.dateStr < getWeekStartDate(todayStr) || !getSchoolDayInfo(state.dateStr).isSchoolDay) { stale(); return; }",
+              "                const season = await window.almahraPrograms.getSeasonFromServer('general', state.seasonId);",
+              "                if (supervisorEditWeekLocked(season, getWeekStartDate(todayStr)) || state.dateStr < season.termStart || state.dateStr > season.termEnd ||",
+              "                    season.calendar?.some(row => state.dateStr >= row.from && state.dateStr <= row.to) || !isWorkingDay(schoolCivilDate(state.dateStr).getDay())) { stale(); return; }",
+              "                const fresh = await window.almahraPrograms.getStudentsFromServer('general', state.seasonId);",
+              "                const student = fresh.find(s => s.id === state.studentId && s.sid === state.sid);",
+              "                const local = students.find(s => s.id === state.studentId && s.sid === state.sid);",
+              "                if (!student || !local || JSON.stringify(student.history?.[state.dateStr]?.entries?.[state.entryId]) !== JSON.stringify(state.before) ||",
+              "                    JSON.stringify(local.history?.[state.dateStr]?.entries?.[state.entryId]) !== JSON.stringify(state.before) ||",
+              "                    JSON.stringify(built.before) !== JSON.stringify(state.before) || window.almahraPrograms.getCurrentSeasonId() !== state.seasonId) { stale(); return; }",
+              "                if (!await commitGeneralStudentPatch(local, built.fields)) return;",
+              "                const date = state.dateStr, id = state.studentId, message = state.action === 'delete' ? 'حُذف التسجيل' : 'عُدّل التسجيل';",
+              "                openSupervisorEditModal(id); if (getSupervisorEditDays(local).some(d => d.date === date)) selectSupervisorEditDay(date);",
+              "                updateAllUIs(); showToast(message, 'success');",
+              "            } catch (error) { stale(); }",
+              "            finally { state.busy = false; document.getElementById('supervisorEditSave').disabled = false; }",
+              "        }",
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/batch-12-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "db18ee29ab49f4648be1b261d5f844598fbd815d625583411d641db5714fc160",
+        "sha256": "f5366613c08ec1062270a3d3a75880f8f3be4702348ace3eceda20de3c09f7e4",
+        "hunks": [
+          {
+            "oldLine": 27,
+            "newLine": 27,
+            "before": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ],
+            "after": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 41,
+            "newLine": 41,
+            "before": [
+              "        && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file));"
+            ],
+            "after": [
+              "        && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/helpers/near-surah-audit.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "e575671d0bc1e7515e6ab587ffde3d566d844a731552108bc34689595abbcb62",
+        "sha256": "4c27c541be452170c085358241466734440a8933c3f48ab333d22feab935bf33",
+        "hunks": [
+          {
+            "oldLine": 7,
+            "newLine": 7,
+            "before": [],
+            "after": [
+              "    text = require('./supervisor-edit-audit.cjs').beforeSupervisorEdit(text, file);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/journey-fixes-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "c595fdb471fc720e3afa47ad6288451e8c2d5a50c1dd144a8fda53f2c7f90549",
+        "sha256": "511740c9f19b12a8caa573539c34cdf9232aea0db01235fc06ef3be376141944",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 69,
+            "newLine": 69,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 71,
+            "newLine": 71,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-last-week-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "a1c0c556dffe6ed71b1177be4cc989ccfb7f95fd66ad4121c75fa440e38f0684",
+        "sha256": "00e8c70ee6b982dd2a8aea3d0450a0ff55c2c543b28898ca38ab1411d37f46a3",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-lines-x3-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "9e7ce529bb88e2a79674f8c8fcc3e2abf47062df3f7b3ba693d3689d2eb80182",
+        "sha256": "2d8c70103991e70d91a41ba4b04d69e3da9aa7df7bf51642be3576f38b2522aa",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 51,
+            "newLine": 51,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 53,
+            "newLine": 53,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "550231527ab79ff5b7d1d570e588992309d4f7e765e8f12e99c5b94cb438023a",
+        "sha256": "4b12063350dd32c81e5b70d5484d003425cccef1dae0d48a3885719cce557871",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p2-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "55a2cdc5a0f50d5324c5236b89bfebb69fb382dde54c8fde295c799af021dc28",
+        "sha256": "3a878bd8b5cb1eb61905a3593acf98ccd9047639eec9bb4f916fc13ffbc3789a",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p3-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "66be42ccdac333a56238a8b737f9b09db6094ba95fbcca3f3c5df48887d44c58",
+        "sha256": "52269679050ada774daf6d5d4675fccc7cdd122e12d410dfb05ea8d3cb1a4eea",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p4-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "35c78d10acd3c8a6f3253df8ab82500324022340f95936b6d2306d2a42454dd5",
+        "sha256": "4dc5069e2553a7f544d7ab62600c0d88424ebc0d9a06991ef37b87bc52f21da2",
+        "hunks": [
+          {
+            "oldLine": 27,
+            "newLine": 27,
+            "before": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-owner-auto-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "9a2e840fb75578fd191c016c980e21517f01a189dfff820ca4bf0cb46b69ca08",
+        "sha256": "b1138ad26cce852b607f3c76ff6dc3b1b3d9d2e3cdeb5fb45189a466455f4f46",
+        "hunks": [
+          {
+            "oldLine": 326,
+            "newLine": 326,
+            "before": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ],
+            "after": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-rising-star-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "6b0380016489799981ec587ca354fd0d99e5876da630c45e116ea1c7d29da242",
+        "sha256": "3b9875d9cb6177d33776f40769c76b2b09afb2a9ead0d0602e52044ec2a53dda",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 74,
+            "newLine": 74,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-tv-points-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "4a1236d88396a1bbe5675834bf5c631881acc5cbb4e9052ac5703daaa654820e",
+        "sha256": "b0dfc2d8fa7cad8e30ff1b50e9149234b15dcf68db6ea9579598b7d58a824900",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 55,
+            "newLine": 55,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 57,
+            "newLine": 57,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/near-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "b6164bb19634256212f8cf1e5b389d80d62de930fe06ac94fc062d6d859a3148",
+        "sha256": "44685e2857b3e1cbb40ffd6d0679cebf64c54f39b42c2d46db74c1bab1fc0fe9",
+        "hunks": [
+          {
+            "oldLine": 35,
+            "newLine": 35,
+            "before": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ],
+            "after": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 48,
+            "newLine": 48,
+            "before": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file));"
+            ],
+            "after": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/near-surah-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "b0e29929bad91c25f05b977f2db8a63b953c1e0fc3c1d7c11650a2fbec8c35e0",
+        "sha256": "d04a34edefc9a2c57738338906a7cc51a24f64a248501ccad1af3ae2121e2a73",
+        "hunks": [
+          {
+            "oldLine": 601,
+            "newLine": 601,
+            "before": [
+              "const current = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\\r\\n', '\\n');"
+            ],
+            "after": [
+              "const current = file => require('./helpers/supervisor-edit-audit.cjs').beforeSupervisorEdit(fs.readFileSync(path.join(root, file), 'utf8'), file).replaceAll('\\r\\n', '\\n');"
+            ]
+          },
+          {
+            "oldLine": 626,
+            "newLine": 626,
+            "before": [
+              "    const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));"
+            ],
+            "after": [
+              "    const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)",
+              "        && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 635,
+            "newLine": 636,
+            "before": [
+              "    const added = all.filter(file => !existsAtBase(file));"
+            ],
+            "after": [
+              "    const added = all.filter(file => !existsAtBase(file) && !audit.supervisorEdit.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/students-page-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "e2bb842eeadf5233b9d33a7e95f724b43428e43a7021326597d3fb5562f62282",
+        "sha256": "28c4ac14e197d5946b959875611487ecb6b0768cb778244c873f53ff5b505fe7",
+        "hunks": [
+          {
+            "oldLine": 145,
+            "newLine": 145,
+            "before": [
+              "test('four card states distinguish recitation from attendance; cards have only entry and attendance actions', () => {"
+            ],
+            "after": [
+              "test('four card states distinguish recitation from attendance; category 40 adds supervisor records action', () => {",
+              "    assert.ok(require('./rules/design-expectation-audit.json').categories['40']);"
+            ]
+          },
+          {
+            "oldLine": 150,
+            "newLine": 151,
+            "before": [
+              "        assert.equal((card.match(/<button\\b/g) || []).length, 2);",
+              "        assert.match(card, /إدخال إنجاز/); assert.match(card, /الحضور/);"
+            ],
+            "after": [
+              "        assert.equal((card.match(/<button\\b/g) || []).length, 3);",
+              "        assert.match(card, /إدخال إنجاز/); assert.match(card, /الحضور/); assert.match(card, /التسجيلات/);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/surah-search-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "25a6524566e71d9669f7de86eb3555942c2458618539733dfc7087bc276cb3c3",
+        "sha256": "efd67168b7635aac396dda89e1b54d7dcc81152de07f0778f5a853f9f5385952",
+        "hunks": [
+          {
+            "oldLine": 120,
+            "newLine": 120,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 122,
+            "newLine": 122,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-r3-home-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "778a055dd839075d27dc2a4f375557d81ae949fa29893289509b472926169ee8",
+        "sha256": "8361ad6a892cb219045fd33b1015fdd31a1800b7125c3034166ad3f66c82df89",
+        "hunks": [
+          {
+            "oldLine": 131,
+            "newLine": 131,
+            "before": [
+              "        assert.equal(sha(r.html[s]), ADMIN_REF[s], `المشرف تغيّر: ${s} (طوله الآن ${r.html[s].length})`);"
+            ],
+            "after": [
+              "        // الفئة 40 أضافت زر التسجيلات إلى بطاقات المشرف فقط؛ تبقى بقية الصفحة ببصمتها السابقة.",
+              "        const htmlBefore40 = s === '#page-students' && require('./rules/design-expectation-audit.json').categories['40']",
+              "            ? r.html[s].replace(/<button type=\"button\" class=\"gs-attendance gs-supervisor-edit\" onclick=\"openSupervisorEditModal\\(\\d+\\)\">التسجيلات<\\/button>/g, '') : r.html[s];",
+              "        assert.equal(sha(htmlBefore40), ADMIN_REF[s], `المشرف تغيّر: ${s} (طوله الآن ${r.html[s].length})`);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-ui-audit-local.test.cjs",
+        "category": 40,
+        "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+        "beforeSha256": "5a8c5cd840810237407677cba64ee91711c0fc11bc091dc3306a0f9a0ae9ea62",
+        "sha256": "ff28d7fd592f567940020eec1fb54ce2bdb6be052959e59477ed4bb32fa2fe06",
+        "hunks": [
+          {
+            "oldLine": 33,
+            "newLine": 33,
+            "before": [],
+            "after": [
+              "const added40 = () => require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.map(r => r.file);"
+            ]
+          },
+          {
+            "oldLine": 53,
+            "newLine": 54,
+            "before": [
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 57,
+            "newLine": 58,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ]
+          },
+          {
+            "oldLine": 136,
+            "newLine": 137,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ]
+          },
+          {
+            "oldLine": 168,
+            "newLine": 169,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ]
+          },
+          {
+            "oldLine": 290,
+            "newLine": 291,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 292,
+            "newLine": 293,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file) && !added38().includes(file) && !added39().includes(file)), 'category 29 added inventory');"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file) && !added38().includes(file) && !added39().includes(file) && !added40().includes(file)), 'category 29 added inventory');"
+            ]
+          },
+          {
+            "oldLine": 308,
+            "newLine": 309,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 310,
+            "newLine": 311,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 326,
+            "newLine": 327,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 328,
+            "newLine": 329,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 344,
+            "newLine": 345,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 346,
+            "newLine": 347,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 362,
+            "newLine": 363,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 364,
+            "newLine": 365,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 381,
+            "newLine": 382,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 383,
+            "newLine": 384,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 400,
+            "newLine": 401,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 402,
+            "newLine": 403,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 420,
+            "newLine": 421,
+            "before": [
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 422,
+            "newLine": 423,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file) && !added38().includes(file) && !added39().includes(file)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file) && !added38().includes(file) && !added39().includes(file) && !added40().includes(file)));"
+            ]
+          }
+        ]
+      }
+    ],
+    "reverseChain": [
+      "supervisorEdit",
+      "nearSurah",
+      "near",
+      "batch12",
+      "tvKnightsReveal",
+      "teacherDraft",
+      "teacherLoginWait",
+      "parentMessageText",
+      "weekMessagesLastSchoolWeek",
+      "teacherToastColor",
+      "tvIshaIqama",
+      "teacherOffline",
+      "teacherAccountsR4"
+    ],
+    "addedFiles": [
+      {
+        "file": "tests/helpers/supervisor-edit-audit.cjs",
+        "sha256": "1486c74f7e8c779e202721c9607b5f1881ab021437b5dfcf679ffc76520d295c"
+      },
+      {
+        "file": "tests/rules/supervisor-edit.test.js",
+        "sha256": "c861828b3a0b33a6d67dbdc9087b4c72384d25666e396e99b00dfab3c1597a19"
+      },
+      {
+        "file": "tests/supervisor-edit-audit-local.test.cjs",
+        "sha256": "f0c0ebf475c17d456dc53ab3513827ba680b416765a72d539b316b60c929471b"
+      },
+      {
+        "file": "tests/supervisor-edit-local.test.cjs",
+        "sha256": "1147ff10baed5075e304fd94beb07ee468e2d146413cbccb605002b36a6be225"
       }
     ]
   }
