@@ -285,3 +285,14 @@ test('ت26 هامش سفلي فعلي في مساحة تمرير النافذة 
     assert.match(css, /padding-bottom\s*:\s*(?:32px|2rem)\s*;/);
     assert.match(block, /id="supervisorEditForm"/);
 });
+
+test('ت27 فتح الحذف والتعديل يمرر منطقة التسجيلات إلى آخرها فوراً', () => {
+    for (const action of ['delete', 'edit']) {
+        const h = setup(); h.open(); h.select(SUN);
+        const scroll = h.element('supervisorEditScroll');
+        h.ctx.document.querySelector = selector => selector === '#supervisorEditModal .supervisor-edit-scroll' ? scroll : null;
+        scroll.scrollHeight = 900; scroll.scrollTop = 0;
+        h.start(action);
+        assert.equal(scroll.scrollTop, 900, action);
+    }
+});

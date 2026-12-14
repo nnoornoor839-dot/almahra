@@ -13078,6 +13078,8 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 document.getElementById('supervisorEditGrade').value = entry.grade;
             }
             previewSupervisorEdit();
+            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');
+            if (scroll) scroll.scrollTop = scroll.scrollHeight;
         }
         function previewSupervisorEdit() {
             const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);

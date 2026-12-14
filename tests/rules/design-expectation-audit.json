@@ -54112,7 +54112,7 @@
         "category": 40,
         "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
         "beforeSha256": "c9000dd5e8f2f9cc33760e723a6b4f63bf6786b7aec4a4418880cbe56977e7a7",
-        "sha256": "1c6b7104b841573b1159ac8280c67f44603ee35a4b2241c36f3cd055cb645ed3",
+        "sha256": "e7d9b3f022a57b2957bedd5dc0b90c8297a536f538be2c5726c5fb56820108c6",
         "hunks": [
           {
             "oldLine": 24,
@@ -54345,6 +54345,8 @@
               "                document.getElementById('supervisorEditGrade').value = entry.grade;",
               "            }",
               "            previewSupervisorEdit();",
+              "            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');",
+              "            if (scroll) scroll.scrollTop = scroll.scrollHeight;",
               "        }",
               "        function previewSupervisorEdit() {",
               "            const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);",
@@ -55116,7 +55118,7 @@
       },
       {
         "file": "tests/supervisor-edit-local.test.cjs",
-        "sha256": "3a17865ef363e6d3845d54c77d6fa7b819b56c6ae8f73a0d26030d53cf653399"
+        "sha256": "97e742b341fe6be2ff6cb5bfac6b063c1e70724c6ef9d3ba05510c28b564a915"
       }
     ]
   }
