@@ -21,6 +21,13 @@
     </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap');
+        #supervisorEditEditFields .supervisor-edit-field:focus {
+            border-width: 2px;
+            border-color: #047857;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, .18);
+            outline: none;
+        }
+        #supervisorEditModal .supervisor-edit-scroll { padding-bottom: 32px; }
         body { font-family: 'Cairo', sans-serif; background-color: #f1f5f9; padding-bottom: 100px; overflow-x: hidden; scroll-behavior: smooth; }
 
         /* حماية: إخفاء البرنامج قبل التحقق من تسجيل الدخول */
@@ -3163,15 +3170,15 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 <div class="flex-1"><h3 class="text-2xl font-black"><i class="fas fa-list-check ml-2"></i>التسجيلات</h3><p id="supervisorEditName" class="font-bold"></p></div>
                 <button type="button" onclick="closeSupervisorEditModal()" class="text-white text-3xl" aria-label="إغلاق"><i class="fas fa-times-circle"></i></button>
             </div>
-            <div class="p-5 overflow-y-auto space-y-5 bg-emerald-50">
-                <section><h4 class="text-lg font-black text-emerald-900 mb-2">الأيام</h4><div id="supervisorEditDays" class="flex flex-wrap gap-2"></div></section>
+            <div class="supervisor-edit-scroll p-5 overflow-y-auto space-y-5 bg-emerald-50">
+                <section><h4 class="text-lg font-black text-emerald-900 mb-2">الأيام</h4><p id="supervisorEditDayHint" class="hidden text-sm text-emerald-700 mb-2">اختاري يوماً لعرض تسجيلاته</p><div id="supervisorEditDays" class="flex flex-wrap gap-2"></div></section>
                 <section><h4 id="supervisorEditEntriesTitle" class="hidden text-lg font-black text-emerald-900 mb-2"></h4><div id="supervisorEditEntries" class="space-y-2"></div></section>
                 <section id="supervisorEditForm" class="hidden bg-white rounded-xl p-4 space-y-3">
                     <h4 id="supervisorEditFormTitle" class="text-lg font-black text-emerald-900"></h4>
                     <div id="supervisorEditEditFields" class="grid grid-cols-3 gap-3">
-                        <label class="font-bold text-emerald-900">سورة النهاية<select id="supervisorEditToSurah" onchange="previewSupervisorEdit()" class="block w-full border border-emerald-700 rounded-lg p-2"></select></label>
-                        <label class="font-bold text-emerald-900">آية النهاية<input id="supervisorEditToAyah" type="number" min="1" oninput="previewSupervisorEdit()" class="block w-full border border-emerald-700 focus:border-emerald-700 focus:ring-emerald-700 focus:outline-none rounded-lg p-2"></label>
-                        <label class="font-bold text-emerald-900">التقدير<select id="supervisorEditGrade" onchange="previewSupervisorEdit()" class="block w-full border border-emerald-700 rounded-lg p-2"></select></label>
+                        <label class="font-bold text-emerald-900">سورة النهاية<select id="supervisorEditToSurah" onchange="previewSupervisorEdit()" class="supervisor-edit-field block w-full border border-emerald-700 rounded-lg p-2"></select></label>
+                        <label class="font-bold text-emerald-900">آية النهاية<input id="supervisorEditToAyah" type="number" min="1" oninput="previewSupervisorEdit()" class="supervisor-edit-field block w-full border border-emerald-700 focus:border-emerald-700 focus:ring-emerald-700 focus:outline-none rounded-lg p-2"></label>
+                        <label class="font-bold text-emerald-900">التقدير<select id="supervisorEditGrade" onchange="previewSupervisorEdit()" class="supervisor-edit-field block w-full border border-emerald-700 rounded-lg p-2"></select></label>
                     </div>
                     <p id="supervisorEditError" class="text-red-700 font-bold" role="alert"></p>
                     <div id="supervisorEditPreview" class="bg-[#fff9e6] border border-[#c9b14b] rounded-xl p-3 text-emerald-950 leading-8"></div>
@@ -12916,6 +12923,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
         }
         function renderSupervisorEditDays(student) {
             const days = getSupervisorEditDays(student);
+            document.getElementById('supervisorEditDayHint').classList.toggle('hidden', !days.length || !!supervisorEditState.dateStr);
             document.getElementById('supervisorEditDays').innerHTML = days.length ? days.map(({ date, count }) => {
                 const selected = date === supervisorEditState.dateStr;
                 return `<button type="button" class="border border-emerald-700 rounded-xl ${selected ? 'bg-emerald-700 text-white' : 'bg-white text-emerald-900'} px-4 py-2 font-bold" onclick="selectSupervisorEditDay('${date}')">${supervisorEditDayLabel(date)} · التسجيلات: ${count.toLocaleString('ar-SA-u-nu-latn')}</button>`;
@@ -12949,7 +12957,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                     !end.every(Number.isInteger) || !generalValidPoint({ surah: end[0], ayah: end[1] })) return { error: 'نهاية المدى غير صالحة' };
                 if (isFurther(from[0], from[1], end[0], end[1], dir)) {
                     const surah = quranMeta.surahs.references.find(ref => ref.number === from[0])?.name.replace(/^سُورَةُ |^سورة /, '').normalize('NFD').replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g, '') || from[0];
-                    return { error: `النهاية قبل البداية (البداية: ${surah} ${from[1]})` };
+                    return { error: `آية النهاية يجب أن تكون بعد البداية في ترتيب الحفظ (البداية: ${surah} ${from[1]})` };
                 }
                 if (!settings.grades.some(g => g.id === grade)) return { error: 'اختر تقديراً صالحاً' };
                 if (before.kind === 'near' && (entryId !== 'near' || from[0] !== end[0] || before.rep !== 1 || window.almahraPrograms?.getSettings()?.features?.near !== true)) return { error: 'القريب في سورة واحدة فقط' };

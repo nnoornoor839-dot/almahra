@@ -134,7 +134,7 @@ test('ت9 قريب عابر للسورة أو مراجعة فوق الموضع �
     for (const [id, entry, to, message] of [
         ['near', recording('near', [66, 1], [66, 3]), [65, 1], 'القريب في سورة واحدة فقط'],
         ['first', recording('review', [114, 1], [114, 3]), [113, 1], 'المراجعة تتعدّى موضع الحفظ في ذلك اليوم'],
-        ['first', recording('new', [66, 5], [66, 6]), [66, 3], 'النهاية قبل البداية (البداية: التحريم 5)']
+        ['first', recording('new', [66, 5], [66, 6]), [66, 3], 'آية النهاية يجب أن تكون بعد البداية في ترتيب الحفظ (البداية: التحريم 5)']
     ]) {
         const h = setup(fixture({ [id]: entry })); h.state.settings.features.near = true;
         h.open(); h.select(SUN); h.start('edit', id);
@@ -245,4 +245,43 @@ test('ت22 هوية النموذج: تركيز أخضر ومعاينة واحد�
     assert.match(block, /id="supervisorEditPreview"[^>]*bg-\[#fff9e6\][^>]*border-\[#c9b14b\]/);
     assert.doesNotMatch(block, /amber|#f59e0b/);
     assert.match(html.slice(html.indexOf('id="supervisorEditModal"') - 70, html.indexOf('id="supervisorEditModal"')), /نافذة التسجيلات/);
+});
+
+test('ت23 إرشاد اختيار اليوم يظهر قبل الاختيار ويختفي بعده وعند خلو الأيام', () => {
+    const h = setup(); h.open();
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    assert.match(block, /id="supervisorEditDayHint"[^>]*>اختاري يوماً لعرض تسجيلاته<\/p>/);
+    const hint = h.element('supervisorEditDayHint');
+    assert.equal(hint.classList.contains('hidden'), false);
+    h.select(SUN);
+    assert.equal(hint.classList.contains('hidden'), true);
+    const empty = setup(fixture({}, { history: { [SUN]: { entries: {} }, [MON]: { entries: {} } } }));
+    empty.open();
+    assert.equal(empty.element('supervisorEditDayHint').classList.contains('hidden'), true);
+});
+
+test('ت24 رسالة اتجاه الحفظ الجديدة حرفياً', () => {
+    const h = setup(fixture({ first: recording('new', [66, 5], [66, 6]) }));
+    assert.equal(h.build('edit', [66, 3], 'good').error,
+        'آية النهاية يجب أن تكون بعد البداية في ترتيب الحفظ (البداية: التحريم 5)');
+});
+
+test('ت25 حقول التعديل الثلاثة لها قاعدة تركيز فعلية بإطار أخضر أسمك', () => {
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    for (const id of ['supervisorEditToSurah', 'supervisorEditToAyah', 'supervisorEditGrade'])
+        assert.match(block, new RegExp(`id="${id}"[^>]*class="[^"]*supervisor-edit-field`));
+    const css = html.match(/#supervisorEditEditFields \.supervisor-edit-field:focus\s*\{([^}]*)\}/)?.[1];
+    assert.ok(css, 'قاعدة التركيز ضمن CSS الصفحة');
+    assert.match(css, /border(?:-width)?\s*:\s*2px\s*;/);
+    assert.match(css, /border-color\s*:\s*#(?:047857|059669|10b981)\s*;/i);
+    assert.match(css, /outline\s*:\s*none\s*;/);
+});
+
+test('ت26 هامش سفلي فعلي في مساحة تمرير النافذة لكل حالات النموذج', () => {
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    assert.match(block, /class="[^"]*supervisor-edit-scroll[^"]*overflow-y-auto/);
+    const css = html.match(/#supervisorEditModal \.supervisor-edit-scroll\s*\{([^}]*)\}/)?.[1];
+    assert.ok(css, 'قاعدة هامش النافذة ضمن CSS الصفحة');
+    assert.match(css, /padding-bottom\s*:\s*(?:32px|2rem)\s*;/);
+    assert.match(block, /id="supervisorEditForm"/);
 });
