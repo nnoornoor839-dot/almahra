@@ -54112,7 +54112,7 @@
         "category": 40,
         "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
         "beforeSha256": "c9000dd5e8f2f9cc33760e723a6b4f63bf6786b7aec4a4418880cbe56977e7a7",
-        "sha256": "b0ed7b69160d30ee6cc9228f6bc03964b83b8de02377d8dbd37c4f3027bb78bd",
+        "sha256": "99751724c92e943dc14ed422fa93de3f6bf9d3dae1683a758dccbb97085df185",
         "hunks": [
           {
             "oldLine": 24,
@@ -54443,6 +54443,20 @@
               "                + (window.almahraPrograms?.getSettings()?.features?.near === true ? group('near', 'القريب') : '') + group('review', 'المراجعة')",
               "                + (criterion ? `<div id=\"supervisorEditHomeprepSection\" class=\"space-y-2\"><h5 class=\"font-black text-emerald-900\">التحضير المنزلي</h5><p class=\"text-emerald-800\">${prep > 0 ? `محتسب (<bdi dir=\"ltr\">+${number(prep)}</bdi>)` : 'غير محتسب'}</p><button type=\"button\" class=\"border border-emerald-700 text-emerald-900 rounded-lg px-4 py-2 font-bold\" onclick=\"startSupervisorEditHomeprep()\">${prep > 0 ? 'إلغاء التحضير' : 'احتساب التحضير'}</button></div>` : '');",
               "        }",
+              "        function revealSupervisorEditForm() {",
+              "            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');",
+              "            const form = document.getElementById('supervisorEditForm');",
+              "            if (!scroll?.getBoundingClientRect || !form?.getBoundingClientRect) return;",
+              "            const viewport = scroll.getBoundingClientRect(), opened = form.getBoundingClientRect();",
+              "            const margin = 16;",
+              "            if (opened.height + 2 * margin > viewport.height) {",
+              "                scroll.scrollTop += opened.top - viewport.top;",
+              "            } else if (opened.top < viewport.top + margin) {",
+              "                scroll.scrollTop += opened.top - viewport.top - margin;",
+              "            } else if (opened.bottom > viewport.bottom - margin) {",
+              "                scroll.scrollTop += opened.bottom - viewport.bottom + margin;",
+              "            }",
+              "        }",
               "        function startSupervisorEditHomeprep() {",
               "            const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);",
               "            if (state.stale || !student || !state.dateStr || !supervisorEditHomeprepCriterion()) return;",
@@ -54457,8 +54471,7 @@
               "            const save = document.getElementById('supervisorEditSave');",
               "            save.textContent = 'تأكيد'; save.classList.remove('bg-red-700'); save.classList.add('bg-emerald-700');",
               "            previewSupervisorEdit();",
-              "            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');",
-              "            if (scroll) scroll.scrollTop = scroll.scrollHeight;",
+              "            revealSupervisorEditForm();",
               "        }",
               "        function startSupervisorFrontierFix() {",
               "            const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);",
@@ -54481,8 +54494,7 @@
               "            const save = document.getElementById('supervisorEditSave');",
               "            save.textContent = 'حفظ الموضع'; save.classList.remove('bg-red-700'); save.classList.add('bg-emerald-700');",
               "            previewSupervisorEdit();",
-              "            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');",
-              "            if (scroll) scroll.scrollTop = scroll.scrollHeight;",
+              "            revealSupervisorEditForm();",
               "        }",
               "        function updateSupervisorFrontierAyah() {",
               "            const surah = document.getElementById('supervisorEditFrontierSurah'), ayah = document.getElementById('supervisorEditFrontierAyah');",
@@ -54520,8 +54532,7 @@
               "                document.getElementById('supervisorEditGrade').value = entry.grade;",
               "            }",
               "            previewSupervisorEdit();",
-              "            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');",
-              "            if (scroll) scroll.scrollTop = scroll.scrollHeight;",
+              "            revealSupervisorEditForm();",
               "        }",
               "        function previewSupervisorEdit() {",
               "            const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);",
@@ -54617,7 +54628,7 @@
           },
           {
             "oldLine": 13720,
-            "newLine": 14153,
+            "newLine": 14164,
             "before": [
               "            if (!none && !generalValidPoint({ surah, ayah })) {",
               "                showToast('اختر موضعاً صحيحاً داخل المصحف', 'error'); return;",
@@ -54635,7 +54646,7 @@
           },
           {
             "oldLine": 13730,
-            "newLine": 14161,
+            "newLine": 14172,
             "before": [
               "            const fields = Object.assign(pinBaseFields(current), { frontierFix: { surah, ayah, at: Date.now(), by, prev } });"
             ],
@@ -55380,7 +55391,7 @@
       },
       {
         "file": "tests/supervisor-edit-local.test.cjs",
-        "sha256": "d78d4f3d2e26ab9a57bd8a933895974bb87ff559940b831efebf70a157d40312"
+        "sha256": "fb04591f6ccb75bebfeda2456e20c54e7fbf041332300541dbb016c8dfd9c43b"
       }
     ]
   }

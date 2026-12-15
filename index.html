@@ -13146,6 +13146,20 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 + (window.almahraPrograms?.getSettings()?.features?.near === true ? group('near', 'القريب') : '') + group('review', 'المراجعة')
                 + (criterion ? `<div id="supervisorEditHomeprepSection" class="space-y-2"><h5 class="font-black text-emerald-900">التحضير المنزلي</h5><p class="text-emerald-800">${prep > 0 ? `محتسب (<bdi dir="ltr">+${number(prep)}</bdi>)` : 'غير محتسب'}</p><button type="button" class="border border-emerald-700 text-emerald-900 rounded-lg px-4 py-2 font-bold" onclick="startSupervisorEditHomeprep()">${prep > 0 ? 'إلغاء التحضير' : 'احتساب التحضير'}</button></div>` : '');
         }
+        function revealSupervisorEditForm() {
+            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');
+            const form = document.getElementById('supervisorEditForm');
+            if (!scroll?.getBoundingClientRect || !form?.getBoundingClientRect) return;
+            const viewport = scroll.getBoundingClientRect(), opened = form.getBoundingClientRect();
+            const margin = 16;
+            if (opened.height + 2 * margin > viewport.height) {
+                scroll.scrollTop += opened.top - viewport.top;
+            } else if (opened.top < viewport.top + margin) {
+                scroll.scrollTop += opened.top - viewport.top - margin;
+            } else if (opened.bottom > viewport.bottom - margin) {
+                scroll.scrollTop += opened.bottom - viewport.bottom + margin;
+            }
+        }
         function startSupervisorEditHomeprep() {
             const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);
             if (state.stale || !student || !state.dateStr || !supervisorEditHomeprepCriterion()) return;
@@ -13160,8 +13174,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const save = document.getElementById('supervisorEditSave');
             save.textContent = 'تأكيد'; save.classList.remove('bg-red-700'); save.classList.add('bg-emerald-700');
             previewSupervisorEdit();
-            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');
-            if (scroll) scroll.scrollTop = scroll.scrollHeight;
+            revealSupervisorEditForm();
         }
         function startSupervisorFrontierFix() {
             const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);
@@ -13184,8 +13197,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
             const save = document.getElementById('supervisorEditSave');
             save.textContent = 'حفظ الموضع'; save.classList.remove('bg-red-700'); save.classList.add('bg-emerald-700');
             previewSupervisorEdit();
-            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');
-            if (scroll) scroll.scrollTop = scroll.scrollHeight;
+            revealSupervisorEditForm();
         }
         function updateSupervisorFrontierAyah() {
             const surah = document.getElementById('supervisorEditFrontierSurah'), ayah = document.getElementById('supervisorEditFrontierAyah');
@@ -13223,8 +13235,7 @@ body.program-general #toastMessage.bg-emerald-600 > i::before { content:'\f058';
                 document.getElementById('supervisorEditGrade').value = entry.grade;
             }
             previewSupervisorEdit();
-            const scroll = document.querySelector('#supervisorEditModal .supervisor-edit-scroll');
-            if (scroll) scroll.scrollTop = scroll.scrollHeight;
+            revealSupervisorEditForm();
         }
         function previewSupervisorEdit() {
             const state = supervisorEditState, student = students.find(s => s.id === state.studentId && s.sid === state.sid);

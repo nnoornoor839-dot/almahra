@@ -38,7 +38,7 @@ function setup(s = fixture()) {
     h.install('supervisorEditDayLabel', 'renderSupervisorEditDays', 'supervisorEditWeekLocked', 'getSupervisorEditDays',
         'supervisorEditHomeprepValue', 'supervisorEditHomeprepMissingMessage', 'supervisorEditHomeprepCriterion', 'supervisorEditBuildHomeprepPatch', 'supervisorEditBuildPatch',
         'openSupervisorEditModal', 'closeSupervisorEditModal', 'cancelSupervisorEditForm', 'selectSupervisorEditDay',
-        'startSupervisorEditHomeprep', 'startSupervisorFrontierFix', 'updateSupervisorFrontierAyah',
+        'revealSupervisorEditForm', 'startSupervisorEditHomeprep', 'startSupervisorFrontierFix', 'updateSupervisorFrontierAyah',
         'startSupervisorEdit', 'previewSupervisorEdit', 'saveSupervisorEdit');
     h.build = (action = 'delete', to = null, grade = null, id = 'first', date = SUN) => {
         h.ctx.input = { action, to, grade, id, date };
@@ -481,13 +481,28 @@ test('ت26 هامش سفلي فعلي في مساحة تمرير النافذة 
     assert.match(block, /id="supervisorEditForm"/);
 });
 
-test('ت27 فتح الحذف والتعديل يمرر منطقة التسجيلات إلى آخرها فوراً', () => {
-    for (const action of ['delete', 'edit']) {
-        const h = setup(); h.open(); h.select(SUN);
-        const scroll = h.element('supervisorEditScroll');
+test('ت27 يظهر النموذج المفتوح كاملاً في مساحة التمرير فوراً', () => {
+    const entries = { first: first(), middle: recording('near', [113, 1], [113, 5], 'good', 202),
+        last: recording('review', [112, 1], [112, 4], 'good', 303) };
+    for (const [action, id, top, height] of [
+        ['edit', 'first', 380, 330], ['delete', 'middle', 570, 250],
+        ['homeprep', null, 790, 230], ['frontier', null, 980, 300]
+    ]) {
+        const h = setup(fixture(entries));
+        h.state.settings.features.near = true;
+        h.state.settings.criteria.push({ id: 'homeprep', name: 'التحضير المنزلي', points: 10, enabled: true });
+        h.open(); h.select(SUN);
+        const scroll = h.element('supervisorEditScroll'), form = h.element('supervisorEditForm');
         h.ctx.document.querySelector = selector => selector === '#supervisorEditModal .supervisor-edit-scroll' ? scroll : null;
-        scroll.scrollHeight = 900; scroll.scrollTop = 0;
-        h.start(action);
-        assert.equal(scroll.scrollTop, 900, action);
+        scroll.scrollHeight = 1500; scroll.clientHeight = 600; scroll.scrollTop = 0;
+        scroll.getBoundingClientRect = () => ({ top: 100, bottom: 700, height: 600 });
+        form.getBoundingClientRect = () => ({ top: 100 + top - scroll.scrollTop,
+            bottom: 100 + top + height - scroll.scrollTop, height });
+        if (action === 'homeprep') h.run('startSupervisorEditHomeprep()');
+        else if (action === 'frontier') h.run('startSupervisorFrontierFix()');
+        else h.start(action, id);
+        const visible = scroll.getBoundingClientRect(), opened = form.getBoundingClientRect();
+        assert.ok(opened.top >= visible.top + 16, `${action}: أعلى النموذج ${opened.top}`);
+        assert.ok(opened.bottom <= visible.bottom - 16, `${action}: أسفل النموذج ${opened.bottom}`);
     }
 });
