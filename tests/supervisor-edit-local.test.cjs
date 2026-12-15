@@ -455,6 +455,46 @@ test('ت44 معاينة حذف أقدم من تصحيح الموضع تعرض ت
     assert.doesNotMatch(preview, /الموضع: [^<]* ← [^<]*/);
 });
 
+test('ت45 سهم قائمة السورة داخل حقلها وأعلى نموذج الموضع 16 بكسل، في النافذة وحدها', () => {
+    const rules = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].flatMap(m => [...m[1].replace(/\/\*[\s\S]*?\*\//g, '')
+        .matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(r => ({ selector: r[1].trim().replace(/\s+/g, ' '), body: r[2] })));
+    const prop = (body, name) => body.match(new RegExp(`(?:^|[;\\s])${name}\\s*:\\s*([^;]+)`))?.[1].trim();
+    const inModal = selector => selector.split(',').every(s => /^\s*#supervisorEdit(?:Modal|FrontierFields)\b/.test(s));
+    const toggle = rules.filter(r => inModal(r.selector) && /\.sp-toggle\s*$/.test(r.selector)).map(r => r.body).join(';');
+    assert.ok(toggle, 'قاعدة سهم قائمة السورة في النافذة غائبة');
+    assert.equal(prop(toggle, 'position'), 'absolute');
+    assert.match(prop(toggle, 'inset-inline-end') || prop(toggle, 'left') || '', /^0(?:px)?$/);
+    assert.match(prop(toggle, 'top') || '', /^0(?:px)?$/);
+    assert.ok(/^0(?:px)?$/.test(prop(toggle, 'bottom') || '') || prop(toggle, 'height') === '100%', 'السهم بارتفاع الحقل كله');
+    assert.match(prop(toggle, 'border') || '', /^(?:0|none)/);
+    assert.match(prop(toggle, 'background') || prop(toggle, 'background-color') || '', /^transparent\b/);
+    const width = Number(prop(toggle, 'width')?.match(/^(\d+)px$/)?.[1]);
+    assert.ok(width > 0, 'عرض السهم بالبكسل');
+    const search = rules.filter(r => inModal(r.selector) && /\.sp-search\s*$/.test(r.selector)).map(r => r.body).join(';');
+    const pad = Number((prop(search, 'padding-inline-end') || prop(search, 'padding-left') || '').match(/^(\d+)px$/)?.[1]);
+    assert.ok(pad >= width, `نص الحقل لا يقع تحت السهم: حشو ${pad} وعرض السهم ${width}`);
+    // لوحة الإعدادات ونموذج الإدخال: قواعد sp-toggle خارج النافذة كما هي، وقائمتاهما خارج النافذة.
+    const outside = rules.filter(r => /\.sp-toggle\b/.test(r.selector) && !inModal(r.selector)).map(r => r.selector + '{' + r.body.trim() + '}');
+    assert.deepEqual(outside, [
+        'body.teacher-mode #generalQuickSection .sp-wrap > .sp-toggle{position:absolute; inset-inline-end:0; top:0; width:44px; height:48px; border:0; background:transparent; color:var(--ink-2);}',
+        'body.teacher-mode #generalQuickSection .sp-wrap > .sp-toggle svg{width:20px; height:20px; margin:auto;}',
+        '.sp-wrap > .sp-toggle{flex: 0 0 36px; width: 36px; min-height: 42px; border: 1px solid var(--general-line, var(--qe-line, #cbd5e1)); border-radius: 9px; background: var(--general-surface, #fff); color: var(--general-muted, #64748b); font-size: 16px; line-height: 1;}',
+        '.sp-wrap > .sp-toggle:disabled, .sp-wrap > .sp-search:disabled{opacity: .55;}'
+    ]);
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    assert.match(block, /id="supervisorEditFrontierSurah"/);
+    assert.doesNotMatch(block, /id="frontierFixSurah"|id="quick_/);
+    // أعلى نموذج الموضع: حشو النموذج + هامش space-y-3 على حقول الموضع بعد العنوان المخفي بالفئة (لا بالسمة hidden).
+    const form = block.match(/<section id="supervisorEditForm" class="([^"]*)"/)?.[1].split(/\s+/) || [];
+    const padTop = form.includes('p-4') ? 16 : form.includes('p-5') ? 20 : NaN;
+    const fields = rules.filter(r => inModal(r.selector) && /#supervisorEditFrontierFields\s*$/.test(r.selector)).map(r => r.body).join(';');
+    const margin = /^0(?:px)?(?:\s*!important)?$/.test(prop(fields, 'margin-top') || '') ? 0 : form.includes('space-y-3') ? 12 : 0;
+    assert.ok(padTop + margin <= 16, `حشو أعلى نموذج الموضع ${padTop + margin} بكسل`);
+    const h = setup(); h.open(); h.run('startSupervisorFrontierFix()');
+    assert.equal(h.element('supervisorEditFormTitle').classList.contains('hidden'), true);
+    assert.equal(h.element('supervisorEditFrontierFields').classList.contains('hidden'), false);
+});
+
 test('ت24 رسالة اتجاه الحفظ الجديدة حرفياً', () => {
     const h = setup(fixture({ first: recording('new', [66, 5], [66, 6]) }));
     assert.equal(h.build('edit', [66, 3], 'good').error,

@@ -54112,7 +54112,7 @@
         "category": 40,
         "reason": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
         "beforeSha256": "c9000dd5e8f2f9cc33760e723a6b4f63bf6786b7aec4a4418880cbe56977e7a7",
-        "sha256": "99751724c92e943dc14ed422fa93de3f6bf9d3dae1683a758dccbb97085df185",
+        "sha256": "a2e999a145a4fefc9f3b08aba98b4baba3dc10de02dfa8d82271931adf9c5047",
         "hunks": [
           {
             "oldLine": 24,
@@ -54131,12 +54131,15 @@
               "            box-shadow: 0 0 0 3px rgba(16, 185, 129, .18);",
               "            outline: none;",
               "        }",
-              "        #supervisorEditModal .supervisor-edit-scroll { padding-bottom: 32px; }"
+              "        #supervisorEditModal .supervisor-edit-scroll { padding-bottom: 32px; }",
+              "        #supervisorEditModal .sp-wrap > .sp-toggle { position: absolute; inset-inline-end: 0; top: 0; bottom: 0; z-index: 1; width: 40px; min-height: 0; border: 0; border-radius: 0; background: transparent url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m5 9 7 7 7-7' stroke='%23064e3b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat center / 20px 20px; color: transparent; font-size: 0; }",
+              "        #supervisorEditModal .sp-wrap > .sp-search { padding-inline-end: 40px; }",
+              "        #supervisorEditFrontierFields { margin-top: 0; }"
             ]
           },
           {
             "oldLine": 1476,
-            "newLine": 1489,
+            "newLine": 1492,
             "before": [],
             "after": [
               "body.program-general .general-students .gs-supervisor-edit { border:1px solid var(--gold-600); background:var(--gold-50); color:var(--green-900); font-weight:700; }"
@@ -54144,7 +54147,7 @@
           },
           {
             "oldLine": 3158,
-            "newLine": 3172,
+            "newLine": 3175,
             "before": [],
             "after": [
               "    <!-- نافذة التسجيلات لتصحيح تسجيلات الأسبوع عند المشرف -->",
@@ -54178,7 +54181,7 @@
           },
           {
             "oldLine": 8642,
-            "newLine": 8683,
+            "newLine": 8686,
             "before": [
               "                <td><div class=\"gs-actions\"><button type=\"button\" class=\"gs-entry\" onclick=\"openSmartModal(${Number(student.id)})\">إدخال إنجاز</button><button type=\"button\" class=\"gs-attendance attendance-btn\" onclick=\"openAttendanceEditModal(${Number(student.id)})\">الحضور</button></div></td>"
             ],
@@ -54188,7 +54191,7 @@
           },
           {
             "oldLine": 10987,
-            "newLine": 11028,
+            "newLine": 11031,
             "before": [
               "        function homePrepMissing(student, entries, settings = getProgramSettings()) {"
             ],
@@ -54198,7 +54201,7 @@
           },
           {
             "oldLine": 10993,
-            "newLine": 11034,
+            "newLine": 11037,
             "before": [
               "            const pause = Array.isArray(student.newPaused) ? student.newPaused[student.newPaused.length - 1] : null;"
             ],
@@ -54210,7 +54213,7 @@
           },
           {
             "oldLine": 10995,
-            "newLine": 11038,
+            "newLine": 11041,
             "before": [
               "            if (!(pause && pause.to == null) && lines('new') < (Number(limit.newLines) || 0))"
             ],
@@ -54220,7 +54223,7 @@
           },
           {
             "oldLine": 12886,
-            "newLine": 12929,
+            "newLine": 12932,
             "before": [],
             "after": [
               "        const supervisorEditState = { studentId: null, sid: null, seasonId: null, dateStr: null, keys: [], action: null, entryId: null, before: null, beforePaused: null, preview: null, busy: false, stale: false };",
@@ -54628,7 +54631,7 @@
           },
           {
             "oldLine": 13720,
-            "newLine": 14164,
+            "newLine": 14167,
             "before": [
               "            if (!none && !generalValidPoint({ surah, ayah })) {",
               "                showToast('اختر موضعاً صحيحاً داخل المصحف', 'error'); return;",
@@ -54646,7 +54649,7 @@
           },
           {
             "oldLine": 13730,
-            "newLine": 14172,
+            "newLine": 14175,
             "before": [
               "            const fields = Object.assign(pinBaseFields(current), { frontierFix: { surah, ayah, at: Date.now(), by, prev } });"
             ],
@@ -55391,7 +55394,7 @@
       },
       {
         "file": "tests/supervisor-edit-local.test.cjs",
-        "sha256": "fb04591f6ccb75bebfeda2456e20c54e7fbf041332300541dbb016c8dfd9c43b"
+        "sha256": "2dda880115b29a14220b77977bbca977fec5cacb174d7cec2f84de40c9bf6a6b"
       }
     ]
   }
