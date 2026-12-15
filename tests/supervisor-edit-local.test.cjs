@@ -1,5 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const { harness, student, copy, source, html, QuranMeasure, generalEntryPoints } = require('./helpers/quick-entry-harness.cjs');
 
 const SUN = '2026-11-01', MON = '2026-11-02', TUE = '2026-11-03';
@@ -35,7 +36,7 @@ function setup(s = fixture()) {
     assert.ok(toolState, 'أداة «التسجيلات» غائبة: supervisorEditState');
     h.run(toolState[0]);
     h.install('supervisorEditDayLabel', 'renderSupervisorEditDays', 'supervisorEditWeekLocked', 'getSupervisorEditDays',
-        'supervisorEditHomeprepValue', 'supervisorEditHomeprepCriterion', 'supervisorEditBuildHomeprepPatch', 'supervisorEditBuildPatch',
+        'supervisorEditHomeprepValue', 'supervisorEditHomeprepMissingMessage', 'supervisorEditHomeprepCriterion', 'supervisorEditBuildHomeprepPatch', 'supervisorEditBuildPatch',
         'openSupervisorEditModal', 'closeSupervisorEditModal', 'cancelSupervisorEditForm', 'selectSupervisorEditDay',
         'startSupervisorEditHomeprep', 'startSupervisorFrontierFix', 'updateSupervisorFrontierAyah',
         'startSupervisorEdit', 'previewSupervisorEdit', 'saveSupervisorEdit');
@@ -379,10 +380,79 @@ test('ت38 تغير معيار اليوم على الخادم يمنع حفظ ا
 
 test('ت39 حارس: سلوك homePrepMissing بلا تاريخ وصفحة المعلم والتراجع والإدخال والإعدادات باق', () => {
     const h = eligibleSetup({ newPaused: [{ from: MON, to: null }] });
-    const entries = h.s.history[SUN].entries;
-    assert.deepEqual(copy(h.run(`homePrepMissing(students[0], Object.values(students[0].history['${SUN}'].entries))`)), []);
+    const oldHtml = execFileSync('git', ['show', '33bc1a9:index.html'], { cwd: __dirname + '/..', encoding: 'utf8', maxBuffer: 8 << 20 });
+    h.run(source('homePrepMissing', oldHtml).replace('function homePrepMissing(', 'function oldHomePrepMissing('));
+    const stages = ['ابتدائي', 'متوسط', 'ثانوي', 'تمهيدي', 'حلقة خاصة'];
+    const pauses = [undefined, null, [], 'متوقف', [null], [{ from: MON, to: null }],
+        [{ from: SUN, to: null }], [{ from: MON, to: TUE }], [{ from: SUN, to: MON }],
+        [{ from: SUN, to: TUE }, { from: MON, to: null }], [{ from: SUN, to: null }, null],
+        [{ from: MON, to: null }, { from: SUN, to: MON }]];
+    const news = [null, recording('new', [114, 1], [114, 3]), recording('new', [114, 1], [113, 5])];
+    const reviews = [null, recording('review', [100, 1], [100, 3]), recording('review', [100, 1], [95, 1])];
+    let compared = 0;
+    for (const stage of stages) for (const pause of pauses) for (const newEntry of news) for (const review of reviews) for (const grade of ['good', 'repeat']) {
+        h.state.settings.stages = [{ id: 'stage1', name: stage }];
+        h.s.newPaused = pause;
+        h.ctx.sampleEntries = [newEntry, review && { ...review, grade }].filter(Boolean);
+        for (const args of ['students[0], sampleEntries', 'students[0], sampleEntries, getProgramSettings()',
+            'students[0], sampleEntries, getProgramSettings(), undefined', 'students[0], sampleEntries, getProgramSettings(), null']) {
+            assert.deepEqual(copy(h.run(`homePrepMissing(${args})`)), copy(h.run(`oldHomePrepMissing(${args})`)), `${stage} ${JSON.stringify(pause)} ${args}`);
+        }
+        compared++;
+    }
+    assert.equal(compared, 1080);
     for (const name of ['undoLastGeneralEntry', 'saveGeneralQuickEntry', 'saveGeneralFrontierFix']) assert.ok(source(name));
     assert.match(html, /function renderTeacherHome\(/);
+});
+
+test('ت40 الأعداد ذات الإشارة في النافذة معزولة باتجاه يساري', () => {
+    const h = eligibleSetup(); h.s.history[SUN].criteria.homeprep = 10;
+    h.open(); h.select(SUN);
+    assert.match(h.element('supervisorEditEntries').innerHTML, /محتسب \(<bdi dir="ltr">\+10<\/bdi>\)/);
+    h.start('delete', 'first');
+    assert.match(h.element('supervisorEditPreview').innerHTML, /سيُلغى التحضير المنزلي لهذا اليوم \(<bdi dir="ltr">−10<\/bdi>\)/);
+});
+
+test('ت41 النموذج يلحق بالسطر المختار أو قسم التحضير أو قسم الموضع', () => {
+    const h = eligibleSetup(); h.open(); h.select(SUN);
+    for (const action of ['delete', 'edit']) {
+        h.start(action, 'first');
+        assert.equal(h.element('supervisorEditForm').parentNode?.id, 'supervisorEditRow0');
+    }
+    h.run('startSupervisorEditHomeprep()');
+    assert.equal(h.element('supervisorEditForm').parentNode?.id, 'supervisorEditHomeprepSection');
+    h.run('startSupervisorFrontierFix()');
+    assert.equal(h.element('supervisorEditForm').parentNode?.id, 'supervisorEditFrontierSection');
+});
+
+test('ت42 توضيح الموضع ظاهر والزر مخفي عند فتح نموذجه وتركيز حقليه أخضر', () => {
+    const h = setup(); h.open();
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    assert.match(block, /يغيّر موضع الطالب فقط ولا يغيّر نقاطه/);
+    for (const id of ['supervisorEditFrontierSurah', 'supervisorEditFrontierAyah'])
+        assert.match(block, new RegExp(`id="${id}"[^>]*class="[^"]*supervisor-edit-field`));
+    h.run('startSupervisorFrontierFix()');
+    assert.equal(h.element('supervisorEditFrontierButton').classList.contains('hidden'), true);
+    assert.equal(h.element('supervisorEditFormTitle').classList.contains('hidden'), true);
+});
+
+test('ت43 رسالة دون الحد تذكر المسجل والحد حرفياً للجديد والمراجعة', () => {
+    const h = eligibleSetup();
+    h.s.history[SUN].entries.first = recording('new', [114, 1], [113, 5]);
+    assert.equal(h.run(`supervisorEditHomeprepValue(students[0], '${SUN}', Object.values(students[0].history['${SUN}'].entries), getProgramSettings(), 10, true).error`),
+        'التحضير المنزلي يحتاج الجديد 15 سطراً، والمسجّل 7 أسطر');
+    h.s.history[SUN].entries.first = recording('new', [114, 1], [108, 1]);
+    delete h.s.history[SUN].entries.review;
+    assert.equal(h.run(`supervisorEditHomeprepValue(students[0], '${SUN}', Object.values(students[0].history['${SUN}'].entries), getProgramSettings(), 10, true).error`),
+        'التحضير المنزلي يحتاج المراجعة وجهين، والمسجّل 0 أوجه');
+});
+
+test('ت44 معاينة حذف أقدم من تصحيح الموضع تعرض تفسيراً واحداً', () => {
+    const s = fixture(); s.frontierFix = { surah: 112, ayah: 1, at: 500, by: 'fake-admin', prev: { surah: 114, ayah: 1 } };
+    const h = setup(s); h.open(); h.select(SUN); h.start('delete');
+    const preview = h.element('supervisorEditPreview').innerHTML;
+    assert.match(preview, /الموضع لا يتغير: صُحّح يدوياً بعد هذا التسجيل/);
+    assert.doesNotMatch(preview, /الموضع: [^<]* ← [^<]*/);
 });
 
 test('ت24 رسالة اتجاه الحفظ الجديدة حرفياً', () => {

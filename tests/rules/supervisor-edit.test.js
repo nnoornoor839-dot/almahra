@@ -32,7 +32,7 @@ function recording(to, at) {
 function patchFor(s, action, to = null, grade = null) {
     const h = harness(s);
     h.run(html.match(/const dayPoints = .*;/)[0]);
-    h.install('supervisorEditHomeprepValue', 'supervisorEditBuildPatch');
+    h.install('supervisorEditHomeprepValue', 'supervisorEditHomeprepMissingMessage', 'supervisorEditBuildPatch');
     h.ctx.args = { date, action, to, grade };
     const built = copy(h.run('supervisorEditBuildPatch(students[0], args.date, "one", args.action, args.to, args.grade)'));
     assert.equal(built.error, undefined);
@@ -94,7 +94,7 @@ test('ت13 محاكي Firestore: المشرف يحذف ويعدل والسجل �
     prepHarness.state.settings.criteria.push({ id: 'homeprep', name: 'التحضير المنزلي', points: 10, enabled: true, optIn: true });
     prepHarness.run("todayStr = '2026-11-03'");
     prepHarness.run(html.match(/const dayPoints = .*;/)[0]);
-    prepHarness.install('supervisorEditWeekLocked', 'getSupervisorEditDays', 'supervisorEditHomeprepValue',
+    prepHarness.install('supervisorEditWeekLocked', 'getSupervisorEditDays', 'supervisorEditHomeprepValue', 'supervisorEditHomeprepMissingMessage',
         'supervisorEditHomeprepCriterion', 'supervisorEditBuildHomeprepPatch');
     prepHarness.ctx.document.body = { classList: { contains: () => false } };
     const prep = copy(prepHarness.run(`supervisorEditBuildHomeprepPatch(students[0], '${date}', true)`));
