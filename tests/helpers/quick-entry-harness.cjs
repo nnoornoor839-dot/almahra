@@ -144,7 +144,7 @@ function harness(s = student()) {
         'roundPointTotal', 'dayStats', 'schoolCivilDate', 'formatDateLocal', 'getWeekStartDate', 'isSeasonCalendarComplete', 'isWorkingDay', 'getSchoolDayInfo', 'getAttendanceState',
         'generalQuickDayName', 'getGeneralMissedDays', 'prepareGeneralQuickDate', 'renderGeneralQuickDate', 'showGeneralMissedDays', 'selectGeneralQuickDate',
         'generalQuickHasUnsavedInput', 'openGeneralFrontierFixFromQuick',
-        'canOpenGeneralFrontierFix', 'updateFrontierFixVisibility', 'renderGeneralFrontierFix', 'renderFrontierFixStudents', 'renderFrontierFixPosition', 'updateFrontierFixAyah', 'saveGeneralFrontierFix', 'openSettingsSection', 'backToSettingsHome',
+        'canOpenGeneralFrontierFix', 'updateFrontierFixVisibility', 'renderGeneralFrontierFix', 'renderFrontierFixStudents', 'renderFrontierFixPosition', 'updateFrontierFixAyah', 'buildGeneralFrontierFixPatch', 'saveGeneralFrontierFix', 'openSettingsSection', 'backToSettingsHome',
         'isFurther', 'endPointOf', 'computeFrontier', 'computeLastDaily', 'pinBaseFields', 'makeEntry', 'buildEntryPatch',
         'applyFieldsLocally', 'canWriteHistory', 'commitGeneralStudentPatch', 'computeLastReview', 'hasGeneralAcceptedNew', 'generalNextPoint',
         'generalQuickContext', 'generalQuickContextMatches', 'invalidateGeneralQuickEntry',

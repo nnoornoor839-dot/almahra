@@ -34,8 +34,10 @@ function setup(s = fixture()) {
     const toolState = html.match(/const supervisorEditState = .*;/);
     assert.ok(toolState, 'أداة «التسجيلات» غائبة: supervisorEditState');
     h.run(toolState[0]);
-    h.install('supervisorEditDayLabel', 'renderSupervisorEditDays', 'supervisorEditWeekLocked', 'getSupervisorEditDays', 'supervisorEditBuildPatch',
-        'openSupervisorEditModal', 'closeSupervisorEditModal', 'selectSupervisorEditDay',
+    h.install('supervisorEditDayLabel', 'renderSupervisorEditDays', 'supervisorEditWeekLocked', 'getSupervisorEditDays',
+        'supervisorEditHomeprepValue', 'supervisorEditHomeprepCriterion', 'supervisorEditBuildHomeprepPatch', 'supervisorEditBuildPatch',
+        'openSupervisorEditModal', 'closeSupervisorEditModal', 'cancelSupervisorEditForm', 'selectSupervisorEditDay',
+        'startSupervisorEditHomeprep', 'startSupervisorFrontierFix', 'updateSupervisorFrontierAyah',
         'startSupervisorEdit', 'previewSupervisorEdit', 'saveSupervisorEdit');
     h.build = (action = 'delete', to = null, grade = null, id = 'first', date = SUN) => {
         h.ctx.input = { action, to, grade, id, date };
@@ -250,7 +252,7 @@ test('ت22 هوية النموذج: تركيز أخضر ومعاينة واحد�
 test('ت23 إرشاد اختيار اليوم يظهر قبل الاختيار ويختفي بعده وعند خلو الأيام', () => {
     const h = setup(); h.open();
     const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
-    assert.match(block, /id="supervisorEditDayHint"[^>]*>اختاري يوماً لعرض تسجيلاته<\/p>/);
+    assert.match(block, /id="supervisorEditDayHint"[^>]*>اختر يوماً لعرض تسجيلاته<\/p>/);
     const hint = h.element('supervisorEditDayHint');
     assert.equal(hint.classList.contains('hidden'), false);
     h.select(SUN);
@@ -258,6 +260,129 @@ test('ت23 إرشاد اختيار اليوم يظهر قبل الاختيار �
     const empty = setup(fixture({}, { history: { [SUN]: { entries: {} }, [MON]: { entries: {} } } }));
     empty.open();
     assert.equal(empty.element('supervisorEditDayHint').classList.contains('hidden'), true);
+});
+
+function eligibleSetup(extra = {}) {
+    const s = fixture({ first: recording('new', [114, 1], [108, 1], 'good', 101),
+        review: recording('review', [100, 1], [95, 1], 'good', 102) }, extra);
+    s.history[SUN].criteria = { violation: -5 };
+    s.history[SUN].criteriaPoints = -5;
+    const h = setup(s);
+    h.state.settings.stages = [{ id: 'stage1', name: 'متوسط' }];
+    h.state.settings.criteria.push({ id: 'homeprep', name: 'التحضير المنزلي', points: 10, enabled: true, optIn: true });
+    return h;
+}
+
+test('ت28 رأس الموضع والأقسام المرتبة والفراغات والتحضير', () => {
+    const h = eligibleSetup(); h.state.settings.features.near = true; h.open(); h.select(SUN);
+    const block = html.slice(html.indexOf('id="supervisorEditModal"'), html.indexOf('id="generalAbsenceModal"'));
+    assert.match(block, /id="supervisorEditCurrentFrontier"/);
+    assert.match(h.element('supervisorEditCurrentFrontier').textContent, /الموضع الآن:/);
+    assert.match(block, /id="supervisorEditFrontierSection"/);
+    const rows = h.element('supervisorEditEntries').innerHTML;
+    assert.ok(rows.indexOf('الجديد') < rows.indexOf('القريب') && rows.indexOf('القريب') < rows.indexOf('المراجعة') && rows.indexOf('المراجعة') < rows.indexOf('التحضير المنزلي'), rows);
+    assert.match(rows, /القريب[\s\S]*لا تسجيل/);
+});
+
+test('ت29 قسم تصحيح الموضع يعمل ولو لا أيام قابلة للتصحيح', () => {
+    const h = setup(); h.state.calendar.frozenWeeks[SUN] = true; h.open();
+    assert.match(h.element('supervisorEditDays').innerHTML, /لا أيام قابلة للتصحيح/);
+    assert.equal(h.element('supervisorEditFrontierSection').classList.contains('hidden'), false);
+    h.run('startSupervisorFrontierFix()');
+    assert.equal(h.element('supervisorEditForm').classList.contains('hidden'), false);
+    h.run('cancelSupervisorEditForm()');
+    assert.equal(h.element('supervisorEditForm').classList.contains('hidden'), true);
+});
+
+test('ت30 تصحيح الموضع من النافذة يكتب الرقعة نفسها دون تاريخ أو نقاط', async () => {
+    const h = setup(); h.open(); h.run('startSupervisorFrontierFix()');
+    h.element('supervisorEditFrontierSurah').value = 113; h.element('supervisorEditFrontierAyah').value = 3;
+    h.run('previewSupervisorEdit()');
+    assert.match(h.element('supervisorEditPreview').innerHTML, /لا يغيّر النقاط/);
+    await h.saveEdit();
+    assert.equal(h.state.writes.length, 1);
+    const fields = h.state.writes[0].fields;
+    assert.deepEqual(Object.keys(fields).sort(), Object.keys(h.run('pinBaseFields(students[0])')).concat('frontierFix').sort());
+    assert.deepEqual(fields.frontierFix.prev, { surah: 114, ayah: 6 });
+    assert.equal(fields.frontierFix.surah, 113); assert.equal(fields.frontierFix.ayah, 3);
+    assert.equal(fields.frontierFix.by, 'fake-admin'); assert.ok(fields.frontierFix.at > 0);
+    assert.equal(h.state.prompts.length, 0);
+});
+
+test('ت31 الموضع غير الصحيح أو المطابق يرفض بلا كتابة', async () => {
+    for (const [surah, ayah] of [[115, 1], [114, 6]]) {
+        const h = setup(); h.open(); h.run('startSupervisorFrontierFix()');
+        h.element('supervisorEditFrontierSurah').value = surah; h.element('supervisorEditFrontierAyah').value = ayah;
+        h.run('previewSupervisorEdit()'); await h.saveEdit();
+        assert.match(h.element('supervisorEditError').textContent, /موضعاً صحيحاً|مطابق/);
+        assert.equal(h.state.writes.length, 0);
+    }
+});
+
+test('ت32 احتساب تحضير مؤهل يحفظ المعايير ونقاط اليوم والسجل', async () => {
+    const h = eligibleSetup(); h.open(); h.select(SUN); h.run('startSupervisorEditHomeprep()');
+    assert.match(h.element('supervisorEditPreview').innerHTML, /نقاط التحضير: 0 ← 10/);
+    await h.saveEdit(); assert.equal(h.state.writes.length, 1);
+    const f = h.state.writes[0].fields;
+    assert.deepEqual(f[`history.${SUN}.criteria`], { violation: -5, homeprep: 10 });
+    assert.equal(f[`history.${SUN}.criteriaPoints`], 5);
+    const log = f[Object.keys(f).find(k => k.startsWith('correctionLog.'))];
+    assert.equal(log.action, 'homeprep'); assert.equal(log.entryId, null);
+    assert.equal(log.homeprepBefore, 0); assert.equal(log.homeprepAfter, 10);
+});
+
+test('ت33 تقدير مراجعة دون جيد يمنع احتساب التحضير', async () => {
+    const h = eligibleSetup(); h.s.history[SUN].entries.review.grade = 'repeat'; h.state.serverStudents[0] = copy(h.s);
+    h.open(); h.select(SUN); h.run('startSupervisorEditHomeprep()'); await h.saveEdit();
+    assert.equal(h.element('supervisorEditError').textContent, h.run('homePrepRejectionMessage(getProgramSettings())'));
+    assert.equal(h.state.writes.length, 0);
+});
+
+test('ت34 نقص حد المرحلة يمنع احتساب التحضير', async () => {
+    const h = eligibleSetup(); h.s.history[SUN].entries.first = recording('new', [114, 1], [113, 5]); h.state.serverStudents[0] = copy(h.s);
+    h.open(); h.select(SUN); h.run('startSupervisorEditHomeprep()'); await h.saveEdit();
+    assert.match(h.element('supervisorEditError').textContent, /الجديد 15 سطراً/);
+    assert.equal(h.state.writes.length, 0);
+});
+
+test('ت35 توقف الجديد يحكم بتاريخ اليوم المختار في الاتجاهين', () => {
+    const h = eligibleSetup({ newPaused: [{ from: SUN, to: MON }] });
+    h.s.history[SUN].entries.first = recording('new', [114, 1], [113, 5]);
+    assert.deepEqual(copy(h.run(`homePrepMissing(students[0], Object.values(students[0].history['${SUN}'].entries), getProgramSettings(), '${SUN}')`)), []);
+    const h2 = eligibleSetup({ newPaused: [{ from: MON, to: null }] });
+    h2.s.history[SUN].entries.first = recording('new', [114, 1], [113, 5]);
+    assert.match(copy(h2.run(`homePrepMissing(students[0], Object.values(students[0].history['${SUN}'].entries), getProgramSettings(), '${SUN}')`)).join(' '), /الجديد 15/);
+});
+
+test('ت36 تقصير الجديد دون حد المرحلة يلغي التحضير في المعاينة والرقعة', () => {
+    const h = eligibleSetup(); h.s.history[SUN].criteria.homeprep = 10; h.s.history[SUN].criteriaPoints = 5;
+    const built = h.build('edit', [113, 5], 'good');
+    assert.match(built.preview.homeprepLine, /سيُلغى التحضير المنزلي/);
+    assert.equal(built.fields[`history.${SUN}.criteria`].homeprep, 0);
+    assert.equal(built.fields[`history.${SUN}.criteriaPoints`], -5);
+});
+
+test('ت37 تصحيح يدوي أحدث يفسر ثبات الموضع قبل التسجيلات اللاحقة', () => {
+    const s = fixture(); s.history[MON].entries.later = later(); s.frontierFix = { surah: 112, ayah: 1, at: 500, by: 'fake-admin', prev: { surah: 114, ayah: 1 } };
+    const h = setup(s), built = h.build();
+    assert.equal(built.preview.sameLaterLine, 'الموضع لا يتغير: صُحّح يدوياً بعد هذا التسجيل');
+    assert.equal(Number(built.preview.dayBefore) - Number(built.preview.dayAfter), first().points);
+});
+
+test('ت38 تغير معيار اليوم على الخادم يمنع حفظ التحضير', async () => {
+    const h = eligibleSetup(); h.open(); h.select(SUN); h.run('startSupervisorEditHomeprep()');
+    h.state.serverStudents[0].history[SUN].criteria.violation = -2;
+    await h.saveEdit();
+    assert.match(h.element('supervisorEditError').textContent, /تغيّرت البيانات؛ أعد فتح التسجيلات/);
+    assert.equal(h.state.writes.length, 0);
+});
+
+test('ت39 حارس: سلوك homePrepMissing بلا تاريخ وصفحة المعلم والتراجع والإدخال والإعدادات باق', () => {
+    const h = eligibleSetup({ newPaused: [{ from: MON, to: null }] });
+    const entries = h.s.history[SUN].entries;
+    assert.deepEqual(copy(h.run(`homePrepMissing(students[0], Object.values(students[0].history['${SUN}'].entries))`)), []);
+    for (const name of ['undoLastGeneralEntry', 'saveGeneralQuickEntry', 'saveGeneralFrontierFix']) assert.ok(source(name));
+    assert.match(html, /function renderTeacherHome\(/);
 });
 
 test('ت24 رسالة اتجاه الحفظ الجديدة حرفياً', () => {
