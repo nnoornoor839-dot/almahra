@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
 
 function beforeSupervisorEdit(text, file = 'index.html') {
+    text = require('./teacher-followup-audit.cjs').beforeTeacherFollowup(text, file);
     const row = require('../rules/design-expectation-audit.json').supervisorEdit?.changes.find(x => x.file === file);
     if (!row) return text;
     const normalized = text.replaceAll('\r\n', '\n');

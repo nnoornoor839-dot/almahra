@@ -58,28 +58,26 @@ test('ت٢٥-٢: قبل جاهزية البرنامج تبقى الآية وال
     } finally { await h.close(); }
 });
 
-test('ت٢٥-١: مفتاح الإجابة عبر الدخول الحقيقي، أسطر النقص من الأحدث وزر الثلاثاء يفتح يومه بلا onclick نصي', async () => {
+// م14 (متابعة إدخال المعلمين 2026-12-15): أزرار الأيام الفائتة أُزيلت من بطاقة «اليوم حتى الآن»؛ القسم الجديد يحل محلها.
+test('ت٢٥-١ (م14): مفتاح الإجابة عبر الدخول الحقيقي، البطاقة بلا أزرار أيام فائتة والنافذة لا تُفتح منها', async () => {
     const h = await newPage(browser, { today: '2026-11-18', list: missingStudents() });
     try {
         assert.equal(await h.page.locator('#generalUnrecordedAlert').isVisible(), false);
-        const days = await h.page.locator('.gh-past-day').allTextContents();
-        assert.deepEqual(days, ['والثلاثاء 1 ←', 'والإثنين 1 ←']);
-        const button = h.page.getByRole('button', { name: 'والثلاثاء 1 ←', exact: true });
-        assert.equal(await button.getAttribute('onclick'), null);
-        await button.click();
-        assert.equal(await h.page.locator('#generalAbsenceModal').isVisible(), true);
-        assert.equal(await h.page.locator('#generalAbsenceDate').inputValue(), '2026-11-17');
+        assert.equal(await h.page.locator('#generalTodayCard .gh-past-day, #generalTodayCard [data-past-index]').count(), 0);
+        assert.equal(await h.page.getByRole('button', { name: 'والثلاثاء 1 ←', exact: true }).count(), 0);
+        assert.equal(await h.page.locator('#generalAbsenceModal').isVisible(), false);
+        assert.match(await text(h.page, '#generalTodayCard'), /أكمل التسجيل ←/);
         assert.deepEqual(h.errors, []);
     } finally { await h.close(); }
 });
 
-for (const holiday of [false, true]) test(`ت٢٥-١: ${holiday ? 'الإجازة' : 'اكتمال اليوم'} تبقي نقص الأيام الفائتة`, async () => {
+for (const holiday of [false, true]) test(`ت٢٥-١ (م14): ${holiday ? 'الإجازة' : 'اكتمال اليوم'} بلا أزرار أيام فائتة في البطاقة`, async () => {
     const list = missingStudents();
     if (!holiday) list.forEach(s => { s.history['2026-11-18'] = { attended: true }; });
     const h = await newPage(browser, { today: '2026-11-18', list, holiday });
     try {
         assert.match(await text(h.page, '#generalTodayCard'), holiday ? /اليوم إجازة/ : /✓\s*اكتمل التسجيل/);
-        assert.ok((await h.page.locator('.gh-past-day').allTextContents()).includes('والثلاثاء 1 ←'));
+        assert.equal(await h.page.locator('#generalTodayCard .gh-past-day').count(), 0);
         assert.equal(await h.page.locator('#generalUnrecordedAlert').isVisible(), false);
         assert.deepEqual(h.errors, []);
     } finally { await h.close(); }
@@ -130,12 +128,12 @@ test('ت٢٥-٤: أرقام general للطالب والموسم والمحاور
     } finally { await h.close(); }
 });
 
-test('ت٢٥-١: اليوم غير الدراسي يبقي أسطر النقص السابقة بلا خانة يوم دراسي', async () => {
+test('ت٢٥-١ (م14): اليوم غير الدراسي بلا خانة يوم دراسي وبلا أزرار أيام فائتة', async () => {
     const h = await newPage(browser, { today: '2026-11-20', list: missingStudents() });
     try {
         assert.match(await text(h.page, '#generalTodayCard'), /اليوم إجازة/);
         assert.equal(await h.page.locator('.gh-today-grid').count(), 0);
-        assert.deepEqual(await h.page.locator('.gh-past-day').allTextContents(), ['والأربعاء 1 ←', 'والثلاثاء 1 ←', 'والإثنين 1 ←']);
+        assert.equal(await h.page.locator('#generalTodayCard .gh-past-day').count(), 0);
         assert.deepEqual(h.errors, []);
     } finally { await h.close(); }
 });

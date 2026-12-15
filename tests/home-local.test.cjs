@@ -70,6 +70,8 @@ function harness(list = answerStudents(), initialToday = key.today, productionHt
             getCurrentProgram: () => ({ id: state.program, name: 'برنامج وهمي', get settings() { return state.settings; }, set settings(value) { state.settings = value; } }) } },
         getProgramSettings: () => state.settings, goHome: id => state.navigation.push(id), goRecords: id => state.navigation.push(id),
         normalizeSaudiPhone: () => null, closeGeneralAbsenceModal() {}, initHadithTilt() {}, programBrandName: () => 'البرنامج العام',
+        // الفئة 41: قسم «متابعة إدخال المعلمين» يُرسم من renderGeneralHome وتغطيه teacher-followup-local.
+        teacherFollowupRender() {},
         tiersFeatureOn: () => false, getTiers: () => [], formatGeneralUnit: n => String(n),
         renderHomeCare: () => { element('homeCare').innerHTML = 'legacy care'; },
         renderHomeLeaders: () => { element('homeLead').innerHTML = 'legacy leaders'; },

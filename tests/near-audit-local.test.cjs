@@ -32,7 +32,7 @@ test('الفئة 38: كل قطعة معدّلة تُعكس إلى 9d7ff0e وبص
     assert.equal(row.reason, audit.categories['38']);
     assert.deepEqual(row.reverseChain.slice(0, 2), ['near', 'batch12']);
     const changed = filesSince().filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)
-        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
+        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
     assert.deepEqual(row.changes.map(r => r.file).sort(), changed);
     for (const file of ['index.html', 'programs-store.js', 'general-points.js']) assert.ok(row.changes.some(r => r.file === file), file);
     for (const r of row.changes) {
@@ -45,7 +45,7 @@ test('الفئة 38: كل قطعة معدّلة تُعكس إلى 9d7ff0e وبص
 
 test('الفئة 38: الملفات المضافة فقط مسجّلة، والمحظورات لم تُمس', () => {
     const row = require('./rules/design-expectation-audit.json').near;
-    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file));
+    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').teacherFollowup.addedFiles.some(r => r.file === file));
     assert.deepEqual(row.addedFiles.map(r => r.file).sort(), added);
     for (const r of row.addedFiles) assert.equal(r.sha256, sha(current(r.file)), r.file);
     for (const file of ['firestore.rules', 'auth.js', 'data-store.js', 'tv-reveal.js', 'tv-reveal.css', 'tv.html'])

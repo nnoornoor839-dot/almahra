@@ -1,0 +1,386 @@
+'use strict';
+// «متابعة إدخال المعلمين» (البطاقة: notes/features/teacher-entry-followup-card.md، أمثلة القبول م1 إلى م18).
+// بلا شبكة ولا كتابة: الدوال تُستخرج من index.html كما هي وتُشغَّل في vm بالطريقة نفسها في home-local وsupervisor-edit-local.
+// الحساب يمر بـ getSchoolDayInfo وgetAttendanceState وgeneralAttendanceStart وgeneralTodaySummary الحقيقية.
+// الحارس الوحيد الذي ينجح قبل البناء: م18 (بصمات الملفات المحمية). م13 وم16 فحص ساكن، وقياسهما الحقيقي لوكيل التصوير.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const crypto = require('node:crypto');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const copy = value => JSON.parse(JSON.stringify(value));
+
+function source(name, text = html) {
+    const start = text.search(new RegExp(`(?:async )?function ${name}\\(`));
+    assert.ok(start >= 0, 'الدالة غير موجودة: ' + name);
+    for (let end = text.indexOf('}', start); end >= 0; end = text.indexOf('}', end + 1)) {
+        const candidate = text.slice(start, end + 1);
+        try { new vm.Script(`(${candidate})`); return candidate; } catch {}
+    }
+    throw Error(name);
+}
+function between(startMark, endMark) {
+    const start = html.indexOf(startMark), end = html.indexOf(endMark, start);
+    assert.ok(start >= 0 && end > start, 'المقطع غير موجود: ' + startMark);
+    return html.slice(start, end);
+}
+
+// ===== بيانات أمثلة القبول (القسم 12): 5 حلقات بأعداد 18 و20 و16 و18 و20، اليوم الثلاثاء 2026-12-15 =====
+const TODAY = '2026-12-15';
+const IDS = ['a', 'b', 'c', 'd', 'e'], NAMES = ['أ', 'ب', 'ج', 'د', 'هـ'], COUNTS = [18, 20, 16, 18, 20];
+const PAST_DATES = ['2026-12-01', '2026-12-02', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-13', '2026-12-14'];
+const at = (date, hhmm) => Date.parse(`${date}T${hhmm}:00+03:00`);
+function settings() {
+    return { workingDays: [0, 1, 2, 3], stages: [], grades: [{ id: 'excellent', name: 'ممتاز' }, { id: 'good', name: 'جيد' }],
+        teachers: IDS.map((id, i) => ({ id: 't' + id, name: 'معلم ' + NAMES[i] })),
+        halaqas: IDS.map((id, i) => ({ id, name: NAMES[i], teacherId: 't' + id, active: true })) };
+}
+function season() {
+    return { id: 'season-1', termStart: '2026-12-01', termEnd: '2027-01-28', calendar: [], frozenWeeks: { '2026-11-29': true, '2026-12-06': true } };
+}
+// م1: الأحد مكتمل؛ الإثنين أ بقي 2؛ الثلاثاء: أ لم تبدأ، ب سُجّل 8 (7 سمّعوا و1 غائب)، ج بقي 4، د وهـ مكتملتان.
+// والأسبوع السابق المحسوم (م7): ج بقي 1 يوم الأربعاء 9-12.
+function fixture() {
+    const list = [];
+    IDS.forEach((halaqaId, h) => {
+        for (let i = 0; i < COUNTS[h]; i++) {
+            const history = {};
+            for (const date of PAST_DATES) history[date] = { attended: true };
+            list.push({ id: list.length + 1, name: `${NAMES[h]} طالب ${String(i + 1).padStart(2, '0')}`, halaqaId, history });
+        }
+    });
+    const of = id => list.filter(s => s.halaqaId === id);
+    of('a').slice(-2).forEach(s => { delete s.history['2026-12-14']; });
+    of('b').slice(0, 8).forEach((s, i) => {
+        s.history[TODAY] = i === 7 ? { attended: false, absence: 'excused' }
+            : { attended: true, entries: { e1: { kind: 'new', grade: 'excellent', spec: { from: [78, 1], to: [78, 20] }, at: at(TODAY, i === 3 ? '21:40' : '19:05') },
+                e2: { kind: 'review', grade: 'good', spec: { from: [80, 1], to: [80, 42] }, at: at(TODAY, '19:00') } } };
+    });
+    of('c').slice(0, 12).forEach(s => { s.history[TODAY] = { attended: true }; });
+    [...of('d'), ...of('e')].forEach(s => { s.history[TODAY] = { attended: true }; });
+    delete of('c')[0].history['2026-12-09'];
+    return list;
+}
+
+function harness(list = fixture(), today = TODAY) {
+    const state = { program: 'general', archived: false, season: season(), settings: settings(), navigation: [], writes: [], selected: [] };
+    const elements = new Map();
+    const element = id => {
+        if (!elements.has(id)) elements.set(id, { id, style: {}, dataset: {}, innerHTML: '', contains: () => true, querySelectorAll: () => [] });
+        return elements.get(id);
+    };
+    const reads = new Set(['getCurrentProgramId', 'isCurrentSeasonArchived', 'getSettings', 'getCurrentSeason', 'getCurrentSeasonId', 'getCurrentProgram']);
+    // كل دالة غير القراءة في مخزن البرامج تُسجَّل كتابةً؛ م17 يتطلب أن تبقى القائمة فارغة.
+    const programs = new Proxy({
+        getCurrentProgramId: () => state.program, isCurrentSeasonArchived: () => state.archived, getSettings: () => state.settings,
+        getCurrentSeason: () => state.season, getCurrentSeasonId: () => state.season.id, getCurrentProgram: () => ({ id: state.program, settings: state.settings })
+    }, { get: (target, key) => reads.has(key) ? target[key] : (...args) => { state.writes.push(String(key)); return { success: true }; } });
+    const ctx = vm.createContext({ console, Date, Intl, Map, Set, Number, String, Object, Array, JSON, Math, encodeURIComponent,
+        document: { getElementById: element, querySelectorAll: () => [] },
+        window: { almahraPrograms: programs, addEventListener() {} },
+        getProgramSettings: () => state.settings,
+        goHome: id => state.navigation.push(id),
+        renderStudentsGrid: () => state.selected.push('render'),
+        saveData: () => state.writes.push('saveData'), openGeneralAbsenceModal: () => state.writes.push('openGeneralAbsenceModal'),
+        // أجزاء الرئيسية الأخرى خارج هذا القسم (لها اختباراتها في home-local).
+        getFollowupAbsentees: () => [], generalStalledMemorization: () => [], generalRecitationSupport: () => [],
+        getGeneralSchoolDates: () => [], generalHomeFollowupCard: () => '', renderGeneralPerformance() {},
+        quranMeta: { surahs: { references: Array.from({ length: 114 }, (_, i) => ({ name: { 77: 'سورة النبإ', 79: 'سورة النازعات' }[i] || 'سورة ' + (i + 1) })) } },
+        fixtures: list });
+    const run = code => vm.runInContext(code, ctx);
+    run(`let students = fixtures, todayStr = '${today}'; const weekKnightsState = new Map();
+        let generalStudentsHalaqa = ''; let generalHomeExpanded = { context: '', stalled: false, support: false };
+        const ALL_DAY_NAMES = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];`);
+    run(html.match(/const teacherDisplaySurah = .*;/)[0]);
+    for (const name of ['isGeneralProgram', 'getStudentHalaqa', 'escapeHTML', 'schoolCivilDate', 'formatDateLocal', 'getWeekStartDate',
+        'addDaysToDateStr', 'isSeasonCalendarComplete', 'isWorkingDay', 'getSchoolDayInfo', 'getAttendanceState', 'generalAttendanceStart',
+        'generalTodaySummary', 'generalTodayCardHtml', 'renderGeneralHome', 'knightsStoredSeason', 'selectGeneralStudentsHalaqa',
+        'teacherRangeLabel', 'teacherSavedEntryLabel', 'teacherFollowupWeekModel'])
+        run(source(name));
+    run(between('let teacherFollowupView', 'function teacherFollowupHalaqaWord('));
+    for (const name of ['teacherFollowupHalaqaWord', 'teacherFollowupReminderText', 'teacherFollowupCellHtml', 'teacherFollowupDetailHtml',
+        'teacherFollowupHtml', 'teacherFollowupModelNow', 'teacherFollowupRender', 'teacherFollowupAction'])
+        run(source(name));
+    const content = () => element('teacherFollowupContent').innerHTML;
+    return { state, list, ctx, run, element, content,
+        model: () => copy(run('teacherFollowupModelNow()')),
+        render: () => { run('renderGeneralHome()'); return content(); },
+        act: data => { run(`teacherFollowupAction(${JSON.stringify(data)})`); return content(); },
+        summary: () => copy(run('generalTodaySummary(students, todayStr, getProgramSettings(), getSchoolDayInfo(todayStr), getAttendanceState, generalAttendanceStart)')) };
+}
+const rowOf = (model, id) => model.rows.find(r => r.id === id);
+const cellOf = (model, id, date) => rowOf(model, id).cells.find(c => c.date === date);
+// خانة من العرض المولَّد: الزر أو العنصر داخل عمود اليوم المطلوب لصف الحلقة.
+function cellMarkup(markup, halaqaId, date) {
+    const match = markup.match(new RegExp(`<(button|span) [^>]*class="gef-cell[^"]*"[^>]*data-halaqa="${halaqaId}" data-date="${date}"[^>]*>[\\s\\S]*?</\\1>`));
+    assert.ok(match, `خانة ${halaqaId} ${date}`);
+    return match[0];
+}
+const detailOf = markup => (markup.match(/<tr class="gef-detail-row">[\s\S]*?<\/tr>/g) || []);
+const text = markup => markup.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([،:)]|$)/g, '$1').replace(/\( /g, '(').trim();
+
+test('م1: خانات الثلاثاء «لم تبدأ» و«باقي 12» و«باقي 4» و«اكتمل» و«اكتمل»، والإثنين للحلقة أ «باقي 2» أغمق، والأربعاء شرطات', () => {
+    const h = harness(), m = h.model();
+    assert.deepEqual(m.days.map(d => d.date), ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16']);
+    assert.deepEqual(IDS.map(id => cellOf(m, id, TODAY).kind), ['none', 'left', 'left', 'ok', 'ok']);
+    assert.deepEqual(IDS.map(id => cellOf(m, id, TODAY).left), [18, 12, 4, 0, 0]);
+    assert.ok(IDS.every(id => cellOf(m, id, '2026-12-13').kind === 'ok'));
+    assert.deepEqual([cellOf(m, 'a', '2026-12-14').kind, cellOf(m, 'a', '2026-12-14').left], ['left', 2]);
+    assert.ok(IDS.every(id => cellOf(m, id, '2026-12-16').kind === 'future'));
+    const markup = h.render();
+    assert.match(cellMarkup(markup, 'a', TODAY), /gef-none-today[\s\S]*لم تبدأ/);
+    assert.match(cellMarkup(markup, 'b', TODAY), /class="gef-cell gef-left"[\s\S]*باقي 12/);
+    assert.match(cellMarkup(markup, 'c', TODAY), /باقي 4/);
+    for (const id of ['d', 'e']) assert.match(cellMarkup(markup, id, TODAY), /gef-ok[\s\S]*✓<\/span> اكتمل/);
+    assert.match(cellMarkup(markup, 'a', '2026-12-14'), /class="gef-cell gef-past"[\s\S]*باقي 2/);
+    assert.equal((markup.match(/<span class="gef-cell gef-future" aria-label="لم يأتِ">—<\/span>/g) || []).length, 5);
+});
+
+test('م2: سطر الحال «باقي 34 طالباً في 3 حلقات» و«باقي 2 في حلقة واحدة» وسطر الحسم، ويطابق generalTodaySummary الحقيقية (34 و92)', () => {
+    const h = harness(), m = h.model(), summary = h.summary();
+    assert.equal(m.status.today, 'اليوم: باقي 34 طالباً في 3 حلقات');
+    assert.equal(m.status.past, 'من أيام سابقة: باقي 2 في حلقة واحدة');
+    assert.equal(m.status.freeze, 'يُحسم الفرسان نهائياً بعد يوم الأربعاء');
+    const todayLeft = m.rows.reduce((n, r) => n + r.cells[m.todayIndex].left, 0), todayTotal = m.rows.reduce((n, r) => n + r.cells[m.todayIndex].total, 0);
+    assert.equal(todayLeft, summary.unrecorded); assert.equal(todayTotal, summary.total);
+    assert.deepEqual([summary.unrecorded, summary.total], [34, 92]);
+    const status = text(h.render().match(/<div class="gef-status">[\s\S]*?<\/div>/)[0]);
+    assert.equal(status, 'اليوم: باقي 34 طالباً في 3 حلقات من أيام سابقة: باقي 2 في حلقة واحدة يُحسم الفرسان نهائياً بعد يوم الأربعاء');
+});
+
+test('م3: ترتيب الصفوف أ ثم ب ثم ج ثم د ثم هـ؛ والناقص يوم الأحد فقط يأتي بعد ناقص اليوم وقبل المكتمل', () => {
+    assert.deepEqual(harness().model().rows.map(r => r.id), IDS);
+    const list = fixture();
+    delete list.find(s => s.halaqaId === 'd').history['2026-12-13'];
+    assert.deepEqual(harness(list).model().rows.map(r => r.id), ['a', 'b', 'c', 'd', 'e']);
+    // هـ ناقصة الأحد فقط ⇒ تتقدم على د المكتملة رغم ترتيب الحلقات.
+    const other = fixture();
+    delete other.find(s => s.halaqaId === 'e').history['2026-12-13'];
+    assert.deepEqual(harness(other).model().rows.map(r => r.id), ['a', 'b', 'c', 'e', 'd']);
+    // الأكثر باقياً اليوم أولاً: ج تُكمل 11 فيبقى لها 15 فتتقدم على ب (12).
+    const more = fixture();
+    more.filter(s => s.halaqaId === 'c').slice(1, 12).forEach(s => { delete s.history[TODAY]; });
+    assert.deepEqual(harness(more).model().rows.map(r => r.id), ['a', 'c', 'b', 'd', 'e']);
+});
+
+test('م4: خانة اليوم للحلقة ب تفتح التفصيل تحت صفها بملخصه و12 اسماً وزر التذكير في أعلاه و«عرض ما سُمّع (7)» مطوي، والخانة الأخرى تغلق الأولى', () => {
+    const h = harness();
+    h.render();
+    const markup = h.act({ gef: 'cell', halaqa: 'b', date: TODAY });
+    const details = detailOf(markup);
+    assert.equal(details.length, 1);
+    assert.ok(markup.indexOf(details[0]) > markup.indexOf('data-halaqa="b" data-date="2026-12-16"'), 'التفصيل تحت صف ب');
+    assert.ok(markup.indexOf(details[0]) < markup.indexOf('data-halaqa="c" data-date="2026-12-13"'), 'وقبل صف ج');
+    const detail = details[0];
+    assert.match(text(detail), /^ب · الثلاثاء 15-12 إغلاق ×/);
+    assert.match(text(detail), /سُجّل 8 من 20 \(7 سمّعوا، 1 غائب\) · آخر إدخال 21:40/);
+    assert.equal((detail.match(/class="gef-chip"/g) || []).length, 12);
+    assert.match(detail, /لم يُسجَّل بعد \(12\)/);
+    assert.ok(detail.indexOf('gef-remind') < detail.indexOf('gef-chips'), 'زر التذكير في الأعلى');
+    assert.match(detail, /aria-expanded="false">عرض ما سُمّع \(7\)/);
+    assert.doesNotMatch(detail, /class="gef-heard"/);
+    assert.match(cellMarkup(markup, 'b', TODAY), /gef-open[\s\S]*aria-expanded="true"/);
+    const opened = h.act({ gef: 'heard' });
+    assert.match(detailOf(opened)[0], /<ul class="gef-heard">/);
+    assert.match(detailOf(opened)[0], /<li><div class="gef-heard-name">ب طالب 01<\/div><div><b>جديد<\/b> النبإ 1–20 \(ممتاز\)<\/div><div><b>مراجعة<\/b> النازعات 1–42 \(جيد\)<\/div><\/li>/);
+    h.run('quranMeta = null');   // قبل تحميل خريطة المصحف: لا انهيار، والأسماء تبقى بلا أسطر
+    assert.match(detailOf(h.render())[0], /<li><div class="gef-heard-name">ب طالب 01<\/div><\/li>/);
+    const other = h.act({ gef: 'cell', halaqa: 'c', date: TODAY });
+    assert.equal(detailOf(other).length, 1);
+    assert.match(text(detailOf(other)[0]), /^ج · الثلاثاء 15-12/);
+    assert.equal(detailOf(h.act({ gef: 'cell', halaqa: 'c', date: TODAY })).length, 0, 'ضغطها ثانية يطويه');
+    h.act({ gef: 'cell', halaqa: 'c', date: TODAY });
+    assert.equal(detailOf(h.act({ gef: 'close' })).length, 0, '«إغلاق ×» يطويه');
+});
+
+test('م5: زر التذكير رابط واتساب بلا رقم، نصه فيه الحلقة واليوم والتاريخ والأسماء الاثنا عشر، ولا يستدعي أي حفظ', () => {
+    const h = harness();
+    h.render();
+    const detail = detailOf(h.act({ gef: 'cell', halaqa: 'b', date: TODAY }))[0];
+    const href = detail.match(/<a class="gef-remind" href="([^"]+)">رسالة تذكير للمعلم<\/a>/)[1];
+    assert.match(href, /^whatsapp:\/\/send\?text=/);
+    assert.doesNotMatch(href, /phone=/);
+    const message = decodeURIComponent(href.split('text=')[1]);
+    const missing = h.list.filter(s => s.halaqaId === 'b').slice(8).map(s => s.name);
+    assert.equal(message, ['السلام عليكم ورحمة الله وبركاته', 'بقي تسجيل 12 من طلاب حلقة ب لليوم الثلاثاء 15-12:', ...missing,
+        'نأمل إكمال التسجيل قبل نهاية اليوم.', 'جزاكم الله خيراً'].join('\n'));
+    const none = detailOf(h.act({ gef: 'cell', halaqa: 'a', date: TODAY }))[0];
+    assert.equal(decodeURIComponent(none.match(/text=([^"]+)"/)[1]).split('\n')[1], 'لم يُسجَّل اليوم الثلاثاء 15-12 لحلقة أ بعد.');
+    assert.deepEqual(h.state.writes, []);
+});
+
+test('م6: خانة الإثنين للحلقة أ: اسمان وسطر «المعلم لا يسجّل يوماً فائتاً…» وزر ينقل إلى الإنجاز والتحضير والحلقة أ مختارة، بلا زر تذكير', () => {
+    const h = harness();
+    h.render();
+    const detail = detailOf(h.act({ gef: 'cell', halaqa: 'a', date: '2026-12-14' }))[0];
+    assert.equal((detail.match(/class="gef-chip"/g) || []).length, 2);
+    assert.match(detail, /<p>المعلم لا يسجّل يوماً فائتاً\. تسجّله أنت من الإنجاز والتحضير<\/p>/);
+    assert.match(detail, /data-gef="go" data-halaqa="a">افتح الإنجاز والتحضير ←<\/button>/);
+    assert.doesNotMatch(detail, /gef-remind|رسالة تذكير/);
+    h.act({ gef: 'go', halaqa: 'a' });
+    assert.deepEqual(h.state.navigation, ['page-students']);
+    assert.equal(h.run('generalStudentsHalaqa'), 'a');
+    assert.deepEqual(h.state.selected, ['render'], 'الاختيار عبر selectGeneralStudentsHalaqa نفسها');
+    assert.deepEqual(h.state.writes, []);
+});
+
+test('م7: السهم السابق يعرض أسبوع 6-12 إلى 9-12 المحسوم بشكل هادئ وتفصيل بلا زر ولا سطر تسجيل، والتالي يعود ثم يتعطل', () => {
+    const h = harness();
+    h.render();
+    const markup = h.act({ gef: 'week', step: '-7' });
+    const m = h.model();
+    assert.equal(m.weekStart, '2026-12-06'); assert.equal(m.settled, true);
+    assert.match(text(markup.match(/<span class="gef-week">[\s\S]*?<\/span>(?=<button)/)[0]), /^الأسبوع السابق: 6-12 إلى 9-12$/);
+    assert.match(markup, /<div class="gef-status gef-status-done">حُسم هذا الأسبوع<\/div>/);
+    assert.doesNotMatch(markup, /اليوم:|من أيام سابقة|يُحسم الفرسان/);
+    assert.match(cellMarkup(markup, 'c', '2026-12-09'), /class="gef-cell gef-left"[\s\S]*باقي 1/);
+    assert.doesNotMatch(markup, /gef-past"|gef-none-past|gef-none-today|gef-today/);
+    const detail = detailOf(h.act({ gef: 'cell', halaqa: 'c', date: '2026-12-09' }))[0];
+    assert.doesNotMatch(detail, /gef-remind|gef-past-action|الإنجاز والتحضير/);
+    assert.match(detail, /لم يُسجَّل بعد \(1\)/);
+    const back = h.act({ gef: 'week', step: '7' });
+    assert.equal(h.model().weekStart, '2026-12-13');
+    assert.match(back, /data-step="7" aria-label="الأسبوع التالي" disabled>/);
+    h.act({ gef: 'week', step: '7' });
+    assert.equal(h.model().weekStart, '2026-12-13', 'لا يتجاوز الأسبوع الجاري');
+});
+
+test('م8: السابق يتعطل عند أسبوع بداية الفصل، وأيام ذلك الأسبوع قبل بداية الفصل لا تظهر أعمدة', () => {
+    const h = harness();
+    h.render(); h.act({ gef: 'week', step: '-7' });
+    const markup = h.act({ gef: 'week', step: '-7' });
+    const m = h.model();
+    assert.equal(m.weekStart, '2026-11-29');
+    assert.deepEqual(m.days.map(d => d.date), ['2026-12-01', '2026-12-02']);
+    assert.equal(m.canPrevious, false);
+    assert.match(markup, /data-step="-7" aria-label="الأسبوع السابق" disabled>/);
+    assert.equal((markup.match(/<th scope="col">/g) || []).length, 2);
+    assert.match(text(markup.match(/<span class="gef-week">[\s\S]*?<\/span>(?=<button)/)[0]), /^أسبوع: 1-12 إلى 2-12$/);
+    h.act({ gef: 'week', step: '-7' });
+    assert.equal(h.model().weekStart, '2026-11-29');
+});
+
+test('م9: يوم إجازة من التقويم داخل الأسبوع عموده «إجازة» غير قابل للضغط ولا يدخل في أي عدّ؛ والإجازة في عطلة أسبوعية لا تظهر', () => {
+    const h = harness();
+    h.state.season.calendar.push({ from: '2026-12-14', to: '2026-12-14', name: 'إجازة وهمية' }, { from: '2026-12-17', to: '2026-12-17', name: 'خميس' });
+    const m = h.model(), markup = h.render();
+    assert.deepEqual(m.days.map(d => [d.date, d.kind]), [['2026-12-13', 'school'], ['2026-12-14', 'holiday'], [TODAY, 'school'], ['2026-12-16', 'school']]);
+    assert.ok(m.rows.every(r => r.cells[1].kind === 'holiday' && r.cells[1].total === 0 && r.cells[1].left === 0));
+    assert.equal(m.status.past, '');
+    assert.equal(m.status.today, 'اليوم: باقي 34 طالباً في 3 حلقات');
+    assert.equal((markup.match(/<span class="gef-cell gef-holiday">إجازة<\/span>/g) || []).length, 5);
+    assert.doesNotMatch(markup, /data-date="2026-12-14"/);
+    assert.doesNotMatch(markup, /2026-12-17|17-12/);
+});
+
+test('م10: طالب أول يوم له في السجل هو الإثنين لا يُحسب يوم الأحد في المقام ولا في الباقي', () => {
+    const list = fixture();
+    list.push({ id: 999, name: 'د طالب جديد', halaqaId: 'd', history: { '2026-12-14': { attended: true }, [TODAY]: { attended: true } } });
+    const m = harness(list).model();
+    assert.deepEqual([cellOf(m, 'd', '2026-12-13').total, cellOf(m, 'd', '2026-12-13').left, cellOf(m, 'd', '2026-12-13').kind], [18, 0, 'ok']);
+    assert.equal(cellOf(m, 'd', '2026-12-14').total, 19);
+    assert.equal(rowOf(m, 'd').pastLeft, 0);
+});
+
+test('م11: صباح الأربعاء بلا تسجيل: خانات اليوم «لم تبدأ» بلا تعبئة وسطر «لم يبدأ التسجيل بعد»، والحلقة الفائتة كلها بالتعبئة القوية', () => {
+    const h = harness(fixture(), '2026-12-16'), m = h.model(), markup = h.render();
+    assert.equal(m.status.today, 'اليوم: لم يبدأ التسجيل بعد');
+    assert.ok(IDS.every(id => cellOf(m, id, '2026-12-16').kind === 'none'));
+    for (const id of IDS) assert.match(cellMarkup(markup, id, '2026-12-16'), /class="gef-cell gef-none-today"/);
+    assert.equal(cellOf(m, 'a', TODAY).kind, 'none');
+    assert.match(cellMarkup(markup, 'a', TODAY), /class="gef-cell gef-none-past"/);
+    assert.match(cellMarkup(markup, 'b', TODAY), /class="gef-cell gef-past"/);
+    assert.equal(m.status.past, 'من أيام سابقة: باقي 36 في 3 حلقات');
+    assert.deepEqual(m.rows.map(r => r.id), IDS, 'كل الحلقات «لم تبدأ» اليوم؛ الأكثر فائتاً أولاً ثم ترتيب الحلقات');
+});
+
+test('م12: حفظ تسجيل لطالب يغيّر الخانة وسطر الحال عند إعادة رسم الرئيسية بلا إعادة تحميل', () => {
+    const h = harness();
+    let markup = h.render();
+    h.act({ gef: 'cell', halaqa: 'b', date: TODAY });
+    const student = h.list.find(s => s.halaqaId === 'b' && !s.history[TODAY]);
+    student.history[TODAY] = { attended: true };   // ما يتركه الحفظ في الذاكرة ثم updateAllUIs ← renderHomeDashboard ← renderGeneralHome
+    markup = h.render();
+    assert.match(cellMarkup(markup, 'b', TODAY), /باقي 11/);
+    assert.match(markup, /اليوم: <b>باقي 33 طالباً في 3 حلقات<\/b>/);
+    assert.match(text(detailOf(markup)[0]), /سُجّل 9 من 20 \(7 سمّعوا، 1 غائب، 1 حاضر بلا تسميع\)/, 'التفصيل المفتوح يبقى ويتحدّث');
+    assert.match(h.element('generalTodayCard').innerHTML, />33<\/b><span>لم يُسجَّل/);
+    assert.match(source('updateAllUIs'), /renderHomeDashboard\(\)/);
+    assert.match(source('renderHomeDashboard'), /renderGeneralHome\(\)/);
+    assert.match(source('renderGeneralHome'), /teacherFollowupRender\(\)/);
+});
+
+test('م13 (ساكن؛ القياس الحقيقي على 1280 و390 لوكيل التصوير): قائمة الحضور في غلاف يتمرر حول fieldset، والحفظ ما زال يعطّل fieldset', () => {
+    const modal = between('<div id="generalAbsenceModal"', '<!-- نافذة إعدادات مواقيت البومودورو -->');
+    assert.match(modal, /<div class="gef-absence-scroll[^"]*"><fieldset id="generalAbsenceRows" class="p-5 space-y-3 min-w-0"><\/fieldset><\/div>/);
+    assert.match(modal, /flex flex-col max-h-\[90vh\] overflow-hidden/);
+    assert.match(html, /\.gef-absence-scroll \{ flex:1 1 auto; min-height:0; overflow-y:auto; \}/);
+    assert.doesNotMatch(modal, /<fieldset[^>]*overflow-y-auto/);
+    const save = source('saveGeneralAbsence');
+    assert.match(save, /\['generalAbsenceDate', 'generalAbsenceHalaqa', 'generalAbsenceRows'\]\.map\(id => document\.getElementById\(id\)\)/);
+    assert.match(save, /\.disabled = /);
+});
+
+test('م14: بطاقة «اليوم حتى الآن» بلا أزرار أيام فائتة، وأرقامها وزر «أكمل التسجيل» كما كانت', () => {
+    const h = harness();
+    h.render();
+    const card = h.element('generalTodayCard').innerHTML;
+    assert.doesNotMatch(card, /gh-past-day|data-past-index|والإثنين/);
+    assert.match(card, />57<\/b><span>حضر<\/span><\/div><small>من 92/);
+    assert.match(card, />1<\/b><span>غاب<\/span><\/div><small>بعذر 1 · بغير 0/);
+    assert.match(card, />34<\/b><span>لم يُسجَّل<\/span>/);
+    assert.match(card, /onclick="goHome\('page-students'\)"[\s\S]*أكمل التسجيل ←/);
+    assert.doesNotMatch(source('renderGeneralHome'), /getGeneralUnrecordedDays|data-past-index|pastDays/);
+    assert.doesNotMatch(source('generalTodayCardHtml'), /gh-past-day|pastDays/);
+    assert.match(source('openGeneralAbsenceModal'), /generalAbsenceModal/, 'النافذة ودوالها باقية');
+});
+
+test('م15: الموسم المؤرشف أو التقويم غير المكتمل يخفي القسم', () => {
+    const h = harness();
+    h.render();
+    assert.equal(h.element('teacherFollowupSection').style.display, '');
+    h.state.archived = true; h.render();
+    assert.equal(h.element('teacherFollowupSection').style.display, 'none'); assert.equal(h.content(), '');
+    h.state.archived = false; delete h.state.season.calendar; h.render();
+    assert.equal(h.element('teacherFollowupSection').style.display, 'none'); assert.equal(h.content(), '');
+    assert.equal(h.element('generalTodayCard').style.display, 'none', 'بالشروط نفسها التي تظهر بها البطاقة');
+    const section = between('<section id="teacherFollowupSection"', '<section aria-labelledby="generalFollowupTitle">');
+    assert.ok(html.indexOf('<section id="generalTodayCard"') < html.indexOf(section), 'تحت بطاقة اليوم');
+    assert.match(html, /body\.program-general #teacherFollowupSection \{ order:2;/);
+    assert.match(section, /<h2 id="teacherFollowupTitle" class="gh-section-title">متابعة إدخال المعلمين <span class="general-help" title="[^"]+">؟<\/span><\/h2>/);
+});
+
+test('م16 (ساكن؛ القياس الحقيقي على 390 لوكيل التصوير): الجدول ثابت التخطيط، والخانة 44 فأكثر، ولا خط دون 13', () => {
+    const css = between('<style id="teacherFollowupStyles">', '</style>');
+    assert.match(css, /\.gef-table \{[^}]*table-layout:fixed/);
+    const media = css.slice(css.indexOf('@media (max-width:600px)'));
+    assert.ok(media.length > 20, 'قاعدة الجوال');
+    assert.match(css, /\.gef-cell \{[^}]*min-height:44px/);
+    assert.match(media, /\.gef-cell \{[^}]*min-height:52px/);
+    assert.match(media, /th\.gef-name-head \{ width:84px;/);
+    for (const [, size] of css.matchAll(/font(?:-size)?:\s*(?:\d+\s+)?(\d+)px/g)) assert.ok(Number(size) >= 13, 'خط ' + size);
+    for (const rule of ['.gef-arrow {', '.gef-detail-close {', '.gef-heard-toggle {', '.gef-secondary {', '.gef-remind {'])
+        assert.match(css.slice(css.indexOf(rule)), /^[^}]*(?:min-)?height:44px/, rule);
+});
+
+test('م17: القسم كله لا يكتب: لا saveData ولا دالة كتابة من مخزن البرامج، ولا يفتح نافذة تسجيل', () => {
+    const segment = between('function teacherFollowupWeekModel(', '// END teacher-followup section');
+    assert.doesNotMatch(segment, /saveData|setDoc|updateDoc|deleteDoc|writeBatch|runTransaction|almahraPrograms\.(?!getCurrentSeason\b|getCurrentSeasonId\b|isCurrentSeasonArchived\b)\w+|openGeneralAbsenceModal|saveGeneral|almahraData/);
+    const h = harness();
+    h.render();
+    for (const data of [{ gef: 'cell', halaqa: 'b', date: TODAY }, { gef: 'heard' }, { gef: 'cell', halaqa: 'a', date: '2026-12-14' }, { gef: 'go', halaqa: 'a' },
+        { gef: 'close' }, { gef: 'week', step: '-7' }, { gef: 'week', step: '7' }]) h.act(data);
+    assert.deepEqual(h.state.writes, []);
+    assert.deepEqual(copy(h.list), copy(harness().list), 'بيانات الطلاب بلا تغيير');
+});
+
+test('م18 (حارس): بصمات الملفات المحمية الستة كما في supervisor-edit-card.md القسم 3', () => {
+    const expected = { 'firestore.rules': 'a9243fc5', 'general-points.js': 'fd997544', 'programs-store.js': '32553e67',
+        'tv.js': '6fec8cd6', 'data-store.js': '39ea7ae8', 'auth.js': '24ec1111' };
+    for (const [file, prefix] of Object.entries(expected))
+        assert.ok(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').startsWith(prefix), file);
+});

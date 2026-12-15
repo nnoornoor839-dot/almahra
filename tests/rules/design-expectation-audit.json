@@ -15640,7 +15640,8 @@
     "37": "الدفعة 12: نقرة الماوس والسابق في الإعلان، قفل السلوك للمعلم، ترقبوا من الأربعاء، لوحة التشغيل في الرئيسية، ورسالة ولي الأمر المختصرة؛ الحسم والقفل والكتابة القائمة بلا تغيير",
     "38": "القريب: قراءة المرحلة 0 وإدخال المرحلة أ ونقاطها وفرسانها (2026-12-11)",
     "39": "القريب عند انتقال السور وتحصين الإعدادات (2026-12-13)",
-    "40": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)"
+    "40": "أداة التسجيلات عند المشرف: حذف وتعديل أيام الأسبوع الجاري الماضية (2026-12-14)",
+    "41": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)"
   },
   "files": [
     {
@@ -55395,6 +55396,1216 @@
       {
         "file": "tests/supervisor-edit-local.test.cjs",
         "sha256": "2dda880115b29a14220b77977bbca977fec5cacb174d7cec2f84de40c9bf6a6b"
+      }
+    ]
+  },
+  "teacherFollowup": {
+    "category": 41,
+    "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+    "baseline": "f55f5cd",
+    "changes": [
+      {
+        "file": "index.html",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "a2e999a145a4fefc9f3b08aba98b4baba3dc10de02dfa8d82271931adf9c5047",
+        "sha256": "28045875dfd6b468e5c6c73b294296c85c90c10be7064a240f3d96523874b8b2",
+        "hunks": [
+          {
+            "oldLine": 1619,
+            "newLine": 1619,
+            "before": [],
+            "after": [
+              "<style id=\"teacherFollowupStyles\">",
+              "/* «متابعة إدخال المعلمين» (المخطط المعتمد 2026-12-15): ألوان الصفحة الخضراء والذهبية ودرجاتها فقط. */",
+              "body.program-general #teacherFollowupSection { order:2; min-width:0; }",
+              "#teacherFollowupTitle { display:flex; align-items:center; gap:8px; }",
+              ".gef-card { background:var(--general-surface); border:1px solid var(--general-line); border-radius:12px; padding:24px; min-width:0; }",
+              ".gef-weekbar { display:flex; align-items:center; gap:12px; }",
+              ".gef-arrow { width:44px; height:44px; flex:none; border:1px solid var(--general-line); border-radius:8px; background:var(--general-surface); color:var(--general-brand); display:grid; place-items:center; cursor:pointer; padding:0; }",
+              ".gef-arrow svg { width:18px; height:18px; }",
+              ".gef-arrow:disabled { color:color-mix(in srgb, var(--general-muted) 45%, var(--general-surface)); background:var(--general-canvas); cursor:default; }",
+              ".gef-week { font-size:16px; font-weight:600; color:var(--general-ink); }",
+              ".gef-status { margin:16px 0; padding:10px 14px; border-radius:8px; background:var(--general-pending-bg); color:var(--general-ink); font-size:14px; line-height:1.7; }",
+              ".gef-status p { margin:0; }",
+              ".gef-status b { color:var(--general-pending); font-weight:700; }",
+              ".gef-status b.gef-good { color:var(--general-brand); }",
+              ".gef-status .gef-freeze { font-size:13px; color:var(--general-muted); }",
+              ".gef-status.gef-status-done { background:var(--general-soft); color:var(--general-brand); font-weight:600; }",
+              ".gef-table { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; border:1px solid var(--general-line); border-radius:12px; overflow:hidden; }",
+              ".gef-table th { background:var(--general-canvas); color:var(--general-muted); font-size:13px; font-weight:400; padding:10px 8px; border-bottom:1px solid var(--general-line); vertical-align:bottom; text-align:center; }",
+              ".gef-table th.gef-name-head { text-align:start; padding-inline-start:20px; width:240px; }",
+              ".gef-day-name { display:block; font-size:14px; font-weight:600; color:var(--general-ink); }",
+              ".gef-date { display:block; font-size:13px; }",
+              ".gef-today-pill { display:inline-block; margin-bottom:4px; padding:0 10px; border-radius:6px; background:var(--general-brand); color:var(--general-surface); font-size:13px; font-weight:600; line-height:22px; }",
+              ".gef-table td { padding:8px; border-bottom:1px solid var(--general-line); vertical-align:middle; }",
+              ".gef-table tbody tr:last-child td { border-bottom:0; }",
+              ".gef-table th.gef-today, .gef-table td.gef-today { background:var(--general-soft); border-inline:2px solid var(--general-brand); }",
+              ".gef-table th.gef-today { border-top:2px solid var(--general-brand); }",
+              ".gef-table th.gef-today .gef-day-name { color:var(--general-brand); }",
+              ".gef-table tr.gef-last td.gef-today { border-bottom:2px solid var(--general-brand); }",
+              ".gef-table td.gef-name-cell { padding-inline-start:20px; }",
+              ".gef-halaqa { font-size:15px; font-weight:600; color:var(--general-ink); }",
+              ".gef-teacher { font-size:13px; color:var(--general-muted); }",
+              ".gef-cell { position:relative; width:100%; min-height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 22px; font:600 14px var(--general-font); border:1px solid transparent; background:transparent; white-space:nowrap; }",
+              "button.gef-cell { cursor:pointer; }",
+              ".gef-chev { position:absolute; inset-inline-end:8px; top:50%; width:14px; height:14px; margin-top:-7px; opacity:.75; }",
+              ".gef-cell.gef-ok { background:var(--general-soft); color:var(--general-brand); font-weight:400; }",
+              ".gef-cell.gef-ok .gef-check { font-weight:700; }",
+              ".gef-cell.gef-left { background:var(--general-pending-bg); color:var(--general-pending); border-color:color-mix(in srgb, var(--general-pending) 30%, var(--general-pending-bg)); font-weight:700; }",
+              ".gef-cell.gef-past { background:var(--general-pending-bg); color:var(--gold-900); border:1.5px solid var(--general-pending); font-weight:700; }",
+              ".gef-cell.gef-none-today { background:transparent; color:var(--general-pending); border:2px solid var(--general-pending); font-weight:700; }",
+              ".gef-cell.gef-none-past { background:var(--general-pending); color:var(--general-surface); border:2px solid var(--gold-900); font-weight:700; }",
+              ".gef-cell.gef-future { color:color-mix(in srgb, var(--general-muted) 45%, var(--general-surface)); font-weight:400; }",
+              ".gef-cell.gef-holiday { color:var(--general-muted); font-weight:400; opacity:.65; }",
+              ".gef-cell.gef-open { box-shadow:0 0 0 3px var(--general-surface), 0 0 0 5px var(--general-brand); }",
+              ".gef-table tr.gef-detail-row td { padding:0 8px 12px; background:var(--general-surface); }",
+              ".gef-detail { border:1px solid var(--general-line); border-top:3px solid var(--general-brand); border-radius:10px; background:var(--general-canvas); padding:16px 24px 20px; }",
+              ".gef-detail-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }",
+              ".gef-detail-title { font-size:16px; font-weight:700; color:var(--general-ink); }",
+              ".gef-detail-close { min-height:44px; min-width:44px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:var(--general-muted); font:600 14px var(--general-font); cursor:pointer; }",
+              ".gef-detail-meta { font-size:14px; color:var(--general-muted); }",
+              ".gef-detail-meta b { color:var(--general-ink); font-weight:600; }",
+              ".gef-remind { margin-top:12px; height:44px; padding:0 20px; border-radius:8px; background:var(--general-brand); color:var(--general-surface); font:600 14px var(--general-font); display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }",
+              ".gef-detail-sec { margin-top:16px; }",
+              ".gef-detail-heading { font-size:14px; font-weight:700; margin-bottom:8px; color:var(--general-pending); }",
+              ".gef-chips { display:flex; flex-wrap:wrap; gap:6px; }",
+              ".gef-chip { font-size:13px; padding:3px 10px; border-radius:6px; background:var(--general-pending-bg); color:var(--general-pending); border:1px solid color-mix(in srgb, var(--general-pending) 22%, var(--general-pending-bg)); }",
+              ".gef-heard-toggle { margin-top:12px; min-height:44px; display:inline-flex; align-items:center; gap:6px; padding:0 4px; border:0; background:none; color:var(--general-brand); font:700 14px var(--general-font); cursor:pointer; }",
+              ".gef-heard-toggle svg { width:14px; height:14px; }",
+              ".gef-heard { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:32px; }",
+              ".gef-heard li { padding:10px 0; border-top:1px solid var(--general-line); font-size:13px; line-height:1.7; color:var(--general-muted); }",
+              ".gef-heard .gef-heard-name { font-size:14px; font-weight:700; color:var(--general-ink); }",
+              ".gef-heard li b { color:var(--general-ink); font-weight:600; }",
+              ".gef-past-action { margin-top:16px; padding:10px 14px; border-radius:8px; background:var(--general-pending-bg); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }",
+              ".gef-past-action p { margin:0; color:var(--general-pending); font-size:14px; font-weight:600; }",
+              ".gef-secondary { height:44px; padding:0 16px; border:1.5px solid var(--general-brand); border-radius:8px; background:var(--general-surface); color:var(--general-brand); font:600 14px var(--general-font); cursor:pointer; white-space:nowrap; }",
+              "/* نافذة «حضور وغياب الحلقة»: الغلاف يتمرر، ويبقى fieldset لأن الحفظ يعطّل به الحقول. */",
+              ".gef-absence-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; }",
+              "@media (max-width:600px) {",
+              "  .gef-card { padding:12px; }",
+              "  .gef-weekbar { gap:8px; }",
+              "  .gef-week { flex:1; text-align:center; font-size:14px; }",
+              "  .gef-status { font-size:13px; margin:12px 0; padding:8px 10px; }",
+              "  .gef-table th { padding:8px 2px; }",
+              "  .gef-table th.gef-name-head { width:84px; padding-inline-start:8px; }",
+              "  .gef-day-name { font-size:13px; }",
+              "  .gef-today-pill { padding:0 6px; line-height:20px; }",
+              "  .gef-table td { padding:6px 2px; }",
+              "  .gef-table td.gef-name-cell { padding-inline-start:8px; }",
+              "  .gef-halaqa { font-size:14px; line-height:1.5; }",
+              "  .gef-teacher { line-height:1.45; overflow-wrap:anywhere; }",
+              "  .gef-cell { min-height:52px; font-size:13px; flex-direction:column; gap:0; border-radius:7px; padding:4px 1px 14px; line-height:1.3; text-align:center; white-space:normal; }",
+              "  .gef-chev { top:auto; bottom:2px; margin-top:0; inset-inline-end:auto; left:50%; margin-left:-6px; width:12px; height:12px; }",
+              "  .gef-table tr.gef-detail-row td { padding:0 4px 10px; }",
+              "  .gef-detail { padding:10px 12px 14px; }",
+              "  .gef-detail-title { font-size:15px; }",
+              "  .gef-detail-meta { font-size:13px; }",
+              "  .gef-remind, .gef-secondary { width:100%; }",
+              "  .gef-past-action { flex-direction:column; align-items:stretch; }",
+              "  .gef-past-action p { font-size:13px; }",
+              "  .gef-heard { grid-template-columns:1fr; }",
+              "}",
+              "</style>"
+            ]
+          },
+          {
+            "oldLine": 1755,
+            "newLine": 1846,
+            "before": [],
+            "after": [
+              "                <section id=\"teacherFollowupSection\" class=\"gef-section\" aria-labelledby=\"teacherFollowupTitle\">",
+              "                    <h2 id=\"teacherFollowupTitle\" class=\"gh-section-title\">متابعة إدخال المعلمين <span class=\"general-help\" title=\"لكل حلقة ولكل يوم دراسي: هل اكتمل الإدخال، وكم بقي، ومن بقي.\">؟</span></h2>",
+              "                    <div id=\"teacherFollowupContent\" class=\"gef-card\"></div>",
+              "                </section>"
+            ]
+          },
+          {
+            "oldLine": 3213,
+            "newLine": 3308,
+            "before": [
+              "            <fieldset id=\"generalAbsenceRows\" class=\"p-5 overflow-y-auto space-y-3 min-w-0\"></fieldset>"
+            ],
+            "after": [
+              "            <div class=\"gef-absence-scroll overflow-y-auto min-h-0 min-w-0\"><fieldset id=\"generalAbsenceRows\" class=\"p-5 space-y-3 min-w-0\"></fieldset></div>"
+            ]
+          },
+          {
+            "oldLine": 7400,
+            "newLine": 7495,
+            "before": [
+              "        function generalTodayCardHtml(summary, pastDays = []) {"
+            ],
+            "after": [
+              "        function generalTodayCardHtml(summary) {"
+            ]
+          },
+          {
+            "oldLine": 7403,
+            "newLine": 7498,
+            "before": [
+              "            const past = pastDays.map(({ dateStr, count }, i) => `<button class=\"gh-past-day\" type=\"button\" data-past-index=\"${i}\">و${ALL_DAY_NAMES[schoolCivilDate(dateStr).getDay()]} ${num(count)} ←</button>`).join('');",
+              "            if (summary.holiday) return head + '<p class=\"gh-empty\">اليوم إجازة</p>' + past;"
+            ],
+            "after": [
+              "            if (summary.holiday) return head + '<p class=\"gh-empty\">اليوم إجازة</p>';"
+            ]
+          },
+          {
+            "oldLine": 7410,
+            "newLine": 7504,
+            "before": [
+              "                    : '<b>✓</b><span>اكتمل التسجيل</span><small>لا أحد ينتظر</small>'}${past}</div>"
+            ],
+            "after": [
+              "                    : '<b>✓</b><span>اكتمل التسجيل</span><small>لا أحد ينتظر</small>'}</div>"
+            ]
+          },
+          {
+            "oldLine": 7834,
+            "newLine": 7928,
+            "before": [],
+            "after": [
+              "        // «متابعة إدخال المعلمين»: قراءة نقية واحدة تبني نموذج الأسبوع (الأعمدة والصفوف والخانات وسطر الحال).",
+              "        // كل مدخل يصلها معاملاً؛ لا تقرأ من الصفحة ولا تكتب. حال الطالب من attendanceForDate (getAttendanceState) كما هي،",
+              "        // والمحسوبون كما في generalTodaySummary: حلقة فعّالة، واليوم لا يسبق بداية الطالب.",
+              "        function teacherFollowupWeekModel({ weekStart, today, termStart, settings, students, frozenWeeks, schoolDayInfo, attendanceForDate, startForStudent, entryLabel }) {",
+              "            const DAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];",
+              "            const add = (date, n) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };",
+              "            const weekday = date => new Date(date + 'T12:00:00Z').getUTCDay();",
+              "            const sunday = date => add(date, -weekday(date));",
+              "            const working = new Set(settings.workingDays || []);",
+              "            const kindOrder = { new: 0, near: 1, review: 2 };",
+              "            const byName = (a, b) => String(a).localeCompare(String(b), 'ar');",
+              "            // عمود لكل يوم دراسي، ولإجازة التقويم إن وقعت في يوم عمل؛ ما قبل الفصل وبعده لا يظهر.",
+              "            const days = [0, 1, 2, 3, 4, 5, 6].map(i => add(weekStart, i)).map(date => {",
+              "                const info = schoolDayInfo(date);",
+              "                const kind = info.isSchoolDay ? 'school' : info.reason === 'holiday' && working.has(weekday(date)) ? 'holiday' : '';",
+              "                return kind ? { date, name: DAY_NAMES[weekday(date)], kind, isToday: kind === 'school' && date === today } : null;",
+              "            }).filter(Boolean);",
+              "            const todayIndex = days.findIndex(day => day.isToday);",
+              "            const settled = !!frozenWeeks?.[weekStart];",
+              "            const current = weekStart === sunday(today);",
+              "            const rows = (settings.halaqas || []).filter(h => h.active === true).map((halaqa, order) => {",
+              "                const teacher = (settings.teachers || []).find(t => t.id === halaqa.teacherId);",
+              "                const members = (students || []).filter(s => s.halaqaId === halaqa.id);",
+              "                const cells = days.map(day => {",
+              "                    const cell = { date: day.date, kind: day.kind, total: 0, left: 0, recorded: 0, recited: 0, absent: 0, presentOnly: 0, missing: [], heard: [], lastAt: null };",
+              "                    if (day.kind === 'holiday') return cell;",
+              "                    if (day.date > today) { cell.kind = 'future'; return cell; }",
+              "                    for (const student of members) {",
+              "                        if (day.date < startForStudent(student)) continue;",
+              "                        cell.total++;",
+              "                        const state = attendanceForDate(student, day.date).state;",
+              "                        if (state === 'unrecorded') { cell.left++; cell.missing.push(student.name); continue; }",
+              "                        cell.recorded++;",
+              "                        const entries = Object.values(student.history?.[day.date]?.entries || {}).filter(Boolean);",
+              "                        if (state === 'absent') cell.absent++;",
+              "                        else if (!entries.length) cell.presentOnly++;",
+              "                        if (!entries.length) continue;",
+              "                        cell.recited++;",
+              "                        cell.heard.push({ name: student.name, lines: entries.filter(e => Object.hasOwn(kindOrder, e.kind))",
+              "                            .sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind]).map(entryLabel).filter(Boolean) });",
+              "                        for (const entry of entries) {",
+              "                            const at = Number(entry.at);",
+              "                            if (Number.isFinite(at) && at > 0 && (cell.lastAt === null || at > cell.lastAt)) cell.lastAt = at;",
+              "                        }",
+              "                    }",
+              "                    cell.missing.sort(byName);",
+              "                    cell.heard.sort((a, b) => byName(a.name, b.name));",
+              "                    cell.kind = !cell.total ? 'empty' : !cell.left ? 'ok' : cell.recorded ? 'left' : 'none';",
+              "                    return cell;",
+              "                });",
+              "                const todayCell = todayIndex < 0 ? null : cells[todayIndex];",
+              "                const pastLeft = cells.filter(c => c.date < today).reduce((n, c) => n + c.left, 0);",
+              "                return { id: halaqa.id, name: halaqa.name, teacher: teacher?.name || 'معلم غير موجود', order, cells,",
+              "                    todayKind: todayCell?.kind || '', todayLeft: todayCell?.left || 0, pastLeft };",
+              "            });",
+              "            // الناقص اليوم أولاً («لم تبدأ» ثم الأكثر باقياً)، ثم من عنده ناقص فائت فقط (الأكثر أولاً)، ثم المكتمل بترتيب الحلقات.",
+              "            const rank = row => row.todayKind === 'none' ? 0 : row.todayKind === 'left' ? 1 : row.pastLeft ? 2 : 3;",
+              "            rows.sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? b.todayLeft - a.todayLeft : 0) || b.pastLeft - a.pastLeft || a.order - b.order);",
+              "            const circles = n => n === 1 ? 'في حلقة واحدة' : n === 2 ? 'في حلقتين' : `في ${n} حلقات`;",
+              "            const status = { settled, today: '', past: '', freeze: '' };",
+              "            if (!settled) {",
+              "                if (current && todayIndex >= 0) {",
+              "                    const todayCells = rows.map(row => row.cells[todayIndex]);",
+              "                    const waiting = todayCells.filter(c => c.left > 0);",
+              "                    status.today = !waiting.length ? 'اليوم: اكتمل التسجيل'",
+              "                        : todayCells.some(c => c.recorded > 0) ? `اليوم: باقي ${waiting.reduce((n, c) => n + c.left, 0)} طالباً ${circles(waiting.length)}`",
+              "                        : 'اليوم: لم يبدأ التسجيل بعد';",
+              "                }",
+              "                const pastRows = rows.filter(row => row.pastLeft > 0);",
+              "                if (pastRows.length) status.past = `من أيام سابقة: باقي ${pastRows.reduce((n, row) => n + row.pastLeft, 0)} ${circles(pastRows.length)}`;",
+              "                // آخر يوم في أسبوع الفرسان كما في knightsEndedWeeks: بداية الأسبوع + 3.",
+              "                status.freeze = `يُحسم الفرسان نهائياً بعد يوم ${DAY_NAMES[weekday(add(weekStart, 3))]}`;",
+              "            }",
+              "            const schoolDays = days.filter(day => day.kind === 'school');",
+              "            const span = schoolDays.length ? schoolDays : days;",
+              "            const week = { label: current ? 'هذا الأسبوع' : weekStart === add(sunday(today), -7) ? 'الأسبوع السابق' : 'أسبوع',",
+              "                from: span[0]?.date || '', to: span.at(-1)?.date || '' };",
+              "            return { weekStart, today, current, settled, days, todayIndex, rows, status, week,",
+              "                canPrevious: !!termStart && weekStart > sunday(termStart), canNext: weekStart < sunday(today) };",
+              "        }",
+              "        // END teacher-followup pure model",
+              "",
+              "        let teacherFollowupView = { context: '', weekStart: '', open: null, heardOpen: false };",
+              "        const teacherFollowupWestern = value => String(value ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));",
+              "        const teacherFollowupShortDate = date => `${Number(date.slice(8, 10))}-${Number(date.slice(5, 7))}`;",
+              "        const teacherFollowupDateHtml = date => `<bdi dir=\"ltr\">${teacherFollowupShortDate(date)}</bdi>`;",
+              "        const teacherFollowupChevron = up => `<svg class=\"gef-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"${up ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'}\"/></svg>`;",
+              "        function teacherFollowupHalaqaWord(name) {",
+              "            const clean = teacherFollowupWestern(name).trim();",
+              "            return /^حلقة(?:\\s|$)/.test(clean) ? clean : 'حلقة ' + clean;",
+              "        }",
+              "        // نص رسالة التذكير (القرار 3 في القسم 10 من البطاقة). فتح واتساب فقط بلا رقم ولا إرسال ولا كتابة.",
+              "        function teacherFollowupReminderText(row, cell, day) {",
+              "            const halaqa = teacherFollowupHalaqaWord(row.name), date = teacherFollowupShortDate(day.date);",
+              "            const body = cell.kind === 'none' ? `لم يُسجَّل اليوم ${day.name} ${date} ل${halaqa} بعد.`",
+              "                : `بقي تسجيل ${cell.left} من طلاب ${halaqa} لليوم ${day.name} ${date}:\\n${cell.missing.map(teacherFollowupWestern).join('\\n')}`;",
+              "            return `السلام عليكم ورحمة الله وبركاته\\n${body}\\nنأمل إكمال التسجيل قبل نهاية اليوم.\\nجزاكم الله خيراً`;",
+              "        }",
+              "        function teacherFollowupCellHtml(row, cell, day, model, open) {",
+              "            if (cell.kind === 'holiday') return '<span class=\"gef-cell gef-holiday\">إجازة</span>';",
+              "            if (cell.kind === 'future' || cell.kind === 'empty') return `<span class=\"gef-cell gef-future\" aria-label=\"${cell.kind === 'future' ? 'لم يأتِ' : 'لا طلاب'}\">—</span>`;",
+              "            const tone = cell.kind === 'ok' ? 'gef-ok' : model.settled ? 'gef-left'",
+              "                : cell.kind === 'none' ? (day.isToday ? 'gef-none-today' : 'gef-none-past') : (day.isToday ? 'gef-left' : 'gef-past');",
+              "            const label = cell.kind === 'ok' ? '<span><span class=\"gef-check\">✓</span> اكتمل</span>' : `<span>${cell.kind === 'none' ? 'لم تبدأ' : 'باقي ' + cell.left}</span>`;",
+              "            const spoken = cell.kind === 'ok' ? 'اكتمل' : cell.kind === 'none' ? 'لم تبدأ' : 'باقي ' + cell.left;",
+              "            return `<button type=\"button\" class=\"gef-cell ${tone}${open ? ' gef-open' : ''}\" data-gef=\"cell\" data-halaqa=\"${escapeHTML(String(row.id))}\" data-date=\"${cell.date}\" aria-expanded=\"${open}\" aria-label=\"${escapeHTML(teacherFollowupWestern(row.name))} · ${day.name}: ${spoken}\">${label}${teacherFollowupChevron(open)}</button>`;",
+              "        }",
+              "        function teacherFollowupDetailHtml(row, cell, day, model, heardOpen) {",
+              "            const time = cell.lastAt === null ? '' : new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(cell.lastAt));",
+              "            const parts = [`<b>${cell.recited}</b> سمّعوا`, `<b>${cell.absent}</b> غائب`].concat(cell.presentOnly ? [`<b>${cell.presentOnly}</b> حاضر بلا تسميع`] : []);",
+              "            const remind = !model.settled && day.isToday && cell.left > 0",
+              "                ? `<a class=\"gef-remind\" href=\"whatsapp://send?text=${encodeURIComponent(teacherFollowupReminderText(row, cell, day))}\">رسالة تذكير للمعلم</a>` : '';",
+              "            const missing = cell.left ? `<div class=\"gef-detail-sec\"><div class=\"gef-detail-heading\">لم يُسجَّل بعد (${cell.left})</div><div class=\"gef-chips\">${cell.missing.map(name => `<span class=\"gef-chip\">${escapeHTML(teacherFollowupWestern(name))}</span>`).join('')}</div></div>` : '';",
+              "            const lineHtml = label => { const text = escapeHTML(teacherFollowupWestern(label)), cut = text.indexOf(' '); return cut < 0 ? `<b>${text}</b>` : `<b>${text.slice(0, cut)}</b>${text.slice(cut)}`; };",
+              "            const heard = !cell.recited ? '' : `<button type=\"button\" class=\"gef-heard-toggle\" data-gef=\"heard\" aria-expanded=\"${heardOpen}\">${heardOpen ? 'ما سُمّع' : 'عرض ما سُمّع'} (${cell.recited}) ${teacherFollowupChevron(heardOpen).replace(' class=\"gef-chev\"', '')}</button>`",
+              "                + (heardOpen ? `<ul class=\"gef-heard\">${cell.heard.map(item => `<li><div class=\"gef-heard-name\">${escapeHTML(teacherFollowupWestern(item.name))}</div>${item.lines.map(label => `<div>${lineHtml(label)}</div>`).join('')}</li>`).join('')}</ul>` : '');",
+              "            const past = !model.settled && day.date < model.today && cell.left > 0",
+              "                ? `<div class=\"gef-past-action\"><p>المعلم لا يسجّل يوماً فائتاً. تسجّله أنت من الإنجاز والتحضير</p><button type=\"button\" class=\"gef-secondary\" data-gef=\"go\" data-halaqa=\"${escapeHTML(String(row.id))}\">افتح الإنجاز والتحضير ←</button></div>` : '';",
+              "            return `<tr class=\"gef-detail-row\"><td colspan=\"${model.days.length + 1}\"><div class=\"gef-detail\">`",
+              "                + `<div class=\"gef-detail-head\"><div class=\"gef-detail-title\">${escapeHTML(teacherFollowupWestern(row.name))} · ${day.name} ${teacherFollowupDateHtml(day.date)}</div><button type=\"button\" class=\"gef-detail-close\" data-gef=\"close\">إغلاق ×</button></div>`",
+              "                + `<div class=\"gef-detail-meta\">سُجّل <b>${cell.recorded}</b> من <b>${cell.total}</b> (${parts.join('، ')})${time ? ` · آخر إدخال <b>${time}</b>` : ''}</div>`",
+              "                + remind + missing + heard + past + '</div></td></tr>';",
+              "        }",
+              "        function teacherFollowupHtml(model, view) {",
+              "            const arrow = (step, label, enabled, path) => `<button type=\"button\" class=\"gef-arrow\" data-gef=\"week\" data-step=\"${step}\" aria-label=\"${label}\"${enabled ? '' : ' disabled'}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"${path}\"/></svg></button>`;",
+              "            const range = model.week.from ? `: ${teacherFollowupDateHtml(model.week.from)} إلى ${teacherFollowupDateHtml(model.week.to)}` : '';",
+              "            const statusLine = text => { const cut = text.indexOf(': '); return `<p>${text.slice(0, cut + 2)}<b${/اكتمل/.test(text) ? ' class=\"gef-good\"' : ''}>${text.slice(cut + 2)}</b></p>`; };",
+              "            const status = model.status.settled ? '<div class=\"gef-status gef-status-done\">حُسم هذا الأسبوع</div>'",
+              "                : `<div class=\"gef-status\">${model.status.today ? statusLine(model.status.today) : ''}${model.status.past ? statusLine(model.status.past) : ''}<p class=\"gef-freeze\">${model.status.freeze}</p></div>`;",
+              "            const head = model.days.map(day => `<th scope=\"col\"${day.isToday ? ' class=\"gef-today\"' : ''}>${day.isToday ? '<span class=\"gef-today-pill\">اليوم</span>' : ''}<span class=\"gef-day-name\">${day.name}</span><span class=\"gef-date\">${teacherFollowupDateHtml(day.date)}</span></th>`).join('');",
+              "            const body = model.rows.map((row, r) => {",
+              "                const openIndex = row.cells.findIndex(c => view.open?.halaqa === String(row.id) && view.open?.date === c.date && ['ok', 'left', 'none'].includes(c.kind));",
+              "                const cells = row.cells.map((cell, i) => `<td${model.days[i].isToday ? ' class=\"gef-today\"' : ''}>${teacherFollowupCellHtml(row, cell, model.days[i], model, i === openIndex)}</td>`).join('');",
+              "                return `<tr${r === model.rows.length - 1 ? ' class=\"gef-last\"' : ''}><td class=\"gef-name-cell\"><div class=\"gef-halaqa\">${escapeHTML(teacherFollowupWestern(row.name))}</div><div class=\"gef-teacher\">${escapeHTML(teacherFollowupWestern(row.teacher))}</div></td>${cells}</tr>`",
+              "                    + (openIndex >= 0 ? teacherFollowupDetailHtml(row, row.cells[openIndex], model.days[openIndex], model, view.heardOpen) : '');",
+              "            }).join('');",
+              "            return `<div class=\"gef-weekbar\">${arrow(-7, 'الأسبوع السابق', model.canPrevious, 'M9 5l7 7-7 7')}<span class=\"gef-week\">${model.week.label}${range}</span>${arrow(7, 'الأسبوع التالي', model.canNext, 'M15 5l-7 7 7 7')}</div>`",
+              "                + status + `<table class=\"gef-table\"><thead><tr><th scope=\"col\" class=\"gef-name-head\">الحلقة</th>${head}</tr></thead><tbody>${body}</tbody></table>`;",
+              "        }",
+              "        function teacherFollowupModelNow() {",
+              "            const season = window.almahraPrograms.getCurrentSeason() || {}, current = getWeekStartDate(todayStr);",
+              "            // يُفتح على الأسبوع الجاري؛ الاختيار في الذاكرة فقط، ويعود للجاري عند تغيّر الموسم أو الأسبوع.",
+              "            const context = window.almahraPrograms.getCurrentSeasonId() + '|' + current;",
+              "            if (teacherFollowupView.context !== context) teacherFollowupView = { context, weekStart: current, open: null, heardOpen: false };",
+              "            return teacherFollowupWeekModel({ weekStart: teacherFollowupView.weekStart, today: todayStr, termStart: season.termStart, settings: getProgramSettings(), students,",
+              "                frozenWeeks: knightsStoredSeason().frozenWeeks, schoolDayInfo: getSchoolDayInfo, attendanceForDate: getAttendanceState,",
+              "                startForStudent: generalAttendanceStart, entryLabel: entry => quranMeta ? teacherSavedEntryLabel(entry) : '' });   // قبل تحميل خريطة المصحف: الأسماء بلا أسطر، ثم يُعاد الرسم بعد التحميل.",
+              "        }",
+              "        // يُرسم مع بطاقة «اليوم حتى الآن» من renderGeneralHome وبشروطها؛ للعرض فقط.",
+              "        function teacherFollowupRender() {",
+              "            const section = document.getElementById('teacherFollowupSection'), box = document.getElementById('teacherFollowupContent');",
+              "            if (!section || !box) return;",
+              "            const visible = isGeneralProgram() && !window.almahraPrograms.isCurrentSeasonArchived() && isSeasonCalendarComplete();",
+              "            section.style.display = visible ? '' : 'none';",
+              "            if (!visible) { box.innerHTML = ''; return; }",
+              "            box.innerHTML = teacherFollowupHtml(teacherFollowupModelNow(), teacherFollowupView);",
+              "            box.onclick = event => {",
+              "                const target = event.target?.closest?.('[data-gef]');",
+              "                if (target && box.contains(target)) teacherFollowupAction(target.dataset);",
+              "            };",
+              "        }",
+              "        function teacherFollowupAction(data) {",
+              "            const view = teacherFollowupView;",
+              "            if (data.gef === 'week') {",
+              "                const model = teacherFollowupModelNow(), step = Number(data.step);",
+              "                if (!(step < 0 ? model.canPrevious : model.canNext)) return;",
+              "                view.weekStart = addDaysToDateStr(view.weekStart, step); view.open = null; view.heardOpen = false;",
+              "            } else if (data.gef === 'cell') {",
+              "                const same = view.open?.halaqa === data.halaqa && view.open?.date === data.date;",
+              "                view.open = same ? null : { halaqa: data.halaqa, date: data.date }; view.heardOpen = false;",
+              "            } else if (data.gef === 'close') { view.open = null; view.heardOpen = false; }",
+              "            else if (data.gef === 'heard') view.heardOpen = !view.heardOpen;",
+              "            else if (data.gef === 'go') {",
+              "                // ينتقل إلى «الإنجاز والتحضير» ويختار الحلقة كما تختارها الصفحة نفسها؛ لا نافذة ولا تسجيل.",
+              "                goHome('page-students'); selectGeneralStudentsHalaqa(data.halaqa); return;",
+              "            } else return;",
+              "            teacherFollowupRender();",
+              "        }",
+              "        // END teacher-followup section",
+              ""
+            ]
+          },
+          {
+            "oldLine": 7840,
+            "newLine": 8114,
+            "before": [
+              "                const pastDays = visible ? getGeneralUnrecordedDays().filter(day => day.dateStr !== todayStr).reverse() : [];"
+            ],
+            "after": []
+          },
+          {
+            "oldLine": 7842,
+            "newLine": 8115,
+            "before": [
+              "                    getSchoolDayInfo(todayStr), getAttendanceState, generalAttendanceStart), pastDays) : '';",
+              "                // التاريخ في الذاكرة فقط، كما في أزرار الحلقات.",
+              "                card.querySelectorAll('[data-past-index]').forEach((button, i) => {",
+              "                    button.onclick = () => openGeneralAbsenceModal(pastDays[i].dateStr);",
+              "                });"
+            ],
+            "after": [
+              "                    getSchoolDayInfo(todayStr), getAttendanceState, generalAttendanceStart)) : '';"
+            ]
+          },
+          {
+            "oldLine": 7848,
+            "newLine": 8117,
+            "before": [],
+            "after": [
+              "            teacherFollowupRender();"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/batch-12-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "f5366613c08ec1062270a3d3a75880f8f3be4702348ace3eceda20de3c09f7e4",
+        "sha256": "eb94a76646038508a046e032cb4a75b0cae4debe0fbd19351079318b31c04f91",
+        "hunks": [
+          {
+            "oldLine": 27,
+            "newLine": 27,
+            "before": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ],
+            "after": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 41,
+            "newLine": 41,
+            "before": [
+              "        && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file));"
+            ],
+            "after": [
+              "        && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').teacherFollowup.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/helpers/supervisor-edit-audit.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "1486c74f7e8c779e202721c9607b5f1881ab021437b5dfcf679ffc76520d295c",
+        "sha256": "be65cc0c51ea69339a5ef75a34b57258a526ec8fac22532f603e56ce8f271e89",
+        "hunks": [
+          {
+            "oldLine": 7,
+            "newLine": 7,
+            "before": [],
+            "after": [
+              "    text = require('./teacher-followup-audit.cjs').beforeTeacherFollowup(text, file);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/home-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "533215fdc91c99f6672bc4fbc3fe5e7a128c3267343fe762d8a95afd1597735d",
+        "sha256": "bdffedc5b2f89ace7896211b10f92d6094a6e20b634ad1f60dbdf0efc459f108",
+        "hunks": [
+          {
+            "oldLine": 73,
+            "newLine": 73,
+            "before": [],
+            "after": [
+              "        // الفئة 41: قسم «متابعة إدخال المعلمين» يُرسم من renderGeneralHome وتغطيه teacher-followup-local.",
+              "        teacherFollowupRender() {},"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/journey-fixes-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "511740c9f19b12a8caa573539c34cdf9232aea0db01235fc06ef3be376141944",
+        "sha256": "5b7391f3d70ba64fb90d837babcae760c5538e29cf4c62a5103fbd50462c885e",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.journeyFixesAddedFiles, ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 69,
+            "newLine": 69,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'teacherFollowup' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 71,
+            "newLine": 71,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40']; delete categories['41'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-last-week-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "00e8c70ee6b982dd2a8aea3d0450a0ff55c2c543b28898ca38ab1411d37f46a3",
+        "sha256": "6bdfba32906e81edf31807ba6977885148ebd3994d39b7d274ac17bda8aed180",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLastWeekAddedFiles, ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(row => row.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-lines-x3-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "2d8c70103991e70d91a41ba4b04d69e3da9aa7df7bf51642be3576f38b2522aa",
+        "sha256": "eead750ce664fd8bf7e89cf6696af08591cde447ee5170dd646a6d5c927620b0",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsLinesX3AddedFiles, ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 51,
+            "newLine": 51,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsLinesX3') && !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'teacherFollowup' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 53,
+            "newLine": 53,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['17']; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40']; delete categories['41'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "4b12063350dd32c81e5b70d5484d003425cccef1dae0d48a3885719cce557871",
+        "sha256": "3e56ee2addca9467071024f5b3ef53d9030ebf312fb563a13cbd3fd8b3dcd4d6",
+        "hunks": [
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p2-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "3a878bd8b5cb1eb61905a3593acf98ccd9047639eec9bb4f916fc13ffbc3789a",
+        "sha256": "2fe667b159e6191d70ad2a36f6c4fcce3bd22ef183dc1d47eb287e81e2fe6d22",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP2AddedFiles, ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p3-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "52269679050ada774daf6d5d4675fccc7cdd122e12d410dfb05ea8d3cb1a4eea",
+        "sha256": "5e1aafcb8df6d92fd04ffc4047fce77050ec423c01f8f5adf72ecc855f5bb3b6",
+        "hunks": [
+          {
+            "oldLine": 26,
+            "newLine": 26,
+            "before": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsOnePlaceP3AddedFiles, ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-oneplace-p4-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "4dc5069e2553a7f544d7ab62600c0d88424ebc0d9a06991ef37b87bc52f21da2",
+        "sha256": "09ce453386f9715eef9c5500924f6d45691f7f66109a346533690d0003f81923",
+        "hunks": [
+          {
+            "oldLine": 27,
+            "newLine": 27,
+            "before": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(r => r.file));"
+            ],
+            "after": [
+              "    const added = new Set([...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(r => r.file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-owner-auto-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "b1138ad26cce852b607f3c76ff6dc3b1b3d9d2e3cdeb5fb45189a466455f4f46",
+        "sha256": "6330610b1815b4ca872dfb2507ab055c77aba27f4d5157792cbc2385eb7ee726",
+        "hunks": [
+          {
+            "oldLine": 326,
+            "newLine": 326,
+            "before": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ],
+            "after": [
+              "    const changed = cp.execFileSync('git', ['diff','--name-only','186a18e'], {cwd:root,encoding:'utf8'}).trim().split(/\\r?\\n/).filter(f => f && f !== 'tests/rules/design-expectation-audit.json' && !audit.knightsOwnerAutoAddedFiles.some(r => r.file === f) && ![...audit.knightsOnePlaceAddedFiles, ...(audit.knightsOnePlaceP2AddedFiles || []), ...(audit.knightsOnePlaceP3AddedFiles || []), ...(audit.knightsOnePlaceP4AddedFiles || []), ...(audit.knightsLastWeekAddedFiles || []), ...(audit.knightsLinesX3AddedFiles || []), ...(audit.knightsTvPointsAddedFiles || []), ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].some(r => r.file === f) && changesFrom(f,'186a18e').hunks.length).sort();"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-rising-star-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "3b9875d9cb6177d33776f40769c76b2b09afb2a9ead0d0602e52044ec2a53dda",
+        "sha256": "2bf2e25aee930234fd23f6361ec5b71408e0a0ae5f04597fb864c095c4c43a13",
+        "hunks": [
+          {
+            "oldLine": 37,
+            "newLine": 37,
+            "before": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsRisingStarAddedFiles, ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 72,
+            "newLine": 72,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'teacherFollowup' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 74,
+            "newLine": 74,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40']; delete categories['41'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/knights-tv-points-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "b0dfc2d8fa7cad8e30ff1b50e9149234b15dcf68db6ea9579598b7d58a824900",
+        "sha256": "6a890b9a9cd0de68d4f378122ec7ff10ea524af51f4ebc735185d1dfd837487c",
+        "hunks": [
+          {
+            "oldLine": 24,
+            "newLine": 24,
+            "before": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || [])].map(row => row.file));"
+            ],
+            "after": [
+              "    const added = new Set([...audit.knightsTvPointsAddedFiles, ...(audit.knightsRisingStarAddedFiles || []), ...(audit.journeyFixesAddedFiles || []), ...(audit.surahSearchAddedFiles || []), ...(audit.teacherAccountsAddedFiles || []), ...(audit.teacherAccountsR4?.addedFiles || []), ...(audit.teacherOffline?.addedFiles || []), ...(audit.tvIshaIqama?.addedFiles || []), ...(audit.teacherToastColor?.addedFiles || []), ...(audit.weekMessagesLastSchoolWeek?.addedFiles || []), ...(audit.parentMessageText?.addedFiles || []), ...(audit.teacherLoginWait?.addedFiles || []), ...(audit.teacherDraft?.addedFiles || []), ...(audit.tvKnightsReveal?.addedFiles || []), ...(audit.batch12?.addedFiles || []), ...(audit.near?.addedFiles || []), ...(audit.nearSurah?.addedFiles || []), ...(audit.supervisorEdit?.addedFiles || []), ...(audit.teacherFollowup?.addedFiles || [])].map(row => row.file));"
+            ]
+          },
+          {
+            "oldLine": 55,
+            "newLine": 55,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('knightsTvPoints') && !key.startsWith('knightsRisingStar') && !key.startsWith('journeyFixes') && !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'teacherFollowup' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 57,
+            "newLine": 57,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['18']; delete categories['19']; delete categories['20']; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40']; delete categories['41'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/near-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "44685e2857b3e1cbb40ffd6d0679cebf64c54f39b42c2d46db74c1bab1fc0fe9",
+        "sha256": "c42cb58de0f5ad17570bd8a15e8c9342cfbdf50c10893dc1fa4430fb307cc007",
+        "hunks": [
+          {
+            "oldLine": 35,
+            "newLine": 35,
+            "before": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ],
+            "after": [
+              "        && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 48,
+            "newLine": 48,
+            "before": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file));"
+            ],
+            "after": [
+              "    const added = filesSince().filter(file => !existsAtBase(file) && !require('./rules/design-expectation-audit.json').nearSurah.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').supervisorEdit.addedFiles.some(r => r.file === file) && !require('./rules/design-expectation-audit.json').teacherFollowup.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/near-surah-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "d04a34edefc9a2c57738338906a7cc51a24f64a248501ccad1af3ae2121e2a73",
+        "sha256": "f1bf9705fea5069179b4df14183fb4df2b2f73a284053277e3faa870f323c8a1",
+        "hunks": [
+          {
+            "oldLine": 627,
+            "newLine": 627,
+            "before": [
+              "        && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ],
+            "after": [
+              "        && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 636,
+            "newLine": 636,
+            "before": [
+              "    const added = all.filter(file => !existsAtBase(file) && !audit.supervisorEdit.addedFiles.some(r => r.file === file));"
+            ],
+            "after": [
+              "    const added = all.filter(file => !existsAtBase(file) && !audit.supervisorEdit.addedFiles.some(r => r.file === file) && !audit.teacherFollowup.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/step6b-attendance-math-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "a5f207fc0af13f9e403254ec3d555589f3120abc63c6bd46c9ffa363c7cc368f",
+        "sha256": "71d19006de85e7baf5cc76336d2a28d1410c4232d25519f73d3c54002319c801",
+        "hunks": [
+          {
+            "oldLine": 51,
+            "newLine": 51,
+            "before": [],
+            "after": [
+              "        // الفئة 41: قسم «متابعة إدخال المعلمين» يُرسم من renderGeneralHome وتغطيه teacher-followup-local.",
+              "        teacherFollowupRender() {},"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/supervisor-edit-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "f0c0ebf475c17d456dc53ab3513827ba680b416765a72d539b316b60c929471b",
+        "sha256": "5efb31a4cc28856b52ff106d97798859755cd6b8318ff9221d3ad67ff1ccbcde",
+        "hunks": [
+          {
+            "oldLine": 11,
+            "newLine": 11,
+            "before": [
+              "const current = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\\r\\n', '\\n');"
+            ],
+            "after": [
+              "const current = file => require('./helpers/teacher-followup-audit.cjs').beforeTeacherFollowup(fs.readFileSync(path.join(root, file), 'utf8'), file).replaceAll('\\r\\n', '\\n');"
+            ]
+          },
+          {
+            "oldLine": 23,
+            "newLine": 23,
+            "before": [
+              "    const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file));"
+            ],
+            "after": [
+              "    const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)",
+              "        && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));"
+            ]
+          },
+          {
+            "oldLine": 31,
+            "newLine": 32,
+            "before": [
+              "    const added = all.filter(file => !existsAtBase(file));"
+            ],
+            "after": [
+              "    const added = all.filter(file => !existsAtBase(file) && !audit.teacherFollowup.addedFiles.some(r => r.file === file));"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/surah-search-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "efd67168b7635aac396dda89e1b54d7dcc81152de07f0778f5a853f9f5385952",
+        "sha256": "668a1345937741774a8ef2835b4541432cbd9a630508795292acd2d00482d950",
+        "hunks": [
+          {
+            "oldLine": 120,
+            "newLine": 120,
+            "before": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'categories'))"
+            ],
+            "after": [
+              "    for (const key of Object.keys(audit).filter(key => !key.startsWith('surahSearch') && !key.startsWith('teacherAccounts') && key !== 'teacherOffline' && key !== 'tvIshaIqama' && key !== 'teacherToastColor' && key !== 'weekMessagesLastSchoolWeek' && key !== 'parentMessageText' && key !== 'teacherLoginWait' && key !== 'teacherDraft' && key !== 'tvKnightsReveal' && key !== 'batch12' && key !== 'near' && key !== 'nearSurah' && key !== 'supervisorEdit' && key !== 'teacherFollowup' && key !== 'categories'))"
+            ]
+          },
+          {
+            "oldLine": 122,
+            "newLine": 122,
+            "before": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40'];"
+            ],
+            "after": [
+              "    const categories = { ...audit.categories }; delete categories['22']; delete categories['23']; delete categories['24']; delete categories['29']; delete categories['30']; delete categories['31']; delete categories['32']; delete categories['33']; delete categories['34']; delete categories['35']; delete categories['36']; delete categories['37']; delete categories['38']; delete categories['39']; delete categories['40']; delete categories['41'];"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/t25-owner-ui-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "313b8ad3f374ac29cdf49d529636959a445e363612f4ac78fefc3feeabbfa193",
+        "sha256": "f2b20004263d7fe661e81229bd32a9bc1bf35762e5a5d3e6b0985ae28d27bfa1",
+        "hunks": [
+          {
+            "oldLine": 61,
+            "newLine": 61,
+            "before": [
+              "test('ت٢٥-١: مفتاح الإجابة عبر الدخول الحقيقي، أسطر النقص من الأحدث وزر الثلاثاء يفتح يومه بلا onclick نصي', async () => {"
+            ],
+            "after": [
+              "// م14 (متابعة إدخال المعلمين 2026-12-15): أزرار الأيام الفائتة أُزيلت من بطاقة «اليوم حتى الآن»؛ القسم الجديد يحل محلها.",
+              "test('ت٢٥-١ (م14): مفتاح الإجابة عبر الدخول الحقيقي، البطاقة بلا أزرار أيام فائتة والنافذة لا تُفتح منها', async () => {"
+            ]
+          },
+          {
+            "oldLine": 65,
+            "newLine": 66,
+            "before": [
+              "        const days = await h.page.locator('.gh-past-day').allTextContents();",
+              "        assert.deepEqual(days, ['والثلاثاء 1 ←', 'والإثنين 1 ←']);",
+              "        const button = h.page.getByRole('button', { name: 'والثلاثاء 1 ←', exact: true });",
+              "        assert.equal(await button.getAttribute('onclick'), null);",
+              "        await button.click();",
+              "        assert.equal(await h.page.locator('#generalAbsenceModal').isVisible(), true);",
+              "        assert.equal(await h.page.locator('#generalAbsenceDate').inputValue(), '2026-11-17');"
+            ],
+            "after": [
+              "        assert.equal(await h.page.locator('#generalTodayCard .gh-past-day, #generalTodayCard [data-past-index]').count(), 0);",
+              "        assert.equal(await h.page.getByRole('button', { name: 'والثلاثاء 1 ←', exact: true }).count(), 0);",
+              "        assert.equal(await h.page.locator('#generalAbsenceModal').isVisible(), false);",
+              "        assert.match(await text(h.page, '#generalTodayCard'), /أكمل التسجيل ←/);"
+            ]
+          },
+          {
+            "oldLine": 76,
+            "newLine": 74,
+            "before": [
+              "for (const holiday of [false, true]) test(`ت٢٥-١: ${holiday ? 'الإجازة' : 'اكتمال اليوم'} تبقي نقص الأيام الفائتة`, async () => {"
+            ],
+            "after": [
+              "for (const holiday of [false, true]) test(`ت٢٥-١ (م14): ${holiday ? 'الإجازة' : 'اكتمال اليوم'} بلا أزرار أيام فائتة في البطاقة`, async () => {"
+            ]
+          },
+          {
+            "oldLine": 82,
+            "newLine": 80,
+            "before": [
+              "        assert.ok((await h.page.locator('.gh-past-day').allTextContents()).includes('والثلاثاء 1 ←'));"
+            ],
+            "after": [
+              "        assert.equal(await h.page.locator('#generalTodayCard .gh-past-day').count(), 0);"
+            ]
+          },
+          {
+            "oldLine": 133,
+            "newLine": 131,
+            "before": [
+              "test('ت٢٥-١: اليوم غير الدراسي يبقي أسطر النقص السابقة بلا خانة يوم دراسي', async () => {"
+            ],
+            "after": [
+              "test('ت٢٥-١ (م14): اليوم غير الدراسي بلا خانة يوم دراسي وبلا أزرار أيام فائتة', async () => {"
+            ]
+          },
+          {
+            "oldLine": 138,
+            "newLine": 136,
+            "before": [
+              "        assert.deepEqual(await h.page.locator('.gh-past-day').allTextContents(), ['والأربعاء 1 ←', 'والثلاثاء 1 ←', 'والإثنين 1 ←']);"
+            ],
+            "after": [
+              "        assert.equal(await h.page.locator('#generalTodayCard .gh-past-day').count(), 0);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-r3-home-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "8361ad6a892cb219045fd33b1015fdd31a1800b7125c3034166ad3f66c82df89",
+        "sha256": "2e042a5adc0fbd3ec75cb46c84d9123381fd581781499bbc5f2fc6da683666d2",
+        "hunks": [
+          {
+            "oldLine": 134,
+            "newLine": 134,
+            "before": [
+              "        assert.equal(sha(htmlBefore40), ADMIN_REF[s], `المشرف تغيّر: ${s} (طوله الآن ${r.html[s].length})`);"
+            ],
+            "after": [
+              "        // الفئة 41 أضافت قسم «متابعة إدخال المعلمين» إلى رئيسية المشرف فقط؛ يُنزع هو وحده وتبقى بقية الرئيسية ببصمتها السابقة.",
+              "        const htmlBefore41 = s === '#page-home' && require('./rules/design-expectation-audit.json').categories['41']",
+              "            ? htmlBefore40.replace(/\\s*<section id=\"teacherFollowupSection\"[\\s\\S]*?<\\/section>/, '') : htmlBefore40;",
+              "        assert.equal(sha(htmlBefore41), ADMIN_REF[s], `المشرف تغيّر: ${s} (طوله الآن ${r.html[s].length})`);"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "tests/teacher-ui-audit-local.test.cjs",
+        "category": 41,
+        "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
+        "beforeSha256": "ff28d7fd592f567940020eec1fb54ce2bdb6be052959e59477ed4bb32fa2fe06",
+        "sha256": "92f36ee96530e19025897699bfc01e97ec81efcc3711832d059d57823dd5f67c",
+        "hunks": [
+          {
+            "oldLine": 34,
+            "newLine": 34,
+            "before": [],
+            "after": [
+              "const added41 = () => require('./rules/design-expectation-audit.json').teacherFollowup.addedFiles.map(r => r.file);"
+            ]
+          },
+          {
+            "oldLine": 54,
+            "newLine": 55,
+            "before": [
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "            && (!audit.batch12.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || audit.teacherAccountsChanges.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 58,
+            "newLine": 59,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE), [...ADDED, ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40(), ...added41()].sort(), 'ملف مضاف منذ الأساس غير مسجَّل');"
+            ]
+          },
+          {
+            "oldLine": 137,
+            "newLine": 138,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE24), [...added, ...added25, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40(), ...added41()].sort(), 'ملف مضاف منذ الأساس خارج الفئات 24–29');"
+            ]
+          },
+          {
+            "oldLine": 169,
+            "newLine": 170,
+            "before": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ],
+            "after": [
+              "    assert.deepEqual(addedSince(BASE25), [...added, ...added26, ...added27(), ...added28(), ...added29(), ...added30(), ...added31(), ...added32(), ...added33(), ...added34(), ...added35(), ...added36(), ...added37(), ...added38(), ...added39(), ...added40(), ...added41()].sort(), 'الملفات المضافة منذ 82415c9');"
+            ]
+          },
+          {
+            "oldLine": 291,
+            "newLine": 292,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvIshaIqama.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 293,
+            "newLine": 294,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file) && !added38().includes(file) && !added39().includes(file) && !added40().includes(file)), 'category 29 added inventory');"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added30().includes(file) && !added31().includes(file) && !added32().includes(file) && !added33().includes(file) && !added34().includes(file) && !added35().includes(file) && !added36().includes(file) && !added37().includes(file) && !added38().includes(file) && !added39().includes(file) && !added40().includes(file) && !added41().includes(file)), 'category 29 added inventory');"
+            ]
+          },
+          {
+            "oldLine": 309,
+            "newLine": 310,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherToastColor.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 311,
+            "newLine": 312,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added31().includes(f) && !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f) && !added41().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 327,
+            "newLine": 328,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.weekMessagesLastSchoolWeek.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 329,
+            "newLine": 330,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added32().includes(f) && !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f) && !added41().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 345,
+            "newLine": 346,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.parentMessageText.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 347,
+            "newLine": 348,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added33().includes(f) && !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f) && !added41().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 363,
+            "newLine": 364,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherLoginWait.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 365,
+            "newLine": 366,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added34().includes(f) && !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f) && !added41().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 382,
+            "newLine": 383,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.teacherDraft.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 384,
+            "newLine": 385,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added35().includes(f) && !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f) && !added41().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 401,
+            "newLine": 402,
+            "before": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ],
+            "after": [
+              "    const changed = filesSince(row.baseline).filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAt(row.baseline, file) && !audit.tvKnightsReveal.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.batch12.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.near.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.nearSurah.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.supervisorEdit.changes.some(r => r.file === file && !row.changes.some(old => old.file === file)) && !audit.teacherFollowup.changes.some(r => r.file === file && !row.changes.some(old => old.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 403,
+            "newLine": 404,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(f => !added36().includes(f) && !added37().includes(f) && !added38().includes(f) && !added39().includes(f) && !added40().includes(f) && !added41().includes(f)));"
+            ]
+          },
+          {
+            "oldLine": 421,
+            "newLine": 422,
+            "before": [
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ],
+            "after": [
+              "        && (!audit.batch12.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.near.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.nearSurah.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file))).sort();"
+            ]
+          },
+          {
+            "oldLine": 423,
+            "newLine": 424,
+            "before": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file) && !added38().includes(file) && !added39().includes(file) && !added40().includes(file)));"
+            ],
+            "after": [
+              "    assert.deepEqual(row.addedFiles.map(r => r.file).sort(), addedSince(row.baseline).filter(file => !added37().includes(file) && !added38().includes(file) && !added39().includes(file) && !added40().includes(file) && !added41().includes(file)));"
+            ]
+          }
+        ]
+      }
+    ],
+    "reverseChain": [
+      "teacherFollowup",
+      "supervisorEdit",
+      "nearSurah",
+      "near",
+      "batch12",
+      "tvKnightsReveal",
+      "teacherDraft",
+      "teacherLoginWait",
+      "parentMessageText",
+      "weekMessagesLastSchoolWeek",
+      "teacherToastColor",
+      "tvIshaIqama",
+      "teacherOffline",
+      "teacherAccountsR4"
+    ],
+    "addedFiles": [
+      {
+        "file": "tests/helpers/teacher-followup-audit.cjs",
+        "sha256": "ce5e72cf77d8f151f1da59f79b15a7c5e1beecd263b19dd4afd47a782b403aaf"
+      },
+      {
+        "file": "tests/teacher-followup-audit-local.test.cjs",
+        "sha256": "3049b80933c9d3c2a7b39ca542cd07d046a6225d2a32f21791d4536e05bb8094"
+      },
+      {
+        "file": "tests/teacher-followup-local.test.cjs",
+        "sha256": "510c5a90366a46aa1699d02af1a0811099aeafaa2ce82714606da0391aec3f6c"
       }
     ]
   }

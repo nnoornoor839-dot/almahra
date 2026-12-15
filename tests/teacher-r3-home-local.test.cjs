@@ -131,7 +131,10 @@ async function adminSame() {
         // الفئة 40 أضافت زر التسجيلات إلى بطاقات المشرف فقط؛ تبقى بقية الصفحة ببصمتها السابقة.
         const htmlBefore40 = s === '#page-students' && require('./rules/design-expectation-audit.json').categories['40']
             ? r.html[s].replace(/<button type="button" class="gs-attendance gs-supervisor-edit" onclick="openSupervisorEditModal\(\d+\)">التسجيلات<\/button>/g, '') : r.html[s];
-        assert.equal(sha(htmlBefore40), ADMIN_REF[s], `المشرف تغيّر: ${s} (طوله الآن ${r.html[s].length})`);
+        // الفئة 41 أضافت قسم «متابعة إدخال المعلمين» إلى رئيسية المشرف فقط؛ يُنزع هو وحده وتبقى بقية الرئيسية ببصمتها السابقة.
+        const htmlBefore41 = s === '#page-home' && require('./rules/design-expectation-audit.json').categories['41']
+            ? htmlBefore40.replace(/\s*<section id="teacherFollowupSection"[\s\S]*?<\/section>/, '') : htmlBefore40;
+        assert.equal(sha(htmlBefore41), ADMIN_REF[s], `المشرف تغيّر: ${s} (طوله الآن ${r.html[s].length})`);
     }
 }
 

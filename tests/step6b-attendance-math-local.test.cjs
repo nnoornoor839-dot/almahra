@@ -48,6 +48,8 @@ function harness(list = [], text = html, program = 'general') {
         generalFiveUnits: () => 'كميات وهمية', generalRecitationHtml: () => 'إنجاز وهمي', formatGeneralUnit: n => String(n),
         // رسوم الجولة الثانية مستقلة عن حاضنة الحضور هذه وتغطيها home-local.
         renderGeneralPerformance() {},
+        // الفئة 41: قسم «متابعة إدخال المعلمين» يُرسم من renderGeneralHome وتغطيه teacher-followup-local.
+        teacherFollowupRender() {},
         initHadithTilt() {}, renderHomeCare() {}, renderHomeLeaders() {}, programBrandName: () => 'برنامج وهمي',
         hbN: n => String(n), hbDigits: s => s, hbCount: n => String(n), hbSetCard() {},
         showToast: msg => state.messages.push(msg),

@@ -624,7 +624,7 @@ test('ns تدقيق البصمة: الفئة 39 nearSurah — كل قطعة مع
     assert.deepEqual(row.reverseChain.slice(0, 2), ['nearSurah', 'near']);
     const all = filesSince();
     const changed = all.filter(file => file !== 'tests/rules/design-expectation-audit.json' && existsAtBase(file)
-        && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
+        && (!audit.supervisorEdit.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)) && (!audit.teacherFollowup.changes.some(r => r.file === file) || row.changes.some(r => r.file === file)));
     assert.deepEqual(row.changes.map(r => r.file).sort(), changed);
     assert.ok(row.changes.some(r => r.file === 'index.html'), 'index.html');
     for (const r of row.changes) {
@@ -633,7 +633,7 @@ test('ns تدقيق البصمة: الفئة 39 nearSurah — كل قطعة مع
         assert.equal(r.sha256, sha(current(r.file)), r.file + ' current');
         assert.equal(reverseRow(current(r.file), r, r.file), original, r.file + ' reverse');
     }
-    const added = all.filter(file => !existsAtBase(file) && !audit.supervisorEdit.addedFiles.some(r => r.file === file));
+    const added = all.filter(file => !existsAtBase(file) && !audit.supervisorEdit.addedFiles.some(r => r.file === file) && !audit.teacherFollowup.addedFiles.some(r => r.file === file));
     assert.deepEqual(row.addedFiles.map(r => r.file).sort(), added);
     assert.ok(added.includes('tests/near-surah-local.test.cjs'));
     for (const r of row.addedFiles) assert.equal(r.sha256, sha(current(r.file)), r.file);
