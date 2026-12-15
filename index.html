@@ -1657,7 +1657,7 @@ button.gef-cell { cursor:pointer; }
 .gef-cell.gef-none-today { background:transparent; color:var(--general-pending); border:2px solid var(--general-pending); font-weight:700; }
 .gef-cell.gef-none-past { background:var(--general-pending); color:var(--general-surface); border:2px solid var(--gold-900); font-weight:700; }
 .gef-cell.gef-future { color:color-mix(in srgb, var(--general-muted) 45%, var(--general-surface)); font-weight:400; }
-.gef-cell.gef-holiday { color:var(--general-muted); font-weight:400; opacity:.65; }
+.gef-cell.gef-holiday { color:var(--general-muted); font-size:13px; font-weight:700; }
 .gef-cell.gef-open { box-shadow:0 0 0 3px var(--general-surface), 0 0 0 5px var(--general-brand); }
 .gef-table tr.gef-detail-row td { padding:0 8px 12px; background:var(--general-surface); }
 .gef-detail { border:1px solid var(--general-line); border-top:3px solid var(--general-brand); border-radius:10px; background:var(--general-canvas); padding:16px 24px 20px; }
@@ -1682,6 +1682,11 @@ button.gef-cell { cursor:pointer; }
 .gef-secondary { height:44px; padding:0 16px; border:1.5px solid var(--general-brand); border-radius:8px; background:var(--general-surface); color:var(--general-brand); font:600 14px var(--general-font); cursor:pointer; white-space:nowrap; }
 /* نافذة «حضور وغياب الحلقة»: الغلاف يتمرر، ويبقى fieldset لأن الحفظ يعطّل به الحقول. */
 .gef-absence-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; }
+/* شريط تمرير ظاهر دائماً بعرض 6 بأخضر الصفحة: كروم بـ ::-webkit-scrollbar، وغيره بـ scrollbar-width وscrollbar-color. */
+.gef-absence-scroll::-webkit-scrollbar { width:6px; }
+.gef-absence-scroll::-webkit-scrollbar-track { background:var(--green-50); }
+.gef-absence-scroll::-webkit-scrollbar-thumb { background:var(--green-700); border-radius:3px; }
+@supports not selector(::-webkit-scrollbar) { .gef-absence-scroll { scrollbar-width:thin; scrollbar-color:var(--green-700) var(--green-50); } }
 @media (max-width:600px) {
   .gef-card { padding:12px; }
   .gef-weekbar { gap:8px; }
@@ -1697,6 +1702,7 @@ button.gef-cell { cursor:pointer; }
   .gef-teacher { line-height:1.45; overflow-wrap:anywhere; }
   .gef-cell { min-height:52px; font-size:13px; flex-direction:column; gap:0; border-radius:7px; padding:4px 1px 14px; line-height:1.3; text-align:center; white-space:normal; }
   .gef-chev { top:auto; bottom:2px; margin-top:0; inset-inline-end:auto; left:50%; margin-left:-6px; width:12px; height:12px; }
+  .gef-cell.gef-ok .gef-check { display:none; }
   .gef-table tr.gef-detail-row td { padding:0 4px 10px; }
   .gef-detail { padding:10px 12px 14px; }
   .gef-detail-title { font-size:15px; }
@@ -1844,7 +1850,7 @@ button.gef-cell { cursor:pointer; }
                 </section>
                 <section id="generalTodayCard" class="gh-card" aria-label="اليوم حتى الآن"></section>
                 <section id="teacherFollowupSection" class="gef-section" aria-labelledby="teacherFollowupTitle">
-                    <h2 id="teacherFollowupTitle" class="gh-section-title">متابعة إدخال المعلمين <span class="general-help" title="لكل حلقة ولكل يوم دراسي: هل اكتمل الإدخال، وكم بقي، ومن بقي.">؟</span></h2>
+                    <h2 id="teacherFollowupTitle" class="gh-section-title"><span id="teacherFollowupTitleText"></span> <span id="teacherFollowupHelp" class="general-help" title="">؟</span></h2>
                     <div id="teacherFollowupContent" class="gef-card"></div>
                 </section>
                 <section aria-labelledby="generalFollowupTitle">
@@ -6117,7 +6123,7 @@ button.gef-cell { cursor:pointer; }
                         detectRemoteEntries(students, newStudents);
                     students = newStudents;
                     generalTv.dataContext = generalTvContext();
-                    if (!window.almahraAuth?.isTeacher?.()) checkWeekKnightsOnLoad();
+                    if (!window.almahraAuth?.isTeacher?.()) checkWeekKnightsOnLoad().then(teacherFollowupAfterFreeze);
                     if (typeof updateAllUIs === 'function') {
                         try { updateAllUIs(); } catch (e) { console.error('updateAllUIs error:', e); }
                     }
@@ -6944,7 +6950,7 @@ button.gef-cell { cursor:pointer; }
                 setupQuranLogic({
                     surahs: { references: M.surahs.map((s, i) => ({ number: i + 1, name: M.titles[i], numberOfAyahs: s[1] })) }   // العناوين المشكولة نفسها التي عرضها البرنامج دائماً
                 });
-                checkWeekKnightsOnLoad();
+                checkWeekKnightsOnLoad().then(teacherFollowupAfterFreeze);
             } catch (e) {
                 console.error("Quran meta error:", e);
                 setTimeout(() => showToast("تعذّر تحميل خريطة المصحف، أعد تحميل الصفحة", "error"), 1000);
@@ -7928,8 +7934,8 @@ button.gef-cell { cursor:pointer; }
         // «متابعة إدخال المعلمين»: قراءة نقية واحدة تبني نموذج الأسبوع (الأعمدة والصفوف والخانات وسطر الحال).
         // كل مدخل يصلها معاملاً؛ لا تقرأ من الصفحة ولا تكتب. حال الطالب من attendanceForDate (getAttendanceState) كما هي،
         // والمحسوبون كما في generalTodaySummary: حلقة فعّالة، واليوم لا يسبق بداية الطالب.
-        function teacherFollowupWeekModel({ weekStart, today, termStart, settings, students, frozenWeeks, schoolDayInfo, attendanceForDate, startForStudent, entryLabel }) {
-            const DAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        // نصوصها من say (خريطة نصوص القسم الواحدة)، و«ما سُمّع» يُحفظ تسجيلاتٍ تُبنى أسطرها عند فتحه وحده.
+        function teacherFollowupWeekModel({ weekStart, today, termStart, settings, students, frozenWeeks, schoolDayInfo, attendanceForDate, startForStudent, say }) {
             const add = (date, n) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
             const weekday = date => new Date(date + 'T12:00:00Z').getUTCDay();
             const sunday = date => add(date, -weekday(date));
@@ -7940,7 +7946,7 @@ button.gef-cell { cursor:pointer; }
             const days = [0, 1, 2, 3, 4, 5, 6].map(i => add(weekStart, i)).map(date => {
                 const info = schoolDayInfo(date);
                 const kind = info.isSchoolDay ? 'school' : info.reason === 'holiday' && working.has(weekday(date)) ? 'holiday' : '';
-                return kind ? { date, name: DAY_NAMES[weekday(date)], kind, isToday: kind === 'school' && date === today } : null;
+                return kind ? { date, name: say('day', weekday(date)), kind, isToday: kind === 'school' && date === today } : null;
             }).filter(Boolean);
             const todayIndex = days.findIndex(day => day.isToday);
             const settled = !!frozenWeeks?.[weekStart];
@@ -7948,12 +7954,14 @@ button.gef-cell { cursor:pointer; }
             const rows = (settings.halaqas || []).filter(h => h.active === true).map((halaqa, order) => {
                 const teacher = (settings.teachers || []).find(t => t.id === halaqa.teacherId);
                 const members = (students || []).filter(s => s.halaqaId === halaqa.id);
+                // بداية كل طالب مرة واحدة في النموذج لا في كل يوم (generalAttendanceStart ترتّب مفاتيح سجله كلها).
+                const starts = new Map(members.map(student => [student, startForStudent(student)]));
                 const cells = days.map(day => {
                     const cell = { date: day.date, kind: day.kind, total: 0, left: 0, recorded: 0, recited: 0, absent: 0, presentOnly: 0, missing: [], heard: [], lastAt: null };
                     if (day.kind === 'holiday') return cell;
                     if (day.date > today) { cell.kind = 'future'; return cell; }
                     for (const student of members) {
-                        if (day.date < startForStudent(student)) continue;
+                        if (day.date < starts.get(student)) continue;
                         cell.total++;
                         const state = attendanceForDate(student, day.date).state;
                         if (state === 'unrecorded') { cell.left++; cell.missing.push(student.name); continue; }
@@ -7963,8 +7971,9 @@ button.gef-cell { cursor:pointer; }
                         else if (!entries.length) cell.presentOnly++;
                         if (!entries.length) continue;
                         cell.recited++;
-                        cell.heard.push({ name: student.name, lines: entries.filter(e => Object.hasOwn(kindOrder, e.kind))
-                            .sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind]).map(entryLabel).filter(Boolean) });
+                        // التسجيلات مرتبة؛ أسطرها تُبنى في التفصيل عند فتح «ما سُمّع» للخانة المفتوحة وحدها.
+                        cell.heard.push({ name: student.name, entries: entries.filter(e => Object.hasOwn(kindOrder, e.kind))
+                            .sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind]) });
                         for (const entry of entries) {
                             const at = Number(entry.at);
                             if (Number.isFinite(at) && at > 0 && (cell.lastAt === null || at > cell.lastAt)) cell.lastAt = at;
@@ -7977,30 +7986,32 @@ button.gef-cell { cursor:pointer; }
                 });
                 const todayCell = todayIndex < 0 ? null : cells[todayIndex];
                 const pastLeft = cells.filter(c => c.date < today).reduce((n, c) => n + c.left, 0);
-                return { id: halaqa.id, name: halaqa.name, teacher: teacher?.name || 'معلم غير موجود', order, cells,
+                return { id: halaqa.id, name: halaqa.name, teacher: teacher?.name || say('teacherMissing'), order, cells,
                     todayKind: todayCell?.kind || '', todayLeft: todayCell?.left || 0, pastLeft };
             });
             // الناقص اليوم أولاً («لم تبدأ» ثم الأكثر باقياً)، ثم من عنده ناقص فائت فقط (الأكثر أولاً)، ثم المكتمل بترتيب الحلقات.
             const rank = row => row.todayKind === 'none' ? 0 : row.todayKind === 'left' ? 1 : row.pastLeft ? 2 : 3;
             rows.sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? b.todayLeft - a.todayLeft : 0) || b.pastLeft - a.pastLeft || a.order - b.order);
-            const circles = n => n === 1 ? 'في حلقة واحدة' : n === 2 ? 'في حلقتين' : `في ${n} حلقات`;
-            const status = { settled, today: '', past: '', freeze: '' };
-            if (!settled) {
+            const status = { settled, today: '', todayDone: false, past: '', freeze: '', empty: '' };
+            // أسبوع بلا يوم دراسي واحد (بعد نهاية الفصل وقبل الأرشفة مثلاً): سطر واحد مكان الجدول، بلا سطر حسم ولا «اليوم».
+            if (!days.some(day => day.kind === 'school')) status.empty = say('noSchoolDays');
+            else if (!settled) {
                 if (current && todayIndex >= 0) {
                     const todayCells = rows.map(row => row.cells[todayIndex]);
                     const waiting = todayCells.filter(c => c.left > 0);
-                    status.today = !waiting.length ? 'اليوم: اكتمل التسجيل'
-                        : todayCells.some(c => c.recorded > 0) ? `اليوم: باقي ${waiting.reduce((n, c) => n + c.left, 0)} طالباً ${circles(waiting.length)}`
-                        : 'اليوم: لم يبدأ التسجيل بعد';
+                    status.todayDone = !waiting.length;
+                    status.today = !waiting.length ? say('todayDone')
+                        : todayCells.some(c => c.recorded > 0) ? say('todayLeft', waiting.reduce((n, c) => n + c.left, 0), waiting.length)
+                        : say('todayNotStarted');
                 }
                 const pastRows = rows.filter(row => row.pastLeft > 0);
-                if (pastRows.length) status.past = `من أيام سابقة: باقي ${pastRows.reduce((n, row) => n + row.pastLeft, 0)} ${circles(pastRows.length)}`;
+                if (pastRows.length) status.past = say('pastLeft', pastRows.reduce((n, row) => n + row.pastLeft, 0), pastRows.length);
                 // آخر يوم في أسبوع الفرسان كما في knightsEndedWeeks: بداية الأسبوع + 3.
-                status.freeze = `يُحسم الفرسان نهائياً بعد يوم ${DAY_NAMES[weekday(add(weekStart, 3))]}`;
+                status.freeze = say('freeze', say('day', weekday(add(weekStart, 3))));
             }
             const schoolDays = days.filter(day => day.kind === 'school');
             const span = schoolDays.length ? schoolDays : days;
-            const week = { label: current ? 'هذا الأسبوع' : weekStart === add(sunday(today), -7) ? 'الأسبوع السابق' : 'أسبوع',
+            const week = { label: current ? say('thisWeek') : weekStart === add(sunday(today), -7) ? say('previousWeek') : say('aWeek'),
                 from: span[0]?.date || '', to: span.at(-1)?.date || '' };
             return { weekStart, today, current, settled, days, todayIndex, rows, status, week,
                 canPrevious: !!termStart && weekStart > sunday(termStart), canNext: weekStart < sunday(today) };
@@ -8008,61 +8019,149 @@ button.gef-cell { cursor:pointer; }
         // END teacher-followup pure model
 
         let teacherFollowupView = { context: '', weekStart: '', open: null, heardOpen: false };
+        // فرق موقع البنات عن البنين في هذا القسم هذا السطر وحده:
+        const TEACHER_FOLLOWUP_FEMININE = false; // البنات: true
+        // نصوص القسم كلها ونص رسالة التذكير، كل مفتاح بصيغتين: [المذكر (البنين)، المؤنث (البنات)].
+        // المؤنث من المخطط المعتمد حرفياً حيث وُجد. ما يعود على الحلقة أو اليوم صيغتاه واحدة. لا نص للقسم خارج هذه الخريطة.
+        const TEACHER_FOLLOWUP_TEXT = {
+            title: ['متابعة إدخال المعلمين', 'متابعة إدخال المعلمات'],
+            help: ['لكل حلقة ولكل يوم دراسي: هل اكتمل الإدخال، وكم بقي، ومن بقي.', 'لكل حلقة ولكل يوم دراسي: هل اكتمل الإدخال، وكم بقي، ومن بقي.'],
+            thisWeek: ['هذا الأسبوع', 'هذا الأسبوع'],
+            previousWeek: ['الأسبوع السابق', 'الأسبوع السابق'],
+            aWeek: ['أسبوع', 'أسبوع'],
+            nextWeek: ['الأسبوع التالي', 'الأسبوع التالي'],
+            to: ['إلى', 'إلى'],
+            halaqaHead: ['الحلقة', 'الحلقة'],
+            todayPill: ['اليوم', 'اليوم'],
+            day: [i => ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][i], i => ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][i]],
+            students: [n => countLabel(n, 'طالب واحد', 'طالبان', 'طلاب', 'طالباً'), n => countLabel(n, 'طالبة واحدة', 'طالبتان', 'طالبات', 'طالبة')],
+            halaqas: [n => 'في ' + countLabel(n, 'حلقة واحدة', 'حلقتين', 'حلقات', 'حلقة'), n => 'في ' + countLabel(n, 'حلقة واحدة', 'حلقتين', 'حلقات', 'حلقة')],
+            todayLeft: [(n, k) => `اليوم: باقي ${teacherFollowupSay('students', n)} ${teacherFollowupSay('halaqas', k)}`, (n, k) => `اليوم: باقي ${teacherFollowupSay('students', n)} ${teacherFollowupSay('halaqas', k)}`],
+            todayDone: ['اليوم: اكتمل التسجيل', 'اليوم: اكتمل التسجيل'],
+            todayNotStarted: ['اليوم: لم يبدأ التسجيل بعد', 'اليوم: لم يبدأ التسجيل بعد'],
+            pastLeft: [(n, k) => `من أيام سابقة: باقي ${teacherFollowupSay('students', n)} ${teacherFollowupSay('halaqas', k)}`, (n, k) => `من أيام سابقة: باقي ${teacherFollowupSay('students', n)} ${teacherFollowupSay('halaqas', k)}`],
+            freeze: [day => `يُحسم الفرسان نهائياً بعد يوم ${day}`, day => `يُحسم الفرسان نهائياً بعد يوم ${day}`],
+            settled: ['تم حسم هذا الأسبوع', 'تم حسم هذا الأسبوع'],
+            noSchoolDays: ['لا أيام دراسية في هذا الأسبوع', 'لا أيام دراسية في هذا الأسبوع'],
+            done: ['اكتمل', 'اكتمل'],
+            notStarted: ['لم تبدأ', 'لم تبدأ'],
+            left: [n => `باقي ${n}`, n => `باقي ${n}`],
+            holiday: ['إجازة', 'إجازة'],
+            future: ['لم يأتِ', 'لم يأتِ'],
+            noStudents: ['لا طلاب', 'لا طالبات'],
+            teacherMissing: ['معلم غير موجود', 'معلمة غير موجودة'],
+            close: ['إغلاق ×', 'إغلاق ×'],
+            noneRecorded: [total => `لم يُسجَّل أحد من ${total}`, total => `لم تُسجَّل أي طالبة من ${total}`],
+            recorded: [(n, total) => `سُجّل ${n} من ${total}`, (n, total) => `سُجّلت ${n} من ${total}`],
+            recited: [n => `سمّع ${n}`, n => `سمّعت ${n}`],
+            absent: [n => `غاب ${n}`, n => `غابت ${n}`],
+            presentOnly: [n => `حضر بلا تسميع ${n}`, n => `حضرت بلا تسميع ${n}`],
+            lastEntry: [time => `آخر إدخال ${time}`, time => `آخر إدخال ${time}`],
+            remind: ['رسالة تذكير للمعلم', 'رسالة تذكير للمعلمة'],
+            missingHeading: [n => `لم يُسجَّل بعد (${n})`, n => `لم تُسجَّل بعد (${n})`],
+            heardHidden: [n => `عرض ما سُمّع (${n})`, n => `عرض ما سُمّع (${n})`],
+            heardShown: [n => `ما سُمّع (${n})`, n => `ما سُمّع (${n})`],
+            kindNew: ['الجديد', 'الجديد'],
+            kindNear: ['القريب', 'القريب'],
+            kindReview: ['المراجعة', 'المراجعة'],
+            pastDay: [(day, date) => `المعلم لا يسجّل يوماً فائتاً. تسجّله أنت من الإنجاز والتحضير بتاريخ ${day} ${date}`, (day, date) => `المعلمة لا تسجّل يوماً فائتاً. تسجّلينه أنتِ من الإنجاز والتحضير بتاريخ ${day} ${date}`],
+            openStudents: ['افتح الإنجاز والتحضير ←', 'افتحي الإنجاز والتحضير ←'],
+            halaqaWord: ['حلقة', 'حلقة'],
+            messageGreeting: ['السلام عليكم ورحمة الله وبركاته', 'السلام عليكم ورحمة الله وبركاته'],
+            messageLeft: [(n, halaqa, day, date) => `بقي تسجيل ${n} من طلاب ${halaqa} لليوم ${day} ${date}:`, (n, halaqa, day, date) => `بقي تسجيل ${n} من طالبات ${halaqa} لليوم ${day} ${date}:`],
+            messageNone: [(day, date, halaqa) => `لم يُسجَّل اليوم ${day} ${date} ل${halaqa} بعد.`, (day, date, halaqa) => `لم يُسجَّل اليوم ${day} ${date} ل${halaqa} بعد.`],
+            messageAsk: ['نأمل إكمال التسجيل قبل نهاية اليوم.', 'نأمل إكمال التسجيل قبل نهاية اليوم.'],
+            messageThanks: ['جزاكم الله خيراً', 'جزاكم الله خيراً']
+        };
+        // END teacher-followup text
+        function teacherFollowupSay(key, ...args) {
+            const text = TEACHER_FOLLOWUP_TEXT[key][TEACHER_FOLLOWUP_FEMININE ? 1 : 0];
+            return typeof text === 'function' ? text(...args) : text;
+        }
         const teacherFollowupWestern = value => String(value ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
         const teacherFollowupShortDate = date => `${Number(date.slice(8, 10))}-${Number(date.slice(5, 7))}`;
         const teacherFollowupDateHtml = date => `<bdi dir="ltr">${teacherFollowupShortDate(date)}</bdi>`;
         const teacherFollowupChevron = up => `<svg class="gef-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${up ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'}"/></svg>`;
+        // سطر «ما سُمّع» بصيغة المخطط: «الجديد: النبأ 10 إلى 19، جيد جداً». المدى بمنطق teacherRangeLabel نفسه (سورة واحدة أو سورتان)
+        // بفاصل «إلى» بدل الشرطة، واسم السورة عبر teacherNearSurah (تصحيح «النبإ» إلى «النبأ» كما في القريب). teacherSavedEntryLabel لصفحة المعلم بلا تغيير.
+        function teacherFollowupEntryHtml(entry) {
+            if (!quranMeta) return '';   // قبل تحميل خريطة المصحف: الأسماء بلا أسطر، ثم يُعاد الرسم بعد التحميل.
+            const number = value => Number(value).toLocaleString('ar-SA-u-nu-latn', { useGrouping: false });
+            const from = entry.spec?.from, to = entry.spec?.to, joint = ` ${teacherFollowupSay('to')} `;
+            const range = !from || !to ? '' : Number(from[0]) === Number(to[0])
+                ? `${teacherNearSurah(from[0])} ${number(from[1])}${joint}${number(to[1])}`
+                : `${teacherNearSurah(from[0])} ${number(from[1])}${joint}${teacherNearSurah(to[0])} ${number(to[1])}`;
+            const grade = getProgramSettings().grades?.find(g => g.id === entry.grade)?.name || '';
+            const body = [range, grade].filter(Boolean).join('، ');
+            return `<b>${teacherFollowupSay({ new: 'kindNew', near: 'kindNear', review: 'kindReview' }[entry.kind])}:</b>${body ? ' ' + escapeHTML(teacherFollowupWestern(body)) : ''}`;
+        }
+        // الأسابيع المحسومة كما يقرؤها القسم (knightsStoredSeason: الموسم البعيد مع الحال المحلية التي يكتبها الحسم).
+        const teacherFollowupFrozenKey = () => JSON.stringify(Object.entries(knightsStoredSeason().frozenWeeks || {}).filter(([, frozen]) => frozen).map(([week]) => week).sort());
+        // بعد checkWeekKnightsOnLoad: الحسم لا يُنتظر قبل رسم الرئيسية ولا يعيد رسمها، فإن غيّر الأسابيع المحسومة عمّا رُسم به القسم
+        // أُعيد رسم القسم وحده. لا تغيير في الحسم نفسه ولا في ترتيبه.
+        function teacherFollowupAfterFreeze() {
+            if (!isGeneralProgram() || teacherFollowupView.frozenSeen === undefined) return;
+            if (teacherFollowupFrozenKey() !== teacherFollowupView.frozenSeen) teacherFollowupRender();
+        }
         function teacherFollowupHalaqaWord(name) {
-            const clean = teacherFollowupWestern(name).trim();
-            return /^حلقة(?:\s|$)/.test(clean) ? clean : 'حلقة ' + clean;
+            const clean = teacherFollowupWestern(name).trim(), word = teacherFollowupSay('halaqaWord');
+            return new RegExp('^' + word + '(?:\\s|$)').test(clean) ? clean : word + ' ' + clean;
         }
         // نص رسالة التذكير (القرار 3 في القسم 10 من البطاقة). فتح واتساب فقط بلا رقم ولا إرسال ولا كتابة.
         function teacherFollowupReminderText(row, cell, day) {
             const halaqa = teacherFollowupHalaqaWord(row.name), date = teacherFollowupShortDate(day.date);
-            const body = cell.kind === 'none' ? `لم يُسجَّل اليوم ${day.name} ${date} ل${halaqa} بعد.`
-                : `بقي تسجيل ${cell.left} من طلاب ${halaqa} لليوم ${day.name} ${date}:\n${cell.missing.map(teacherFollowupWestern).join('\n')}`;
-            return `السلام عليكم ورحمة الله وبركاته\n${body}\nنأمل إكمال التسجيل قبل نهاية اليوم.\nجزاكم الله خيراً`;
+            const body = cell.kind === 'none' ? teacherFollowupSay('messageNone', day.name, date, halaqa)
+                : `${teacherFollowupSay('messageLeft', cell.left, halaqa, day.name, date)}\n${cell.missing.map(teacherFollowupWestern).join('\n')}`;
+            return [teacherFollowupSay('messageGreeting'), body, teacherFollowupSay('messageAsk'), teacherFollowupSay('messageThanks')].join('\n');
         }
         function teacherFollowupCellHtml(row, cell, day, model, open) {
-            if (cell.kind === 'holiday') return '<span class="gef-cell gef-holiday">إجازة</span>';
-            if (cell.kind === 'future' || cell.kind === 'empty') return `<span class="gef-cell gef-future" aria-label="${cell.kind === 'future' ? 'لم يأتِ' : 'لا طلاب'}">—</span>`;
+            const say = teacherFollowupSay;
+            if (cell.kind === 'holiday') return `<span class="gef-cell gef-holiday">${say('holiday')}</span>`;
+            if (cell.kind === 'future' || cell.kind === 'empty') return `<span class="gef-cell gef-future" aria-label="${say(cell.kind === 'future' ? 'future' : 'noStudents')}">—</span>`;
             const tone = cell.kind === 'ok' ? 'gef-ok' : model.settled ? 'gef-left'
                 : cell.kind === 'none' ? (day.isToday ? 'gef-none-today' : 'gef-none-past') : (day.isToday ? 'gef-left' : 'gef-past');
-            const label = cell.kind === 'ok' ? '<span><span class="gef-check">✓</span> اكتمل</span>' : `<span>${cell.kind === 'none' ? 'لم تبدأ' : 'باقي ' + cell.left}</span>`;
-            const spoken = cell.kind === 'ok' ? 'اكتمل' : cell.kind === 'none' ? 'لم تبدأ' : 'باقي ' + cell.left;
+            const spoken = cell.kind === 'ok' ? say('done') : cell.kind === 'none' ? say('notStarted') : say('left', cell.left);
+            const label = cell.kind === 'ok' ? `<span><span class="gef-check">✓</span> ${spoken}</span>` : `<span>${spoken}</span>`;
             return `<button type="button" class="gef-cell ${tone}${open ? ' gef-open' : ''}" data-gef="cell" data-halaqa="${escapeHTML(String(row.id))}" data-date="${cell.date}" aria-expanded="${open}" aria-label="${escapeHTML(teacherFollowupWestern(row.name))} · ${day.name}: ${spoken}">${label}${teacherFollowupChevron(open)}</button>`;
         }
         function teacherFollowupDetailHtml(row, cell, day, model, heardOpen) {
+            const say = teacherFollowupSay;
             const time = cell.lastAt === null ? '' : new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(cell.lastAt));
-            const parts = [`<b>${cell.recited}</b> سمّعوا`, `<b>${cell.absent}</b> غائب`].concat(cell.presentOnly ? [`<b>${cell.presentOnly}</b> حاضر بلا تسميع`] : []);
+            // بلا عدّاد صفري ولا قوسين فارغين؛ ومن لم يُسجَّل فيها أحد: سطر واحد بلا قوسين.
+            const parts = [['recited', cell.recited], ['absent', cell.absent], ['presentOnly', cell.presentOnly]].filter(([, n]) => n).map(([key, n]) => say(key, `<b>${n}</b>`));
+            const meta = !cell.recorded ? say('noneRecorded', `<b>${cell.total}</b>`)
+                : say('recorded', `<b>${cell.recorded}</b>`, `<b>${cell.total}</b>`) + (parts.length ? ` (${parts.join('، ')})` : '');
             const remind = !model.settled && day.isToday && cell.left > 0
-                ? `<a class="gef-remind" href="whatsapp://send?text=${encodeURIComponent(teacherFollowupReminderText(row, cell, day))}">رسالة تذكير للمعلم</a>` : '';
-            const missing = cell.left ? `<div class="gef-detail-sec"><div class="gef-detail-heading">لم يُسجَّل بعد (${cell.left})</div><div class="gef-chips">${cell.missing.map(name => `<span class="gef-chip">${escapeHTML(teacherFollowupWestern(name))}</span>`).join('')}</div></div>` : '';
-            const lineHtml = label => { const text = escapeHTML(teacherFollowupWestern(label)), cut = text.indexOf(' '); return cut < 0 ? `<b>${text}</b>` : `<b>${text.slice(0, cut)}</b>${text.slice(cut)}`; };
-            const heard = !cell.recited ? '' : `<button type="button" class="gef-heard-toggle" data-gef="heard" aria-expanded="${heardOpen}">${heardOpen ? 'ما سُمّع' : 'عرض ما سُمّع'} (${cell.recited}) ${teacherFollowupChevron(heardOpen).replace(' class="gef-chev"', '')}</button>`
-                + (heardOpen ? `<ul class="gef-heard">${cell.heard.map(item => `<li><div class="gef-heard-name">${escapeHTML(teacherFollowupWestern(item.name))}</div>${item.lines.map(label => `<div>${lineHtml(label)}</div>`).join('')}</li>`).join('')}</ul>` : '');
+                ? `<a class="gef-remind" href="whatsapp://send?text=${encodeURIComponent(teacherFollowupReminderText(row, cell, day))}">${say('remind')}</a>` : '';
+            const missing = cell.left ? `<div class="gef-detail-sec"><div class="gef-detail-heading">${say('missingHeading', cell.left)}</div><div class="gef-chips">${cell.missing.map(name => `<span class="gef-chip">${escapeHTML(teacherFollowupWestern(name))}</span>`).join('')}</div></div>` : '';
+            const heard = !cell.recited ? '' : `<button type="button" class="gef-heard-toggle" data-gef="heard" aria-expanded="${heardOpen}">${say(heardOpen ? 'heardShown' : 'heardHidden', cell.recited)} ${teacherFollowupChevron(heardOpen).replace(' class="gef-chev"', '')}</button>`
+                + (heardOpen ? `<ul class="gef-heard">${cell.heard.map(item => `<li><div class="gef-heard-name">${escapeHTML(teacherFollowupWestern(item.name))}</div>${item.entries.map(teacherFollowupEntryHtml).filter(Boolean).map(line => `<div>${line}</div>`).join('')}</li>`).join('')}</ul>` : '');
+            // السطر يسمّي يوم الخانة وتاريخها: الصفحة بعد الانتقال تعرض حال اليوم.
             const past = !model.settled && day.date < model.today && cell.left > 0
-                ? `<div class="gef-past-action"><p>المعلم لا يسجّل يوماً فائتاً. تسجّله أنت من الإنجاز والتحضير</p><button type="button" class="gef-secondary" data-gef="go" data-halaqa="${escapeHTML(String(row.id))}">افتح الإنجاز والتحضير ←</button></div>` : '';
+                ? `<div class="gef-past-action"><p>${say('pastDay', day.name, teacherFollowupDateHtml(day.date))}</p><button type="button" class="gef-secondary" data-gef="go" data-halaqa="${escapeHTML(String(row.id))}">${say('openStudents')}</button></div>` : '';
             return `<tr class="gef-detail-row"><td colspan="${model.days.length + 1}"><div class="gef-detail">`
-                + `<div class="gef-detail-head"><div class="gef-detail-title">${escapeHTML(teacherFollowupWestern(row.name))} · ${day.name} ${teacherFollowupDateHtml(day.date)}</div><button type="button" class="gef-detail-close" data-gef="close">إغلاق ×</button></div>`
-                + `<div class="gef-detail-meta">سُجّل <b>${cell.recorded}</b> من <b>${cell.total}</b> (${parts.join('، ')})${time ? ` · آخر إدخال <b>${time}</b>` : ''}</div>`
+                + `<div class="gef-detail-head"><div class="gef-detail-title">${escapeHTML(teacherFollowupWestern(row.name))} · ${day.name} ${teacherFollowupDateHtml(day.date)}</div><button type="button" class="gef-detail-close" data-gef="close">${say('close')}</button></div>`
+                + `<div class="gef-detail-meta">${meta}${time ? ` · ${say('lastEntry', `<b>${time}</b>`)}` : ''}</div>`
                 + remind + missing + heard + past + '</div></td></tr>';
         }
         function teacherFollowupHtml(model, view) {
+            const say = teacherFollowupSay;
             const arrow = (step, label, enabled, path) => `<button type="button" class="gef-arrow" data-gef="week" data-step="${step}" aria-label="${label}"${enabled ? '' : ' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`;
-            const range = model.week.from ? `: ${teacherFollowupDateHtml(model.week.from)} إلى ${teacherFollowupDateHtml(model.week.to)}` : '';
-            const statusLine = text => { const cut = text.indexOf(': '); return `<p>${text.slice(0, cut + 2)}<b${/اكتمل/.test(text) ? ' class="gef-good"' : ''}>${text.slice(cut + 2)}</b></p>`; };
-            const status = model.status.settled ? '<div class="gef-status gef-status-done">حُسم هذا الأسبوع</div>'
-                : `<div class="gef-status">${model.status.today ? statusLine(model.status.today) : ''}${model.status.past ? statusLine(model.status.past) : ''}<p class="gef-freeze">${model.status.freeze}</p></div>`;
-            const head = model.days.map(day => `<th scope="col"${day.isToday ? ' class="gef-today"' : ''}>${day.isToday ? '<span class="gef-today-pill">اليوم</span>' : ''}<span class="gef-day-name">${day.name}</span><span class="gef-date">${teacherFollowupDateHtml(day.date)}</span></th>`).join('');
+            const range = model.week.from ? `: ${teacherFollowupDateHtml(model.week.from)} ${say('to')} ${teacherFollowupDateHtml(model.week.to)}` : '';
+            const weekbar = `<div class="gef-weekbar">${arrow(-7, say('previousWeek'), model.canPrevious, 'M9 5l7 7-7 7')}<span class="gef-week">${model.week.label}${range}</span>${arrow(7, say('nextWeek'), model.canNext, 'M15 5l-7 7 7 7')}</div>`;
+            // أسبوع بلا يوم دراسي: السطر مكان الجدول، وشريط الأسبوع وأسهمه باقية.
+            if (model.status.empty) return weekbar + `<div class="gef-status"><p>${model.status.empty}</p></div>`;
+            const statusLine = (text, good) => { const cut = text.indexOf(': '); return `<p>${text.slice(0, cut + 2)}<b${good ? ' class="gef-good"' : ''}>${text.slice(cut + 2)}</b></p>`; };
+            const status = model.status.settled ? `<div class="gef-status gef-status-done">${say('settled')}</div>`
+                : `<div class="gef-status">${model.status.today ? statusLine(model.status.today, model.status.todayDone) : ''}${model.status.past ? statusLine(model.status.past, false) : ''}<p class="gef-freeze">${model.status.freeze}</p></div>`;
+            const head = model.days.map(day => `<th scope="col"${day.isToday ? ' class="gef-today"' : ''}>${day.isToday ? `<span class="gef-today-pill">${say('todayPill')}</span>` : ''}<span class="gef-day-name">${day.name}</span><span class="gef-date">${teacherFollowupDateHtml(day.date)}</span></th>`).join('');
             const body = model.rows.map((row, r) => {
                 const openIndex = row.cells.findIndex(c => view.open?.halaqa === String(row.id) && view.open?.date === c.date && ['ok', 'left', 'none'].includes(c.kind));
                 const cells = row.cells.map((cell, i) => `<td${model.days[i].isToday ? ' class="gef-today"' : ''}>${teacherFollowupCellHtml(row, cell, model.days[i], model, i === openIndex)}</td>`).join('');
                 return `<tr${r === model.rows.length - 1 ? ' class="gef-last"' : ''}><td class="gef-name-cell"><div class="gef-halaqa">${escapeHTML(teacherFollowupWestern(row.name))}</div><div class="gef-teacher">${escapeHTML(teacherFollowupWestern(row.teacher))}</div></td>${cells}</tr>`
                     + (openIndex >= 0 ? teacherFollowupDetailHtml(row, row.cells[openIndex], model.days[openIndex], model, view.heardOpen) : '');
             }).join('');
-            return `<div class="gef-weekbar">${arrow(-7, 'الأسبوع السابق', model.canPrevious, 'M9 5l7 7-7 7')}<span class="gef-week">${model.week.label}${range}</span>${arrow(7, 'الأسبوع التالي', model.canNext, 'M15 5l-7 7 7 7')}</div>`
-                + status + `<table class="gef-table"><thead><tr><th scope="col" class="gef-name-head">الحلقة</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
+            return weekbar + status + `<table class="gef-table"><thead><tr><th scope="col" class="gef-name-head">${say('halaqaHead')}</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
         }
         function teacherFollowupModelNow() {
             const season = window.almahraPrograms.getCurrentSeason() || {}, current = getWeekStartDate(todayStr);
@@ -8071,7 +8170,7 @@ button.gef-cell { cursor:pointer; }
             if (teacherFollowupView.context !== context) teacherFollowupView = { context, weekStart: current, open: null, heardOpen: false };
             return teacherFollowupWeekModel({ weekStart: teacherFollowupView.weekStart, today: todayStr, termStart: season.termStart, settings: getProgramSettings(), students,
                 frozenWeeks: knightsStoredSeason().frozenWeeks, schoolDayInfo: getSchoolDayInfo, attendanceForDate: getAttendanceState,
-                startForStudent: generalAttendanceStart, entryLabel: entry => quranMeta ? teacherSavedEntryLabel(entry) : '' });   // قبل تحميل خريطة المصحف: الأسماء بلا أسطر، ثم يُعاد الرسم بعد التحميل.
+                startForStudent: generalAttendanceStart, say: teacherFollowupSay });
         }
         // يُرسم مع بطاقة «اليوم حتى الآن» من renderGeneralHome وبشروطها؛ للعرض فقط.
         function teacherFollowupRender() {
@@ -8080,7 +8179,13 @@ button.gef-cell { cursor:pointer; }
             const visible = isGeneralProgram() && !window.almahraPrograms.isCurrentSeasonArchived() && isSeasonCalendarComplete();
             section.style.display = visible ? '' : 'none';
             if (!visible) { box.innerHTML = ''; return; }
-            box.innerHTML = teacherFollowupHtml(teacherFollowupModelNow(), teacherFollowupView);
+            // العنوان ونص الدليل من الخريطة؛ لا نص ثابت مذكر في HTML.
+            const title = document.getElementById('teacherFollowupTitleText'), help = document.getElementById('teacherFollowupHelp');
+            if (title) title.textContent = teacherFollowupSay('title');
+            if (help) help.title = teacherFollowupSay('help');
+            const model = teacherFollowupModelNow();
+            teacherFollowupView.frozenSeen = teacherFollowupFrozenKey();   // ما رُسم به القسم، لتقارنه teacherFollowupAfterFreeze
+            box.innerHTML = teacherFollowupHtml(model, teacherFollowupView);
             box.onclick = event => {
                 const target = event.target?.closest?.('[data-gef]');
                 if (target && box.contains(target)) teacherFollowupAction(target.dataset);
