@@ -55409,7 +55409,7 @@
         "category": 41,
         "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
         "beforeSha256": "a2e999a145a4fefc9f3b08aba98b4baba3dc10de02dfa8d82271931adf9c5047",
-        "sha256": "72b7b0793952e501f6bfba834b9b8ada74cef812216dd88555a3406c31356eb4",
+        "sha256": "5089c93d9c7d2baaa09189e3e6a5b9993aa144cb6023800e98cd71884b590494",
         "hunks": [
           {
             "oldLine": 1619,
@@ -55824,6 +55824,16 @@
               "            }).join('');",
               "            return weekbar + status + `<table class=\"gef-table\"><thead><tr><th scope=\"col\" class=\"gef-name-head\">${say('halaqaHead')}</th>${head}</tr></thead><tbody>${body}</tbody></table>`;",
               "        }",
+              "        // بداية الطالب في هذا القسم وحده (البطاقة، القسم 14): الأحدث من تاريخ انضمامه وبداية الفصل، فاليوم الفائت بلا تسجيل يُعدّ ناقصاً",
+              "        // ولو لم يكن له سجل قبله؛ إلا أن يكون في سجله يوم أقدم (نافذة الحضور تسجّل ما قبل الانضمام) فالأقدم، فلا يُتخطّى يوم مسجَّل.",
+              "        // بلا تاريخ انضمام أو بتاريخ غير صالح الشكل: كما كانت (generalAttendanceStart). بداية فصل فارغة لا يُقارَن بها.",
+              "        function teacherFollowupStudentStart(student, termStart) {",
+              "            const recorded = generalAttendanceStart(student);",
+              "            if (!schoolCivilDate(student.joinedOn)) return recorded;",
+              "            const joined = termStart && termStart > student.joinedOn ? termStart : student.joinedOn;",
+              "            const hasRecord = Object.keys(student.history || {}).some(date => schoolCivilDate(date));",
+              "            return hasRecord && recorded < joined ? recorded : joined;",
+              "        }",
               "        function teacherFollowupModelNow() {",
               "            const season = window.almahraPrograms.getCurrentSeason() || {}, current = getWeekStartDate(todayStr);",
               "            // يُفتح على الأسبوع الجاري؛ الاختيار في الذاكرة فقط، ويعود للجاري عند تغيّر الموسم أو الأسبوع.",
@@ -55831,7 +55841,7 @@
               "            if (teacherFollowupView.context !== context) teacherFollowupView = { context, weekStart: current, open: null, heardOpen: false };",
               "            return teacherFollowupWeekModel({ weekStart: teacherFollowupView.weekStart, today: todayStr, termStart: season.termStart, settings: getProgramSettings(), students,",
               "                frozenWeeks: knightsStoredSeason().frozenWeeks, schoolDayInfo: getSchoolDayInfo, attendanceForDate: getAttendanceState,",
-              "                startForStudent: generalAttendanceStart, say: teacherFollowupSay });",
+              "                startForStudent: student => teacherFollowupStudentStart(student, season.termStart), say: teacherFollowupSay });",
               "        }",
               "        // يُرسم مع بطاقة «اليوم حتى الآن» من renderGeneralHome وبشروطها؛ للعرض فقط.",
               "        function teacherFollowupRender() {",
@@ -55875,7 +55885,7 @@
           },
           {
             "oldLine": 7840,
-            "newLine": 8219,
+            "newLine": 8229,
             "before": [
               "                const pastDays = visible ? getGeneralUnrecordedDays().filter(day => day.dateStr !== todayStr).reverse() : [];"
             ],
@@ -55883,7 +55893,7 @@
           },
           {
             "oldLine": 7842,
-            "newLine": 8220,
+            "newLine": 8230,
             "before": [
               "                    getSchoolDayInfo(todayStr), getAttendanceState, generalAttendanceStart), pastDays) : '';",
               "                // التاريخ في الذاكرة فقط، كما في أزرار الحلقات.",
@@ -55897,7 +55907,7 @@
           },
           {
             "oldLine": 7848,
-            "newLine": 8222,
+            "newLine": 8232,
             "before": [],
             "after": [
               "            teacherFollowupRender();"
@@ -56730,7 +56740,7 @@
       },
       {
         "file": "tests/teacher-followup-local.test.cjs",
-        "sha256": "8767cfe3311a9b52d2d4b7a6bd4060a83ee0d1ba816103147f2a91f455e0ba65"
+        "sha256": "d1c38d02bf7555dfac519d51e8a157346b4aa45dd8a32b93d4558282aeb04800"
       }
     ]
   }

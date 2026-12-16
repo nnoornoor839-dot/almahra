@@ -8163,6 +8163,16 @@ button.gef-cell { cursor:pointer; }
             }).join('');
             return weekbar + status + `<table class="gef-table"><thead><tr><th scope="col" class="gef-name-head">${say('halaqaHead')}</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
         }
+        // بداية الطالب في هذا القسم وحده (البطاقة، القسم 14): الأحدث من تاريخ انضمامه وبداية الفصل، فاليوم الفائت بلا تسجيل يُعدّ ناقصاً
+        // ولو لم يكن له سجل قبله؛ إلا أن يكون في سجله يوم أقدم (نافذة الحضور تسجّل ما قبل الانضمام) فالأقدم، فلا يُتخطّى يوم مسجَّل.
+        // بلا تاريخ انضمام أو بتاريخ غير صالح الشكل: كما كانت (generalAttendanceStart). بداية فصل فارغة لا يُقارَن بها.
+        function teacherFollowupStudentStart(student, termStart) {
+            const recorded = generalAttendanceStart(student);
+            if (!schoolCivilDate(student.joinedOn)) return recorded;
+            const joined = termStart && termStart > student.joinedOn ? termStart : student.joinedOn;
+            const hasRecord = Object.keys(student.history || {}).some(date => schoolCivilDate(date));
+            return hasRecord && recorded < joined ? recorded : joined;
+        }
         function teacherFollowupModelNow() {
             const season = window.almahraPrograms.getCurrentSeason() || {}, current = getWeekStartDate(todayStr);
             // يُفتح على الأسبوع الجاري؛ الاختيار في الذاكرة فقط، ويعود للجاري عند تغيّر الموسم أو الأسبوع.
@@ -8170,7 +8180,7 @@ button.gef-cell { cursor:pointer; }
             if (teacherFollowupView.context !== context) teacherFollowupView = { context, weekStart: current, open: null, heardOpen: false };
             return teacherFollowupWeekModel({ weekStart: teacherFollowupView.weekStart, today: todayStr, termStart: season.termStart, settings: getProgramSettings(), students,
                 frozenWeeks: knightsStoredSeason().frozenWeeks, schoolDayInfo: getSchoolDayInfo, attendanceForDate: getAttendanceState,
-                startForStudent: generalAttendanceStart, say: teacherFollowupSay });
+                startForStudent: student => teacherFollowupStudentStart(student, season.termStart), say: teacherFollowupSay });
         }
         // يُرسم مع بطاقة «اليوم حتى الآن» من renderGeneralHome وبشروطها؛ للعرض فقط.
         function teacherFollowupRender() {
