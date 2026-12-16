@@ -55409,7 +55409,7 @@
         "category": 41,
         "reason": "متابعة إدخال المعلمين في الرئيسية وإصلاح تمرير نافذة الحضور وإزالة أزرار الأيام الفائتة من بطاقة اليوم (2026-12-15)",
         "beforeSha256": "a2e999a145a4fefc9f3b08aba98b4baba3dc10de02dfa8d82271931adf9c5047",
-        "sha256": "5089c93d9c7d2baaa09189e3e6a5b9993aa144cb6023800e98cd71884b590494",
+        "sha256": "b943958f1139517317e038328e593eee659d0abd7b326007b8a203080b21f2eb",
         "hunks": [
           {
             "oldLine": 1619,
@@ -55458,6 +55458,7 @@
               ".gef-cell.gef-none-past { background:var(--general-pending); color:var(--general-surface); border:2px solid var(--gold-900); font-weight:700; }",
               ".gef-cell.gef-future { color:color-mix(in srgb, var(--general-muted) 45%, var(--general-surface)); font-weight:400; }",
               ".gef-cell.gef-holiday { color:var(--general-muted); font-size:13px; font-weight:700; }",
+              ".gef-cell.gef-empty { color:var(--general-muted); font-size:13px; font-weight:400; }",
               ".gef-cell.gef-open { box-shadow:0 0 0 3px var(--general-surface), 0 0 0 5px var(--general-brand); }",
               ".gef-table tr.gef-detail-row td { padding:0 8px 12px; background:var(--general-surface); }",
               ".gef-detail { border:1px solid var(--general-line); border-top:3px solid var(--general-brand); border-radius:10px; background:var(--general-canvas); padding:16px 24px 20px; }",
@@ -55517,7 +55518,7 @@
           },
           {
             "oldLine": 1755,
-            "newLine": 1852,
+            "newLine": 1853,
             "before": [],
             "after": [
               "                <section id=\"teacherFollowupSection\" class=\"gef-section\" aria-labelledby=\"teacherFollowupTitle\">",
@@ -55528,7 +55529,7 @@
           },
           {
             "oldLine": 3213,
-            "newLine": 3314,
+            "newLine": 3315,
             "before": [
               "            <fieldset id=\"generalAbsenceRows\" class=\"p-5 overflow-y-auto space-y-3 min-w-0\"></fieldset>"
             ],
@@ -55538,7 +55539,7 @@
           },
           {
             "oldLine": 6025,
-            "newLine": 6126,
+            "newLine": 6127,
             "before": [
               "                    if (!window.almahraAuth?.isTeacher?.()) checkWeekKnightsOnLoad();"
             ],
@@ -55548,7 +55549,7 @@
           },
           {
             "oldLine": 6852,
-            "newLine": 6953,
+            "newLine": 6954,
             "before": [
               "                checkWeekKnightsOnLoad();"
             ],
@@ -55558,7 +55559,7 @@
           },
           {
             "oldLine": 7400,
-            "newLine": 7501,
+            "newLine": 7502,
             "before": [
               "        function generalTodayCardHtml(summary, pastDays = []) {"
             ],
@@ -55568,7 +55569,7 @@
           },
           {
             "oldLine": 7403,
-            "newLine": 7504,
+            "newLine": 7505,
             "before": [
               "            const past = pastDays.map(({ dateStr, count }, i) => `<button class=\"gh-past-day\" type=\"button\" data-past-index=\"${i}\">و${ALL_DAY_NAMES[schoolCivilDate(dateStr).getDay()]} ${num(count)} ←</button>`).join('');",
               "            if (summary.holiday) return head + '<p class=\"gh-empty\">اليوم إجازة</p>' + past;"
@@ -55579,7 +55580,7 @@
           },
           {
             "oldLine": 7410,
-            "newLine": 7510,
+            "newLine": 7511,
             "before": [
               "                    : '<b>✓</b><span>اكتمل التسجيل</span><small>لا أحد ينتظر</small>'}${past}</div>"
             ],
@@ -55589,7 +55590,7 @@
           },
           {
             "oldLine": 7834,
-            "newLine": 7934,
+            "newLine": 7935,
             "before": [],
             "after": [
               "        // «متابعة إدخال المعلمين»: قراءة نقية واحدة تبني نموذج الأسبوع (الأعمدة والصفوف والخانات وسطر الحال).",
@@ -55617,6 +55618,8 @@
               "                const members = (students || []).filter(s => s.halaqaId === halaqa.id);",
               "                // بداية كل طالب مرة واحدة في النموذج لا في كل يوم (generalAttendanceStart ترتّب مفاتيح سجله كلها).",
               "                const starts = new Map(members.map(student => [student, startForStudent(student)]));",
+              "                // سطر «من أيام سابقة» يعدّ الطلاب المختلفين الناقصين في يوم ماضٍ من الأسبوع المعروض، لا خانات (طالب × يوم)؛ الترتيب يبقى على pastLeft.",
+              "                const pastStudents = new Set();",
               "                const cells = days.map(day => {",
               "                    const cell = { date: day.date, kind: day.kind, total: 0, left: 0, recorded: 0, recited: 0, absent: 0, presentOnly: 0, missing: [], heard: [], lastAt: null };",
               "                    if (day.kind === 'holiday') return cell;",
@@ -55625,7 +55628,7 @@
               "                        if (day.date < starts.get(student)) continue;",
               "                        cell.total++;",
               "                        const state = attendanceForDate(student, day.date).state;",
-              "                        if (state === 'unrecorded') { cell.left++; cell.missing.push(student.name); continue; }",
+              "                        if (state === 'unrecorded') { cell.left++; cell.missing.push(student.name); if (day.date < today) pastStudents.add(student); continue; }",
               "                        cell.recorded++;",
               "                        const entries = Object.values(student.history?.[day.date]?.entries || {}).filter(Boolean);",
               "                        if (state === 'absent') cell.absent++;",
@@ -55648,7 +55651,7 @@
               "                const todayCell = todayIndex < 0 ? null : cells[todayIndex];",
               "                const pastLeft = cells.filter(c => c.date < today).reduce((n, c) => n + c.left, 0);",
               "                return { id: halaqa.id, name: halaqa.name, teacher: teacher?.name || say('teacherMissing'), order, cells,",
-              "                    todayKind: todayCell?.kind || '', todayLeft: todayCell?.left || 0, pastLeft };",
+              "                    todayKind: todayCell?.kind || '', todayLeft: todayCell?.left || 0, pastLeft, pastStudents: pastStudents.size };",
               "            });",
               "            // الناقص اليوم أولاً («لم تبدأ» ثم الأكثر باقياً)، ثم من عنده ناقص فائت فقط (الأكثر أولاً)، ثم المكتمل بترتيب الحلقات.",
               "            const rank = row => row.todayKind === 'none' ? 0 : row.todayKind === 'left' ? 1 : row.pastLeft ? 2 : 3;",
@@ -55666,7 +55669,7 @@
               "                        : say('todayNotStarted');",
               "                }",
               "                const pastRows = rows.filter(row => row.pastLeft > 0);",
-              "                if (pastRows.length) status.past = say('pastLeft', pastRows.reduce((n, row) => n + row.pastLeft, 0), pastRows.length);",
+              "                if (pastRows.length) status.past = say('pastLeft', pastRows.reduce((n, row) => n + row.pastStudents, 0), pastRows.length);",
               "                // آخر يوم في أسبوع الفرسان كما في knightsEndedWeeks: بداية الأسبوع + 3.",
               "                status.freeze = say('freeze', say('day', weekday(add(weekStart, 3))));",
               "            }",
@@ -55686,7 +55689,7 @@
               "        // المؤنث من المخطط المعتمد حرفياً حيث وُجد. ما يعود على الحلقة أو اليوم صيغتاه واحدة. لا نص للقسم خارج هذه الخريطة.",
               "        const TEACHER_FOLLOWUP_TEXT = {",
               "            title: ['متابعة إدخال المعلمين', 'متابعة إدخال المعلمات'],",
-              "            help: ['لكل حلقة ولكل يوم دراسي: هل اكتمل الإدخال، وكم بقي، ومن بقي.', 'لكل حلقة ولكل يوم دراسي: هل اكتمل الإدخال، وكم بقي، ومن بقي.'],",
+              "            help: ['لكل حلقة في كل يوم دراسي: هل أُدخلت حال كل طالب (سمّع، أو غاب، أو حضر بلا تسميع)، ومن بقي. «اكتمل» تعني أن لكل طالب حالاً في ذلك اليوم، لا أن الجميع سمّعوا. والجدول لا يقيس من أدخل ولا متى. ويوم الإجازة يظهر «إجازة» إذا أُضيف في التقويم الدراسي.', 'لكل حلقة في كل يوم دراسي: هل أُدخلت حال كل طالبة (سمّعت، أو غابت، أو حضرت بلا تسميع)، ومن بقيت. «اكتمل» تعني أن لكل طالبة حالاً في ذلك اليوم، لا أن الجميع سمّعن. والجدول لا يقيس من أدخل ولا متى. ويوم الإجازة يظهر «إجازة» إذا أُضيف في التقويم الدراسي.'],",
               "            thisWeek: ['هذا الأسبوع', 'هذا الأسبوع'],",
               "            previousWeek: ['الأسبوع السابق', 'الأسبوع السابق'],",
               "            aWeek: ['أسبوع', 'أسبوع'],",
@@ -55706,6 +55709,7 @@
               "            noSchoolDays: ['لا أيام دراسية في هذا الأسبوع', 'لا أيام دراسية في هذا الأسبوع'],",
               "            done: ['اكتمل', 'اكتمل'],",
               "            notStarted: ['لم تبدأ', 'لم تبدأ'],",
+              "            noEntry: ['بلا إدخال', 'بلا إدخال'],",
               "            left: [n => `باقي ${n}`, n => `باقي ${n}`],",
               "            holiday: ['إجازة', 'إجازة'],",
               "            future: ['لم يأتِ', 'لم يأتِ'],",
@@ -55778,10 +55782,11 @@
               "        function teacherFollowupCellHtml(row, cell, day, model, open) {",
               "            const say = teacherFollowupSay;",
               "            if (cell.kind === 'holiday') return `<span class=\"gef-cell gef-holiday\">${say('holiday')}</span>`;",
-              "            if (cell.kind === 'future' || cell.kind === 'empty') return `<span class=\"gef-cell gef-future\" aria-label=\"${say(cell.kind === 'future' ? 'future' : 'noStudents')}\">—</span>`;",
+              "            if (cell.kind === 'future') return `<span class=\"gef-cell gef-future\" aria-label=\"${say('future')}\">—</span>`;",
+              "            if (cell.kind === 'empty') return `<span class=\"gef-cell gef-empty\">${say('noStudents')}</span>`;",
               "            const tone = cell.kind === 'ok' ? 'gef-ok' : model.settled ? 'gef-left'",
               "                : cell.kind === 'none' ? (day.isToday ? 'gef-none-today' : 'gef-none-past') : (day.isToday ? 'gef-left' : 'gef-past');",
-              "            const spoken = cell.kind === 'ok' ? say('done') : cell.kind === 'none' ? say('notStarted') : say('left', cell.left);",
+              "            const spoken = cell.kind === 'ok' ? say('done') : cell.kind === 'none' ? say(day.isToday ? 'notStarted' : 'noEntry') : say('left', cell.left);",
               "            const label = cell.kind === 'ok' ? `<span><span class=\"gef-check\">✓</span> ${spoken}</span>` : `<span>${spoken}</span>`;",
               "            return `<button type=\"button\" class=\"gef-cell ${tone}${open ? ' gef-open' : ''}\" data-gef=\"cell\" data-halaqa=\"${escapeHTML(String(row.id))}\" data-date=\"${cell.date}\" aria-expanded=\"${open}\" aria-label=\"${escapeHTML(teacherFollowupWestern(row.name))} · ${day.name}: ${spoken}\">${label}${teacherFollowupChevron(open)}</button>`;",
               "        }",
@@ -55885,7 +55890,7 @@
           },
           {
             "oldLine": 7840,
-            "newLine": 8229,
+            "newLine": 8234,
             "before": [
               "                const pastDays = visible ? getGeneralUnrecordedDays().filter(day => day.dateStr !== todayStr).reverse() : [];"
             ],
@@ -55893,7 +55898,7 @@
           },
           {
             "oldLine": 7842,
-            "newLine": 8230,
+            "newLine": 8235,
             "before": [
               "                    getSchoolDayInfo(todayStr), getAttendanceState, generalAttendanceStart), pastDays) : '';",
               "                // التاريخ في الذاكرة فقط، كما في أزرار الحلقات.",
@@ -55907,7 +55912,7 @@
           },
           {
             "oldLine": 7848,
-            "newLine": 8232,
+            "newLine": 8237,
             "before": [],
             "after": [
               "            teacherFollowupRender();"
@@ -56740,7 +56745,7 @@
       },
       {
         "file": "tests/teacher-followup-local.test.cjs",
-        "sha256": "d1c38d02bf7555dfac519d51e8a157346b4aa45dd8a32b93d4558282aeb04800"
+        "sha256": "c63747d7f0c168022363966071b3cb11e87cc852c8cd44e480e1bcc5d8e60dbb"
       }
     ]
   }
